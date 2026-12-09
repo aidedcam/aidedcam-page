@@ -107,9 +107,16 @@
   const fab = nav.querySelector('.afs-fab'), list = nav.querySelector('.afs-list');
 
   // The current page: its tool, or the all-tools box on free-tools.html. A pretty URL (/ifc-plans) counts too.
+  // On a static language copy (gcode-viewer.en.html, _src/i18n-static/build.py) the tools link to the
+  // copies in the same language.
   let here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (!here.includes('.')) here += '.html';
-  nav.querySelectorAll('a[href]').forEach(a => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+  const copyLang = (/\.(en|it)\.html$/.exec(here) || [])[1];
+  if (copyLang) {
+    here = here.replace(/\.(en|it)\.html$/, '.html');
+    nav.querySelectorAll('a[href]').forEach(a => a.setAttribute('href', a.getAttribute('href').replace(/\.html$/, '.' + copyLang + '.html')));
+  }
+  nav.querySelectorAll('a[href]').forEach(a => { if (a.getAttribute('href').replace(/\.(en|it)\.html$/, '.html') === here) a.setAttribute('aria-current', 'page'); });
 
   // ---- Language: follows <html lang> ----
   const pick = () => { const l = (document.documentElement.getAttribute('lang') || 'el').slice(0, 2).toLowerCase(); return COPY[l] ? l : 'el'; };

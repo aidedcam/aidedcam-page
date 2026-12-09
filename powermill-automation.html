@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AidedCAM - Αυτοματισμός PowerMill: διαδρομές και NC προγράμματα με ένα κουμπί</title>
+  <meta name="description" content="Φτιάχνουμε εφαρμογές που δουλεύουν το Autodesk PowerMill μέσω του API και των macros του: επίπεδα εργασίας, εργαλεία, διαδρομές και NC προγράμματα με τους κανόνες της εταιρείας σας." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="AidedCAM - Αυτοματισμός PowerMill: διαδρομές και NC προγράμματα με ένα κουμπί" />
+  <meta property="og:description" content="Φτιάχνουμε εφαρμογές που δουλεύουν το Autodesk PowerMill μέσω του API και των macros του: επίπεδα εργασίας, εργαλεία, διαδρομές και NC προγράμματα με τους κανόνες της εταιρείας σας." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.aidedcam.com/powermill-automation.html" />
+  <meta property="og:image" content="https://www.aidedcam.com/og/home.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AidedCAM: Λογισμικό στα μέτρα σας. Φτιαγμένο για μία εταιρεία: τη δική σας. Autodesk Authorized Developer." />
+  <meta property="og:site_name" content="AidedCAM" />
+  <meta property="og:locale" content="el_GR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AidedCAM - Αυτοματισμός PowerMill: διαδρομές και NC προγράμματα με ένα κουμπί" />
+  <meta name="twitter:description" content="Φτιάχνουμε εφαρμογές που δουλεύουν το Autodesk PowerMill μέσω του API και των macros του: επίπεδα εργασίας, εργαλεία, διαδρομές και NC προγράμματα με τους κανόνες της εταιρείας σας." />
+  <meta name="twitter:image" content="https://www.aidedcam.com/og/home.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="alternate" hreflang="el" href="https://www.aidedcam.com/powermill-automation.html" />
+  <link rel="alternate" hreflang="en" href="https://www.aidedcam.com/powermill-automation.en.html" />
+  <link rel="alternate" hreflang="it" href="https://www.aidedcam.com/powermill-automation.it.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.aidedcam.com/powermill-automation.html" />
+  <!-- Canonical per language: ?lang=en and ?lang=it are their own pages, any other query string folds into
+       the plain URL. Set from script rather than in the HTML so a ?lang= page never declares a canonical
+       that points away from it. -->
+  <script>(function () { var m = /[?&]lang=(en|it)(&|$)/.exec(location.search), l = document.createElement('link'); l.rel = 'canonical'; l.href = m ? 'https://www.aidedcam.com/powermill-automation.' + m[1] + '.html' : 'https://www.aidedcam.com/powermill-automation.html'; document.head.appendChild(l); })();</script>
+  <link rel="preload" as="image" href="aided-cam-mark.png" />
+  <!-- Google Analytics - loaded only after cookie consent -->
+  <script>
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function loadGA() {
+      window['ga-disable-G-81935T6DNE'] = false;
+      if (document.getElementById('ga-script')) {
+        if (window.gtag) gtag('consent', 'update', { analytics_storage: 'granted' });
+        return;
+      }
+      var s = document.createElement('script');
+      s.id = 'ga-script'; s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-81935T6DNE';
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      // Only analytics was consented to; without a default Google treats the ad signals as granted.
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+      var userLang = lsGet('aidedcam-lang') || document.documentElement.lang || 'el';
+      gtag('set', 'user_properties', { preferred_language: userLang });
+      gtag('config', 'G-81935T6DNE');
+    }
+    function revokeGA() {
+      window['ga-disable-G-81935T6DNE'] = true;
+      if (window.gtag) gtag('consent', 'update', { analytics_storage: 'denied' });
+      var root = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (n === '_ga' || n.indexOf('_ga_') === 0) {
+          ['', location.hostname, '.' + root].forEach(function (d) {
+            document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+          });
+        }
+      });
+    }
+    if (lsGet('privacy-pref') === 'accepted') { loadGA(); }
+  </script>
+  <link rel="stylesheet" href="fonts.css?v=20260923" />
+  <link rel="stylesheet" href="css/editorial.css?v=20260927" />
+  <noscript><style>.sy-flow .sy-node, .sy-flow .sy-api { opacity: 1 !important; } .sy-flow .sy-node { transform: none !important; } .sy-arrow { transform: none !important; } .sy-ico .ac { stroke-dashoffset: 0 !important; }</style></noscript>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Autodesk PowerMill automation",
+  "serviceType": "Custom PowerMill automation software (PowerMill API and macros)",
+  "description": "Custom applications that drive Autodesk PowerMill through its API and macros: workplanes, tools, toolpaths and NC programs created from the company’s rules, including robot machining jobs.",
+  "url": "https://www.aidedcam.com/powermill-automation.html",
+  "provider": {
+    "@type": "Organization",
+    "name": "AidedCAM",
+    "url": "https://www.aidedcam.com/"
+  },
+  "areaServed": [
+    "Greece",
+    "Italy",
+    "Belgium",
+    "Switzerland",
+    "Austria",
+    "Germany"
+  ],
+  "availableLanguage": [
+    "el",
+    "en",
+    "it"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do we need another software licence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You need your own Autodesk PowerMill licence, with what you already use. Third-party licences are not included in our subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who owns the files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do. The files and data the solution produces stay with your company, also if the subscription stops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How soon does it work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first version is usually in use within a month, depending on what you need. We reply within 48 hours with how we would build it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we have to change the way we work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The solution follows the order, rules and standards you already have. What one of your experienced people does by hand becomes a rule that runs with one button."
+      }
+    }
+  ]
+}
+  </script>
+  <noscript><style>.fade-in { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <style>
+    /* ── nav-back: page-specific link with left-arrow glyph ── */
+    .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: var(--muted); text-decoration: none;
+      font-family: var(--font-mono); font-weight: 400; font-size: 0.72rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .nav-back:hover { color: var(--ink); }
+    .nav-back::before {
+      content: ''; width: 1.05em; height: 1.05em; flex: none;
+      background-color: currentColor;
+      -webkit-mask: var(--ic-arrow-d) center / contain no-repeat;
+              mask: var(--ic-arrow-d) center / contain no-repeat;
+      transform: rotate(90deg);
+      transition: transform 0.25s ease;
+    }
+    .nav-back:hover::before { transform: rotate(90deg) translateY(3px); }
+
+    /* ===== FOOTER (page-specific compact ROI footer) ===== */
+    .roi-footer {
+      padding: 2rem clamp(1.25rem, 5vw, 3rem); border-top: 1px solid var(--line);
+      background: var(--paper);
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 800px; margin: 0 auto; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .roi-footer .brand img { display: block; height: 12px; width: auto; } /* logo artwork, see .nav-logo */
+    .roi-footer-legal {
+      width: 100%; display: flex; justify-content: center; gap: 1.5rem;
+      padding-top: 0.8rem;
+    }
+    .roi-footer-legal a {
+      font-size: 0.78rem; color: var(--muted); text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .roi-footer-legal a:hover { color: var(--accent-deep);
+    }
+
+
+        /* ===== CASE STORY =====
+           A scrollytelling page: the steps scroll on the left while one window on the right stays put
+           and shows the application at that step, zoomed to the part of the screen the step is about
+           (STORY script: .is-on on the step and its shot; the zoom is each shot's --x/--y/--z).
+           Without JS every step reads at full strength and the first shot shows; under reduced motion
+           the switch is instant. The images are frames of the demo recording (test part). */
+        .cs-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-deep); }
+        .cs-hero { padding: clamp(4.5rem, 9vw, 7rem) 0 clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line); }
+        .cs-hero h1 { margin: 1rem 0 0; max-width: 22ch; font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.08; color: var(--ink); }
+        .cs-hero h1 strong { display: block; font-weight: 600; color: var(--accent-deep); }
+        .cs-lead { max-width: 40rem; margin: 1.4rem 0 0; font-size: 1.15rem; line-height: 1.6; color: var(--ink-soft); }
+        .cs-result { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 2rem; }
+        .cs-result s { font-family: var(--font-display); font-weight: 300; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; color: var(--faint); text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+        .cs-result b { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1; color: var(--accent-deep); }
+        .cs-result span { font-size: 0.95rem; color: var(--muted); }
+        .cs-story { padding: clamp(1rem, 3vw, 2rem) 0 clamp(3rem, 6vw, 5rem); }
+        .cs-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); }
+        .cs-steps { grid-column: 1; grid-row: 1; }
+        .cs-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; padding: 2rem 0; transition: opacity 0.4s var(--ease-out); }
+        .cs-armed .cs-step:not(.is-on) { opacity: 0.32; }
+        .cs-num { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; color: var(--accent-deep); }
+        .cs-step h2 { margin: 0.7rem 0 0.8rem; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.2; color: var(--ink); }
+        .cs-step p { margin: 0; max-width: 32rem; font-size: 1.05rem; line-height: 1.65; color: var(--ink-soft); }
+        .cs-stage { grid-column: 2; grid-row: 1; position: sticky; top: max(84px, calc(50vh - 13rem)); align-self: start; margin-top: 26vh; }
+        .cs-frame { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 3px; box-shadow: var(--elev-1); overflow: hidden; }
+        .cs-bar { display: flex; align-items: center; gap: 5px; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); }
+        .cs-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+        .cs-bar span { margin-left: auto; font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+        .cs-view { position: relative; aspect-ratio: 2400 / 1368; overflow: hidden; background: var(--paper-2); }
+        .cs-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+          transform-origin: var(--x) var(--y); transform: scale(1);
+          transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.77, 0, 0.175, 1); }
+        .cs-shot.is-on { opacity: 1; transform: scale(var(--z)); }
+        .cs-note { margin: 0.7rem 0 0; font-size: 0.78rem; color: var(--faint); }
+        .cs-out { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); background: var(--paper-2); text-align: center; }
+        .cs-out h2 { margin: 0 auto; max-width: 24ch; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.15; color: var(--ink); }
+        .cs-out h2 strong { display: block; font-weight: 600; color: var(--accent-deep); }
+        .cs-out p { max-width: 36rem; margin: 1rem auto 0; font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft); }
+        .cs-cta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.8rem 1.2rem; margin-top: 1.8rem; }
+        .cs-all { display: inline-block; margin-top: 1.4rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+        @media (max-width: 900px) {
+          .cs-grid { grid-template-columns: 1fr; gap: 0; }
+          .cs-stage { grid-column: 1; grid-row: 1; top: 64px; z-index: 5; margin: 0; padding: 0.6rem 0 0.8rem; background: var(--paper); }
+          .nav-back { display: none; }  /* as on what-you-gain.html: the logo leads home */
+          .cs-steps { grid-row: 2; }
+          .cs-step { min-height: 58vh; }
+          .cs-cta { flex-direction: column; align-items: stretch; }
+        }
+    
+    /* ===== SYSTEM PAGE =====
+       What AidedCAM uses from one system and where it plugs in. The diagram: four nodes left to
+       right (top to bottom below 900px), the middle two inside a dashed frame named after the
+       system, the link between them labelled with the system's interface. Green is AidedCAM's part.
+       It builds up once on screen (.fade-in -> .visible): nodes in order, then the green lines draw. */
+    .cs-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-deep); }
+    .cs-hero { padding: clamp(4.5rem, 9vw, 7rem) 0 clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line); }
+    .cs-hero h1 { margin: 1rem 0 0; max-width: 22ch; font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.08; color: var(--ink); }
+    .cs-hero h1 strong { display: block; font-weight: 600; color: var(--accent-deep); }
+    .cs-lead { max-width: 42rem; margin: 1.4rem 0 0; font-size: 1.15rem; line-height: 1.6; color: var(--ink-soft); }
+    .sy-sec { padding: clamp(3rem, 6vw, 4.5rem) 0; border-bottom: 1px solid var(--line); }
+    .sy-sec > .container > h2 { margin: 0 0 2rem; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.15; color: var(--ink); }
+
+    .sy-flow { display: grid; grid-template-columns: 1fr 2.3rem 2.3fr 2.3rem 1fr; align-items: stretch; }
+    .sy-frame { grid-column: 3; display: grid; grid-template-columns: 1fr 7rem 1fr; align-items: stretch; position: relative;
+      border: 1.5px dashed var(--line-strong); border-radius: 6px; padding: 2.2rem 0.9rem 0.9rem; }
+    .sy-frame-label { position: absolute; top: 0.7rem; left: 1rem; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .sy-frame-label img { width: 16px; height: 16px; object-fit: contain; }
+    .sy-node { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.1rem 0.9rem 1.2rem;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
+    .sy-node.is-ours { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+    .sy-ico { display: block; width: auto; max-width: 100%; height: 92px; margin: 0 auto 0.9rem; overflow: visible; }
+    .sy-ico path, .sy-ico ellipse { stroke: var(--ink-soft); stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; }
+    .sy-ico .ln { stroke: var(--muted); stroke-width: 0.7; }
+    .sy-ico .ac { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1s var(--ease-out) 0.9s; }
+    .sy-flow.visible .sy-ico .ac { stroke-dashoffset: 0; }
+    .sy-node:not(.is-ours) .sy-ico .ac { stroke: var(--ink-soft); stroke-width: 0.9; stroke-dasharray: none; stroke-dashoffset: 0; }
+    .sy-num { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 500; letter-spacing: 0.14em; color: var(--accent-deep); }
+    .sy-node h3 { margin: 0.35rem 0 0.45rem; font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; line-height: 1.25; color: var(--ink); }
+    .sy-node p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); }
+    .sy-arrow { position: relative; align-self: center; height: 2px; margin: 0 0.35rem; background: var(--line-strong); transform-origin: left; transform: scaleX(0); transition: transform 0.5s var(--ease-out); }
+    .sy-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--line-strong); border-right: 0; }
+    .sy-arrow.is-api { height: 3px; margin: 0 0.5rem; background: var(--accent); }
+    .sy-arrow.is-api::before { content: ""; position: absolute; left: -1px; top: -4px; border: 5px solid transparent; border-right: 7px solid var(--accent); border-left: 0; }
+    .sy-arrow.is-api::after { border-left-color: var(--accent); }
+    .sy-api { position: absolute; left: 50%; bottom: calc(50% + 0.6rem); transform: translateX(-50%); width: 6.6rem; text-align: center; line-height: 1.3;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent-deep); }
+    .sy-link { position: relative; display: flex; align-items: center; }
+    .sy-link .sy-arrow { flex: 1; }
+    .sy-flow .sy-node, .sy-flow .sy-api { opacity: 0; transform: translateY(8px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+    .sy-flow.visible .sy-node, .sy-flow.visible .sy-api { opacity: 1; transform: none; }
+    .sy-flow.visible .sy-arrow { transform: scaleX(1); }
+    .sy-flow.visible .sy-n2 { transition-delay: 0.25s; } .sy-flow.visible .sy-a1 { transition-delay: 0.15s; }
+    .sy-flow.visible .sy-n3, .sy-flow.visible .sy-api { transition-delay: 0.5s; } .sy-flow.visible .sy-a2 { transition-delay: 0.4s; }
+    .sy-flow.visible .sy-n4 { transition-delay: 0.75s; } .sy-flow.visible .sy-a3 { transition-delay: 0.65s; }
+    .sy-legend { display: flex; align-items: center; gap: 0.5rem; margin: 1.2rem 0 0; font-size: 0.85rem; color: var(--muted); }
+    .sy-legend::before { content: ""; width: 18px; height: 3px; background: var(--accent); border-radius: 2px; }
+
+    .sy-use { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); border-top: 1px solid var(--line); }
+    .sy-use li { padding: 1.2rem 1.4rem 1.3rem 0; border-bottom: 1px solid var(--line); }
+    .sy-use b { display: block; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-deep); }
+    .sy-use span { display: block; margin-top: 0.4rem; max-width: 30rem; font-size: 0.98rem; line-height: 1.55; color: var(--ink-soft); }
+    .sy-can { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem 2rem; }
+    .sy-can li { position: relative; padding-left: 1.6rem; font-size: 1.02rem; line-height: 1.5; color: var(--ink); }
+    .sy-can li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.7rem; height: 0.38rem; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+    .sy-built { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; padding: 1.6rem 1.8rem; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; }
+    .sy-built h3 { margin: 0.4rem 0 0.5rem; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; color: var(--ink); }
+    .sy-built p { margin: 0; max-width: 34rem; color: var(--ink-soft); line-height: 1.55; }
+    .sy-built a { display: inline-block; margin-top: 0.9rem; font-size: 0.9rem; font-weight: 600; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+    .sy-result { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 1rem; }
+    .sy-result s { font-family: var(--font-display); font-weight: 300; font-size: 1.9rem; color: var(--faint); text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+    .sy-result b { font-family: var(--font-display); font-weight: 300; font-size: 2.6rem; color: var(--accent-deep); }
+    .sy-result span { flex-basis: 100%; font-size: 0.85rem; color: var(--muted); }
+    .sy-poss { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.6rem 2rem; }
+    .sy-card { margin: 0; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
+    .sy-media { position: relative; aspect-ratio: 16 / 10; background: var(--paper-2); }
+    .sy-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .sy-toggle { position: absolute; z-index: 2; left: 0.6rem; bottom: 0.6rem; width: 30px; height: 30px; padding: 0;
+      display: flex; align-items: center; justify-content: center; color: var(--ink); background: rgba(244, 243, 238, 0.85);
+      border: 1px solid var(--line-strong); border-radius: 2px; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+    .sy-toggle[hidden] { display: none; }
+    .sy-toggle:hover { border-color: var(--ink); background: var(--panel); }
+    .sy-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sy-toggle svg { width: 11px; height: 11px; }
+    .sy-toggle .hv-play, .sy-toggle.is-paused .hv-pause { display: none; }
+    .sy-toggle.is-paused .hv-play { display: block; }
+    .sy-card figcaption { padding: 1.1rem 1.3rem 1.3rem; }
+    .sy-card h3 { margin: 0 0 0.45rem; font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; color: var(--ink); }
+    .sy-card p { margin: 0; line-height: 1.55; color: var(--ink-soft); }
+    .sy-faq details { border-top: 1px solid var(--line); padding: 1rem 0; }
+    .sy-faq details:last-child { border-bottom: 1px solid var(--line); }
+    .sy-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .sy-faq details p { margin: 0.7rem 0 0; max-width: 44rem; line-height: 1.6; color: var(--ink-soft); }
+    .sy-out { padding: clamp(3rem, 6vw, 5rem) 0; background: var(--paper-2); text-align: center; }
+    .sy-out h2 { margin: 0 auto; max-width: 24ch; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.15; color: var(--ink); }
+    .sy-out h2 strong { font-weight: 600; color: var(--accent-deep); }
+    .sy-out p { max-width: 36rem; margin: 1rem auto 0; font-size: 1.05rem; line-height: 1.6; color: var(--ink-soft); }
+    .cs-cta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.8rem 1.2rem; margin-top: 1.8rem; }
+    .cs-all { display: inline-block; margin-top: 1.4rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 900px) {
+      .nav-back { display: none; }
+      .sy-flow, .sy-frame { grid-template-columns: 1fr; }
+      .sy-frame { grid-column: 1; padding-top: 2.4rem; }
+      .sy-arrow, .sy-link { height: 2.4rem; }
+      .sy-arrow { justify-self: center; width: 2px; height: 2rem; margin: 0.2rem 0; transform-origin: top; transform: scaleY(0); }
+      .sy-arrow::after { right: -4px; top: auto; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--line-strong); border-bottom: 0; }
+      .sy-link { justify-content: center; height: 3.2rem; }
+      .sy-link .sy-arrow { flex: none; width: 3px; height: 2.6rem; }
+      .sy-arrow.is-api::before { left: -4px; top: -1px; border: 5px solid transparent; border-bottom: 7px solid var(--accent); border-top: 0; }
+      .sy-arrow.is-api::after { border-top-color: var(--accent); border-left-color: transparent; }
+      .sy-api { left: calc(50% + 1rem); bottom: auto; top: 50%; width: auto; white-space: nowrap; text-align: left; transform: translateY(-50%); }
+      .sy-flow.visible .sy-api { transform: translateY(-50%); }
+      .sy-flow.visible .sy-arrow { transform: scaleY(1); }
+      .sy-built { grid-template-columns: 1fr; }
+      .cs-cta { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/sidebar.css?v=20261005" />
+  <script src="js/sidebar.js?v=20261209" defer></script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="aided-cam-mark.png" alt="AidedCAM" width="30" height="34" />
+        <img class="wordmark" src="aidedcam-wordmark.svg" alt="" width="716" height="67" />
+      </a>
+      <div class="nav-right">
+        <a href="index.html" class="nav-back" data-i18n="case.back">Αρχική</a>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="el">EL</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="it">IT</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="roi-content">
+        <section class="cs-hero">
+          <div class="container">
+            <div class="cs-eyebrow" data-i18n="case.label">Autodesk PowerMill · API και macros</div>
+            <h1 data-i18n-html="case.title">Αυτοματισμός για το PowerMill. <strong>Οι διαδρομές που στήνετε κάθε φορά, με ένα κουμπί.</strong></h1>
+            <p class="cs-lead" data-i18n="case.lead">Φτιάχνουμε εφαρμογές που δουλεύουν το PowerMill για εσάς, μέσω του API και των macros του. Στήνουν επίπεδα εργασίας, εργαλεία, διαδρομές και NC προγράμματα με τους δικούς σας κανόνες, ό,τι σήμερα γίνεται με το χέρι.</p>
+          </div>
+        </section>
+
+        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.how">Πώς δουλεύει</h2>
+            <div class="sy-flow fade-in">
+              <div class="sy-node sy-n1"><svg class="sy-ico" viewBox="-35.8 -5.0 84.5 53.5" width="85" height="54" aria-hidden="true"><path d="M-33.8 19.5L13.0 46.5L13.0 44.7L-33.8 17.7Z" fill="var(--paper-2)"/><path d="M46.8 27.0L13.0 46.5L13.0 44.7L46.8 25.2Z" fill="var(--line)"/><path d="M0.0 -1.8L46.8 25.2L13.0 44.7L-33.8 17.7Z" fill="var(--panel)"/><path d="M-33.8 18.9L13.0 45.9L13.0 44.1L-33.8 17.1Z" fill="var(--paper-2)"/><path d="M46.8 26.4L13.0 45.9L13.0 44.1L46.8 24.6Z" fill="var(--line)"/><path d="M0.0 -2.4L46.8 24.6L13.0 44.1L-33.8 17.1Z" fill="var(--panel)"/><path d="M-33.8 18.3L13.0 45.3L13.0 43.5L-33.8 16.5Z" fill="var(--paper-2)"/><path d="M46.8 25.8L13.0 45.3L13.0 43.5L46.8 24.0Z" fill="var(--line)"/><path d="M0.0 -3.0L46.8 24.0L13.0 43.5L-33.8 16.5Z" fill="var(--panel)"/><path class="ln" pathLength="100" d="M0.0 6.6L19.7 18.0" fill="none"/><path class="ln" pathLength="100" d="M-6.2 10.2L13.5 21.6" fill="none"/><path class="ln" pathLength="100" d="M-12.5 13.8L7.3 25.2" fill="none"/><path d="M-3.1 27.6L13.5 37.2L13.5 24.0L-3.1 14.4Z" fill="var(--paper-2)"/><path d="M27.0 29.4L13.5 37.2L13.5 24.0L27.0 16.2Z" fill="var(--line)"/><path d="M10.4 6.6L27.0 16.2L13.5 24.0L-3.1 14.4Z" fill="var(--panel)"/><path d="M5.2 14.4L13.5 19.2L13.5 13.8L5.2 9.0Z" fill="var(--paper-2)"/><path d="M18.7 16.2L13.5 19.2L13.5 13.8L18.7 10.8Z" fill="var(--line)"/><path d="M10.4 6.0L18.7 10.8L13.5 13.8L5.2 9.0Z" fill="var(--panel)"/></svg><div class="sy-num">01</div><h3 data-i18n="sy.n1_t">Τα δεδομένα σας</h3><p data-i18n="sy.n1_d">Το μοντέλο του κομματιού, τα εργαλεία σας και οι κανόνες που ακολουθεί σήμερα ο προγραμματιστής σας.</p></div>
+              <div class="sy-arrow sy-a1" aria-hidden="true"></div>
+              <div class="sy-frame">
+                <div class="sy-frame-label"><img src="icons/PowerMill.png" alt="" width="16" height="16" loading="lazy"><span data-i18n="sy.frame">Στον υπολογιστή σας</span></div>
+                <div class="sy-node sy-n2 is-ours"><svg class="sy-ico" viewBox="-38.4 -6.8 92.3 59.8" width="92" height="60" aria-hidden="true"><path d="M-36.4 21.0L15.6 51.0L15.6 46.2L-36.4 16.2Z" fill="var(--paper-2)"/><path d="M52.0 30.0L15.6 51.0L15.6 46.2L52.0 25.2Z" fill="var(--line)"/><path d="M0.0 -4.8L52.0 25.2L15.6 46.2L-36.4 16.2Z" fill="var(--panel)"/><path d="M-11.4 9.0L0.0 15.6L0.0 12.6L-11.4 6.0Z" fill="var(--paper-2)"/><path d="M11.4 9.0L0.0 15.6L0.0 12.6L11.4 6.0Z" fill="var(--line)"/><path d="M0.0 -0.6L11.4 6.0L0.0 12.6L-11.4 6.0Z" fill="var(--panel)"/><path d="M-26.0 17.4L-14.5 24.0L-14.5 21.0L-26.0 14.4Z" fill="var(--paper-2)"/><path d="M-3.1 17.4L-14.5 24.0L-14.5 21.0L-3.1 14.4Z" fill="var(--line)"/><path d="M-14.5 7.8L-3.1 14.4L-14.5 21.0L-26.0 14.4Z" fill="var(--panel)"/><path d="M-2.1 27.6L16.6 38.4L16.6 30.6L-2.1 19.8Z" fill="var(--paper-2)"/><path d="M35.3 27.6L16.6 38.4L16.6 30.6L35.3 19.8Z" fill="var(--line)"/><path d="M16.6 9.0L35.3 19.8L16.6 30.6L-2.1 19.8Z" fill="var(--panel)"/><path class="ac" pathLength="100" d="M16.6 9.0L35.3 19.8L16.6 30.6L-2.1 19.8L16.6 9.0" fill="none"/><path class="ac" pathLength="100" d="M12.5 17.4L12.5 22.2L26.0 19.8" fill="none"/></svg><div class="sy-num">02</div><h3 data-i18n="sy.n2_t">Η εφαρμογή της AidedCAM</h3><p data-i18n="sy.n2_d">Ανοίγει δίπλα στο PowerMill. Τη φτιάχνουμε εμείς, με τη σειρά και τους κανόνες της εταιρείας σας.</p></div>
+                <div class="sy-link"><div class="sy-arrow is-api sy-a2" aria-hidden="true"></div><span class="sy-api" data-i18n="sy.link">PowerMill API</span></div>
+                <div class="sy-node sy-n3"><svg class="sy-ico" viewBox="-43.6 -30.5 97.5 86.5" width="98" height="86" aria-hidden="true"><path d="M-41.6 24.0L10.4 54.0L10.4 46.8L-41.6 16.8Z" fill="var(--paper-2)"/><path d="M52.0 30.0L10.4 54.0L10.4 46.8L52.0 22.8Z" fill="var(--line)"/><path d="M0.0 -7.2L52.0 22.8L10.4 46.8L-41.6 16.8Z" fill="var(--panel)"/><path d="M-20.8 19.8L7.8 36.3L7.8 21.9L-20.8 5.4Z" fill="var(--paper-2)"/><path d="M31.2 22.8L7.8 36.3L7.8 21.9L31.2 8.4Z" fill="var(--line)"/><path d="M2.6 -8.1L31.2 8.4L7.8 21.9L-20.8 5.4Z" fill="var(--panel)"/><path d="M-3.0 5.4V-12.6H5.1V5.4A4.0 2.3 0 0 1 -3.0 5.4Z" fill="var(--line)"/><ellipse cx="1.0" cy="-12.6" rx="4.0" ry="2.3" fill="var(--panel)"/><path d="M-7.8 -12.6V-23.4H9.9V-12.6A8.8 5.1 0 0 1 -7.8 -12.6Z" fill="var(--line)"/><ellipse cx="1.0" cy="-23.4" rx="8.8" ry="5.1" fill="var(--panel)"/></svg><div class="sy-num">03</div><h3 data-i18n="sy.n3_t">Το PowerMill κάνει τη δουλειά</h3><p data-i18n="sy.n3_d">Η εφαρμογή δίνει εντολές στο PowerMill μέσω του PowerMill API. Το PowerMill δουλεύει με τα δικά του εργαλεία: διαδρομές, εργαλεία, NC programs.</p></div>
+              </div>
+              <div class="sy-arrow sy-a3" aria-hidden="true"></div>
+              <div class="sy-node sy-n4"><svg class="sy-ico" viewBox="-59.2 -10.4 105.3 78.4" width="105" height="78" aria-hidden="true"><path d="M-57.2 33.0L-26.0 51.0L-26.0 49.5L-57.2 31.5Z" fill="var(--paper-2)"/><path d="M-2.6 37.5L-26.0 51.0L-26.0 49.5L-2.6 36.0Z" fill="var(--line)"/><path d="M-33.8 18.0L-2.6 36.0L-26.0 49.5L-57.2 31.5Z" fill="var(--panel)"/><path class="ln" pathLength="100" d="M-33.8 22.8L-16.1 33.0L-28.1 39.9L-45.7 29.7Z" fill="none"/><path d="M-20.8 54.0L0.0 66.0L0.0 64.5L-20.8 52.5Z" fill="var(--paper-2)"/><path d="M23.4 52.5L0.0 66.0L0.0 64.5L23.4 51.0Z" fill="var(--line)"/><path d="M2.6 39.0L23.4 51.0L0.0 64.5L-20.8 52.5Z" fill="var(--panel)"/><path class="ln" pathLength="100" d="M2.6 43.2L14.0 49.8" fill="none"/><path class="ln" pathLength="100" d="M-2.1 45.9L5.2 50.1" fill="none"/><path class="ln" pathLength="100" d="M-6.8 48.6L4.7 55.2" fill="none"/><path class="ln" pathLength="100" d="M-11.4 51.3L-4.2 55.5" fill="none"/><path d="M-15.6 21.0L18.2 40.5L18.2 26.1L-15.6 6.6Z" fill="var(--paper-2)"/><path d="M44.2 25.5L18.2 40.5L18.2 26.1L44.2 11.1Z" fill="var(--line)"/><path d="M10.4 -8.4L44.2 11.1L18.2 26.1L-15.6 6.6Z" fill="var(--panel)"/><path class="ln" pathLength="100" d="M10.4 -4.2L36.9 11.1L31.2 14.4L4.7 -0.9L-1.0 2.4L25.5 17.7L19.7 21.0L-6.8 5.7" fill="none"/></svg><div class="sy-num">04</div><h3 data-i18n="sy.n4_t">Το αποτέλεσμα</h3><p data-i18n="sy.n4_d">Διαδρομές εργαλείου και G-code για τη μηχανή σας, έτοιμα για έλεγχο.</p></div>
+            </div>
+            <p class="sy-legend" data-i18n="sy.legend">Με πράσινο ό,τι φτιάχνει η AidedCAM.</p>
+          </div>
+        </section>
+
+        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.use_title">Τι χρησιμοποιούμε</h2>
+            <ul class="sy-use fade-in"><li><b>PowerMill API (COM)</b><span data-i18n="sy.u1_d">Η διεπαφή του PowerMill για εξωτερικά προγράμματα. Με αυτήν η εφαρμογή ανοίγει projects, φτιάχνει επίπεδα εργασίας, εργαλεία και διαδρομές, και διαβάζει τα αποτελέσματα.</span></li><li><b>PowerMill macros</b><span data-i18n="sy.u2_d">Η γλώσσα εντολών του PowerMill. Ένα βήμα γράφεται μία φορά και τρέχει ίδιο κάθε φορά.</span></li><li><b>NC programs</b><span data-i18n="sy.u3_d">Τα NC προγράμματα βγαίνουν με τον postprocessor της μηχανής σας.</span></li></ul>
+          </div>
+        </section>
+
+        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.can_title">Τι μπορεί να γίνει αυτόματα</h2>
+            <ul class="sy-can fade-in"><li data-i18n="sy.c1">Διαδρομές για κάθε είδος τρύπας ή χαρακτηριστικού, από τους κανόνες σας</li><li data-i18n="sy.c2">Επίπεδα εργασίας και ένα project ανά κομμάτι, στημένα με τον ίδιο τρόπο</li><li data-i18n="sy.c3">NC προγράμματα και φύλλα στησίματος για τον χειριστή</li><li data-i18n="sy.c4">Εργασίες κατεργασίας με ρομπότ, με έλεγχο εμβέλειας και συγκρούσεων</li></ul>
+          </div>
+        </section>
+
+        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.poss_title">Δείτε τι μπορεί να γίνει</h2>
+            <div class="sy-poss"><figure class="sy-card fade-in"><div class="sy-media"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="960" height="600" poster="video/sys-robot-cell.webp" data-src="video/sys-robot-cell.mp4"></video><button type="button" class="sy-toggle" aria-label="Αναπαραγωγή του βίντεο" data-i18n-aria="a11y.video_play" hidden><svg class="hv-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="hv-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg></button></div><figcaption><h3 data-i18n="sy.p1_t">Από ένα αρχείο STEP σε εργασία ρομπότ, με ένα κλικ</h3><p data-i18n="sy.p1_d">Διαλέγετε το κομμάτι και το ρομποτικό κελί. Το PowerMill στήνει εργαλεία, διαδρομές, ρομπότ και NC πρόγραμμα, και η εμβέλεια και οι συγκρούσεις ελέγχονται πριν πάει κανείς στο κελί.</p></figcaption></figure></div>
+          </div>
+        </section>
+        <script>
+          // The clips play only while on screen, after the page has loaded, like the #lyseis loops (no src in
+          // the markup, data-src). Under reduced motion or Save-Data they stay on their poster; the button
+          // can still start them. A pause from the button holds until the button plays it again.
+          (function () {
+            var cards = document.querySelectorAll('.sy-media');
+            if (!cards.length) return;
+            var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+            function label(key) { var t = window.translations && translations[document.documentElement.lang]; return (t && t[key]) || ''; }
+            function play(v) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            function show(b, paused) {
+              b.classList.toggle('is-paused', paused);
+              b.setAttribute('data-i18n-aria', paused ? 'a11y.video_play' : 'a11y.video_pause');
+              var l = label(paused ? 'a11y.video_play' : 'a11y.video_pause');
+              if (l) b.setAttribute('aria-label', l);   // before the page's translations load, keep the markup's label
+            }
+            cards.forEach(function (c) {
+              var v = c.querySelector('video'), b = c.querySelector('.sy-toggle');
+              b.hidden = false; show(b, true);
+              b.addEventListener('click', function () {
+                if (v.paused) { c.dataset.held = ''; play(v); } else { c.dataset.held = '1'; v.pause(); }
+              });
+              v.addEventListener('play', function () { show(b, false); });
+              v.addEventListener('pause', function () { show(b, true); });
+            });
+            if (still || !('IntersectionObserver' in window)) return;
+            window.addEventListener('load', function () {
+              var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                  var c = e.target, v = c.querySelector('video');
+                  if (e.isIntersecting) { if (!c.dataset.held) play(v); }
+                  else if (!v.paused) v.pause();
+                });
+              }, { threshold: 0.35 });
+              cards.forEach(function (c) { io.observe(c); });
+            });
+          })();
+        </script>
+        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.built_title">Λύση που φτιάξαμε</h2>
+            <div class="sy-built fade-in">
+              <div>
+                <div class="cs-eyebrow" data-i18n="sy.built_title">Λύση που φτιάξαμε</div>
+                <h3 data-i18n="sy.built_t">Αυτοματισμός καλουπιών μέσα σε PowerShape, PowerMill και Siemens NX</h3>
+                <p data-i18n="sy.built_d">Οι τρύπες ψύξης, οι βιδότρυπες και οι κατεργασίες κάθε πλάκας καλουπιού προγραμματίζονται με ένα κουμπί.</p>
+                <a href="mold-cam.html" data-i18n="sy.built_more">Δείτε πώς δουλεύει</a>
+              </div>
+              <p class="sy-result"><s data-i18n="sy.built_v_before">4 μέρες</s><b data-i18n="sy.built_v_after">26 λεπτά</b><span data-i18n="sy.built_what">ανά πλάκα καλουπιού</span></p>
+            </div>
+          </div>
+        </section>
+        <section class="sy-sec sy-faq">
+          <div class="container">
+            <h2 data-i18n="sy.faq_title">Ερωτήσεις</h2>
+            <details><summary data-i18n="sy.faq_lic_q">Χρειάζεται άλλη άδεια λογισμικού;</summary><p data-i18n="sy.faq_lic_a">Χρειάζεστε τη δική σας άδεια Autodesk PowerMill, με ό,τι ήδη χρησιμοποιείτε. Οι άδειες τρίτων δεν περιλαμβάνονται στη συνδρομή μας.</p></details><details><summary data-i18n="sy.faq_data_q">Ποιανού είναι τα αρχεία;</summary><p data-i18n="sy.faq_data_a">Δικά σας. Τα αρχεία και τα δεδομένα που βγάζει η λύση μένουν στην εταιρεία σας, και αν σταματήσει η συνδρομή.</p></details><details><summary data-i18n="sy.faq_time_q">Σε πόσο καιρό δουλεύει;</summary><p data-i18n="sy.faq_time_a">Η πρώτη έκδοση είναι συνήθως σε χρήση μέσα σε έναν μήνα, ανάλογα με το τι χρειάζεστε. Απαντάμε εντός 48 ωρών με το πώς θα τη φτιάχναμε.</p></details><details><summary data-i18n="sy.faq_way_q">Πρέπει να αλλάξουμε τον τρόπο που δουλεύουμε;</summary><p data-i18n="sy.faq_way_a">Όχι. Η λύση ακολουθεί τη σειρά, τους κανόνες και τα πρότυπα που έχετε ήδη. Αυτό που κάνει ένας έμπειρος άνθρωπός σας με το χέρι γίνεται κανόνας που τρέχει με ένα κουμπί.</p></details>
+          </div>
+        </section>
+
+        <script>
+          // the asks on this page count as click_call_to_action, location system_<slug> (the stats page reads location)
+          document.addEventListener('click', function (ev) {
+            var a = ev.target.closest && ev.target.closest('.cs-cta a, .cs-all, .sy-built a');
+            if (a && typeof gaEvent === 'function') gaEvent('click_call_to_action', { text: a.textContent.trim(), href: a.href || '', location: 'system_powermill' });
+          });
+        </script>
+        <section class="sy-out">
+          <div class="container">
+            <h2 data-i18n-html="sy.out_title">Ποια δουλειά στο PowerMill θέλετε <strong>να γίνεται μόνη της;</strong></h2>
+            <p data-i18n="sy.out_text">Πείτε μας ποια είναι. Θα απαντήσουμε εντός 48 ωρών με το πώς θα τη φτιάχναμε.</p>
+            <div class="cs-cta">
+              <a href="index.html#contact" class="btn-primary" data-i18n="case.cta_contact">Περιγράψτε τη δουλειά</a>
+              <a href="call.html" class="btn-secondary" data-i18n="case.cta_call">Κλείστε μια κλήση</a>
+            </div>
+            <a href="index.html#lyseis" class="cs-all" data-i18n="case.cta_all">Όλες οι λύσεις</a>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+    <div class="roi-footer">
+      <div class="brand"><img src="aidedcam-wordmark.svg" alt="AidedCAM" width="716" height="67" loading="lazy" /></div>
+      <div class="roi-footer-legal">
+        <a href="privacy.html" data-i18n="footer.privacy">Απόρρητο</a>
+        <a href="legal.html" data-i18n="footer.legal">Νομικά</a>
+        <a href="javascript:void(0)" onclick="openCookieSettings()" data-i18n="footer.cookie_settings">Ρυθμίσεις Cookies</a>
+      </div>
+    </div>
+  </main>
+
+      <!-- COOKIE CONSENT BANNER -->
+  <div class="consent-banner" id="prefsOverlay">
+    <div class="consent-inner">
+      <p>
+        <span data-i18n="cookie_text">Αυτός ο ιστότοπος χρησιμοποιεί cookies για τη βελτιστοποίηση της λειτουργίας του και την ανάλυση επισκεψιμότητας.</span>
+        <a href="privacy.html" class="consent-privacy-link" data-i18n="cookie_privacy_link">Πολιτική Απορρήτου</a>
+      </p>
+      <div class="consent-actions">
+        <button class="consent-btn consent-btn-accept" id="privacyAccept" data-i18n="cookie_accept">Αποδοχή</button>
+        <button class="consent-btn consent-btn-manage" id="privacyManage" data-i18n="cookie_manage">Διαχείριση προτιμήσεων</button>
+        <button class="consent-btn consent-btn-decline" id="privacyDecline" data-i18n="cookie_decline">Απόρριψη</button>
+      </div>
+    </div>
+    <div class="consent-prefs" id="consentPrefs">
+      <div class="consent-prefs-inner">
+        <p class="consent-prefs-desc" data-i18n="cookie_prefs_desc">Επιλέξτε ποιες κατηγορίες cookies επιθυμείτε να ενεργοποιήσετε. Τα απαραίτητα cookies είναι πάντα ενεργά για τη σωστή λειτουργία του ιστότοπου.</p>
+        <div class="consent-categories">
+          <div class="consent-cat">
+            <input type="checkbox" checked disabled id="cookieNecessary">
+            <label for="cookieNecessary">
+              <span class="consent-cat-name" data-i18n="cookie_cat_necessary">Απαραίτητα</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_necessary_desc">Βασική λειτουργία ιστότοπου</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" checked disabled id="cookieFunctional">
+            <label for="cookieFunctional">
+              <span class="consent-cat-name" data-i18n="cookie_cat_functional">Λειτουργικά</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_functional_desc">Αποθήκευση προτιμήσεων γλώσσας</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" id="cookieAnalytics">
+            <label for="cookieAnalytics">
+              <span class="consent-cat-name" data-i18n="cookie_cat_analytics">Ανάλυση επισκεψιμότητας</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_analytics_desc">Google Analytics, ανώνυμα στατιστικά</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" disabled id="cookieMarketing">
+            <label for="cookieMarketing">
+              <span class="consent-cat-name" data-i18n="cookie_cat_marketing">Διαφημιστικά</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_marketing_desc">Δεν χρησιμοποιούνται αυτήν τη στιγμή</span>
+            </label>
+          </div>
+        </div>
+        <div class="consent-prefs-actions">
+          <button class="consent-btn consent-btn-accept" id="privacySavePrefs" data-i18n="cookie_save">Αποθήκευση προτιμήσεων</button>
+          <button class="consent-btn consent-btn-decline" id="privacyBack" data-i18n="cookie_back">Πίσω</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== TRANSLATIONS =====
+    var translations = {
+      el: {
+        'case.back': 'Αρχική',
+        'sy.how': 'Πώς δουλεύει',
+        'sy.legend': 'Με πράσινο ό,τι φτιάχνει η AidedCAM.',
+        'sy.use_title': 'Τι χρησιμοποιούμε',
+        'sy.can_title': 'Τι μπορεί να γίνει αυτόματα',
+        'sy.built_title': 'Λύση που φτιάξαμε',
+        'sy.built_more': 'Δείτε πώς δουλεύει',
+        'sy.poss_title': 'Δείτε τι μπορεί να γίνει',
+        'a11y.video_pause': 'Παύση του βίντεο',
+        'a11y.video_play': 'Αναπαραγωγή του βίντεο',
+        'sy.faq_title': 'Ερωτήσεις',
+        'sy.faq_lic_q': 'Χρειάζεται άλλη άδεια λογισμικού;',
+        'sy.faq_data_q': 'Ποιανού είναι τα αρχεία;',
+        'sy.faq_data_a': 'Δικά σας. Τα αρχεία και τα δεδομένα που βγάζει η λύση μένουν στην εταιρεία σας, και αν σταματήσει η συνδρομή.',
+        'sy.faq_time_q': 'Σε πόσο καιρό δουλεύει;',
+        'sy.faq_time_a': 'Η πρώτη έκδοση είναι συνήθως σε χρήση μέσα σε έναν μήνα, ανάλογα με το τι χρειάζεστε. Απαντάμε εντός 48 ωρών με το πώς θα τη φτιάχναμε.',
+        'sy.faq_way_q': 'Πρέπει να αλλάξουμε τον τρόπο που δουλεύουμε;',
+        'sy.faq_way_a': 'Όχι. Η λύση ακολουθεί τη σειρά, τους κανόνες και τα πρότυπα που έχετε ήδη. Αυτό που κάνει ένας έμπειρος άνθρωπός σας με το χέρι γίνεται κανόνας που τρέχει με ένα κουμπί.',
+        'case.cta_contact': 'Περιγράψτε τη δουλειά',
+        'case.cta_call': 'Κλείστε μια κλήση',
+        'case.cta_all': 'Όλες οι λύσεις',
+        'sy.frame': 'Στον υπολογιστή σας',
+        'sy.link': 'PowerMill API',
+        'sy.n2_t': 'Η εφαρμογή της AidedCAM',
+        'sy.n2_d': 'Ανοίγει δίπλα στο PowerMill. Τη φτιάχνουμε εμείς, με τη σειρά και τους κανόνες της εταιρείας σας.',
+        'sy.n3_t': 'Το PowerMill κάνει τη δουλειά',
+        'sy.n3_d': 'Η εφαρμογή δίνει εντολές στο PowerMill μέσω του PowerMill API. Το PowerMill δουλεύει με τα δικά του εργαλεία: διαδρομές, εργαλεία, NC programs.',
+        'sy.faq_lic_a': 'Χρειάζεστε τη δική σας άδεια Autodesk PowerMill, με ό,τι ήδη χρησιμοποιείτε. Οι άδειες τρίτων δεν περιλαμβάνονται στη συνδρομή μας.',
+        'sy.out_title': 'Ποια δουλειά στο PowerMill θέλετε <strong>να γίνεται μόνη της;</strong>',
+        'sy.out_text': 'Πείτε μας ποια είναι. Θα απαντήσουμε εντός 48 ωρών με το πώς θα τη φτιάχναμε.',
+        'sy.built_t': 'Αυτοματισμός καλουπιών μέσα σε PowerShape, PowerMill και Siemens NX',
+        'sy.built_d': 'Οι τρύπες ψύξης, οι βιδότρυπες και οι κατεργασίες κάθε πλάκας καλουπιού προγραμματίζονται με ένα κουμπί.',
+        'sy.built_v_before': '4 μέρες',
+        'sy.built_v_after': '26 λεπτά',
+        'sy.built_what': 'ανά πλάκα καλουπιού',
+        'sy.n1_t': 'Τα δεδομένα σας',
+        'sy.n1_d': 'Το μοντέλο του κομματιού, τα εργαλεία σας και οι κανόνες που ακολουθεί σήμερα ο προγραμματιστής σας.',
+        'sy.n4_t': 'Το αποτέλεσμα',
+        'sy.n4_d': 'Διαδρομές εργαλείου και G-code για τη μηχανή σας, έτοιμα για έλεγχο.',
+        'case.label': 'Autodesk PowerMill · API και macros',
+        'case.title': 'Αυτοματισμός για το PowerMill. <strong>Οι διαδρομές που στήνετε κάθε φορά, με ένα κουμπί.</strong>',
+        'case.lead': 'Φτιάχνουμε εφαρμογές που δουλεύουν το PowerMill για εσάς, μέσω του API και των macros του. Στήνουν επίπεδα εργασίας, εργαλεία, διαδρομές και NC προγράμματα με τους δικούς σας κανόνες, ό,τι σήμερα γίνεται με το χέρι.',
+        'sy.u1_d': 'Η διεπαφή του PowerMill για εξωτερικά προγράμματα. Με αυτήν η εφαρμογή ανοίγει projects, φτιάχνει επίπεδα εργασίας, εργαλεία και διαδρομές, και διαβάζει τα αποτελέσματα.',
+        'sy.u2_d': 'Η γλώσσα εντολών του PowerMill. Ένα βήμα γράφεται μία φορά και τρέχει ίδιο κάθε φορά.',
+        'sy.u3_d': 'Τα NC προγράμματα βγαίνουν με τον postprocessor της μηχανής σας.',
+        'sy.c1': 'Διαδρομές για κάθε είδος τρύπας ή χαρακτηριστικού, από τους κανόνες σας',
+        'sy.c2': 'Επίπεδα εργασίας και ένα project ανά κομμάτι, στημένα με τον ίδιο τρόπο',
+        'sy.c3': 'NC προγράμματα και φύλλα στησίματος για τον χειριστή',
+        'sy.c4': 'Εργασίες κατεργασίας με ρομπότ, με έλεγχο εμβέλειας και συγκρούσεων',
+        'sy.p1_t': 'Από ένα αρχείο STEP σε εργασία ρομπότ, με ένα κλικ',
+        'sy.p1_d': 'Διαλέγετε το κομμάτι και το ρομποτικό κελί. Το PowerMill στήνει εργαλεία, διαδρομές, ρομπότ και NC πρόγραμμα, και η εμβέλεια και οι συγκρούσεις ελέγχονται πριν πάει κανείς στο κελί.',
+        'cookie_text': 'Αυτός ο ιστότοπος χρησιμοποιεί cookies για τη βελτιστοποίηση της λειτουργίας του και την ανάλυση επισκεψιμότητας.',
+        'cookie_accept': 'Αποδοχή',
+        'cookie_decline': 'Απόρριψη',
+        'cookie_manage': 'Διαχείριση προτιμήσεων',
+        'cookie_privacy_link': 'Πολιτική Απορρήτου',
+        'cookie_prefs_desc': 'Επιλέξτε ποιες κατηγορίες cookies επιθυμείτε να ενεργοποιήσετε. Τα απαραίτητα cookies είναι πάντα ενεργά για τη σωστή λειτουργία του ιστότοπου.',
+        'cookie_cat_necessary': 'Απαραίτητα',
+        'cookie_cat_necessary_desc': 'Βασική λειτουργία ιστότοπου',
+        'cookie_cat_functional': 'Λειτουργικά',
+        'cookie_cat_functional_desc': 'Αποθήκευση προτιμήσεων γλώσσας',
+        'cookie_cat_analytics': 'Ανάλυση επισκεψιμότητας',
+        'cookie_cat_analytics_desc': 'Google Analytics, ανώνυμα στατιστικά',
+        'cookie_cat_marketing': 'Διαφημιστικά',
+        'cookie_cat_marketing_desc': 'Δεν χρησιμοποιούνται αυτήν τη στιγμή',
+        'cookie_back': 'Πίσω',
+        'cookie_save': 'Αποθήκευση προτιμήσεων',
+        'footer.privacy': 'Απόρρητο',
+        'footer.legal': 'Νομικά',
+        'footer.cookie_settings': 'Ρυθμίσεις Cookies',
+        '_title': 'AidedCAM - Αυτοματισμός PowerMill: διαδρομές και NC προγράμματα με ένα κουμπί',
+        '_description': 'Φτιάχνουμε εφαρμογές που δουλεύουν το Autodesk PowerMill μέσω του API και των macros του: επίπεδα εργασίας, εργαλεία, διαδρομές και NC προγράμματα με τους κανόνες της εταιρείας σας.'
+      },
+      en: {
+        'case.back': 'Home',
+        'sy.how': 'How it works',
+        'sy.legend': 'In green, what AidedCAM builds.',
+        'sy.use_title': 'What we use',
+        'sy.can_title': 'What can be automated',
+        'sy.built_title': 'A solution we built',
+        'sy.built_more': 'See how it works',
+        'sy.poss_title': 'See what is possible',
+        'a11y.video_pause': 'Pause the video',
+        'a11y.video_play': 'Play the video',
+        'sy.faq_title': 'Questions',
+        'sy.faq_lic_q': 'Do we need another software licence?',
+        'sy.faq_data_q': 'Who owns the files?',
+        'sy.faq_data_a': 'You do. The files and data the solution produces stay with your company, also if the subscription stops.',
+        'sy.faq_time_q': 'How soon does it work?',
+        'sy.faq_time_a': 'The first version is usually in use within a month, depending on what you need. We reply within 48 hours with how we would build it.',
+        'sy.faq_way_q': 'Do we have to change the way we work?',
+        'sy.faq_way_a': 'No. The solution follows the order, rules and standards you already have. What one of your experienced people does by hand becomes a rule that runs with one button.',
+        'case.cta_contact': 'Describe the job',
+        'case.cta_call': 'Book a call',
+        'case.cta_all': 'All solutions',
+        'sy.frame': 'On your computer',
+        'sy.link': 'PowerMill API',
+        'sy.n2_t': 'The AidedCAM application',
+        'sy.n2_d': 'It opens next to PowerMill. We build it, in your company’s order and rules.',
+        'sy.n3_t': 'PowerMill does the work',
+        'sy.n3_d': 'The application drives PowerMill through PowerMill API. PowerMill works with its own tools: toolpaths, tools, NC programs.',
+        'sy.faq_lic_a': 'You need your own Autodesk PowerMill licence, with what you already use. Third-party licences are not included in our subscription.',
+        'sy.out_title': 'Which job in PowerMill should <strong>run by itself?</strong>',
+        'sy.out_text': 'Tell us which one. We reply within 48 hours with how we would build it.',
+        'sy.built_t': 'Mould automation inside PowerShape, PowerMill and Siemens NX',
+        'sy.built_d': 'The cooling holes, screw holes and machining of each mould plate are programmed with one button.',
+        'sy.built_v_before': '4 days',
+        'sy.built_v_after': '26 min',
+        'sy.built_what': 'per mould plate',
+        'sy.n1_t': 'Your data',
+        'sy.n1_d': 'The part model, your tools and the rules your programmer follows today.',
+        'sy.n4_t': 'The result',
+        'sy.n4_d': 'Toolpaths and G-code for your machine, ready to check.',
+        'case.label': 'Autodesk PowerMill · API and macros',
+        'case.title': 'Automation for PowerMill. <strong>The toolpaths you set up every time, in one click.</strong>',
+        'case.lead': 'We build applications that drive PowerMill for you, through its API and macros. They set up workplanes, tools, toolpaths and NC programs by your own rules, what is done by hand today.',
+        'sy.u1_d': 'PowerMill’s interface for outside programs. Through it the application opens projects, creates workplanes, tools and toolpaths, and reads the results.',
+        'sy.u2_d': 'PowerMill’s own command language. A step is written once and runs the same every time.',
+        'sy.u3_d': 'The NC programs come out through your machine’s postprocessor.',
+        'sy.c1': 'Toolpaths for each kind of hole or feature, from your rules',
+        'sy.c2': 'Workplanes and one project per part, set up the same way',
+        'sy.c3': 'NC programs and setup sheets for the operator',
+        'sy.c4': 'Robot machining jobs, with reach and collision checks',
+        'sy.p1_t': 'From a STEP file to a robot machining job, in one click',
+        'sy.p1_d': 'Pick the part and the robot cell. PowerMill builds the tools, toolpaths, robot and NC program, and reach and collisions are checked before anyone walks to the cell.',
+        'cookie_text': 'This website uses cookies to optimize functionality and analyze traffic.',
+        'cookie_accept': 'Accept',
+        'cookie_decline': 'Decline',
+        'cookie_manage': 'Manage preferences',
+        'cookie_privacy_link': 'Privacy Policy',
+        'cookie_prefs_desc': 'Choose which categories of cookies you wish to enable. Essential cookies are always active for the proper functioning of the website.',
+        'cookie_cat_necessary': 'Essential',
+        'cookie_cat_necessary_desc': 'Basic website functionality',
+        'cookie_cat_functional': 'Functional',
+        'cookie_cat_functional_desc': 'Language preference storage',
+        'cookie_cat_analytics': 'Analytics',
+        'cookie_cat_analytics_desc': 'Google Analytics, anonymous statistics',
+        'cookie_cat_marketing': 'Marketing',
+        'cookie_cat_marketing_desc': 'Not currently used',
+        'cookie_back': 'Back',
+        'cookie_save': 'Save preferences',
+        'footer.privacy': 'Privacy',
+        'footer.legal': 'Legal',
+        'footer.cookie_settings': 'Cookie Settings',
+        '_title': 'AidedCAM - PowerMill automation: toolpaths and NC programs in one click',
+        '_description': 'We build applications that drive Autodesk PowerMill through its API and macros: workplanes, tools, toolpaths and NC programs following your company’s rules.'
+      },
+      it: {
+        'case.back': 'Home',
+        'sy.how': 'Come funziona',
+        'sy.legend': 'In verde, ciò che costruisce AidedCAM.',
+        'sy.use_title': 'Cosa usiamo',
+        'sy.can_title': 'Cosa si può automatizzare',
+        'sy.built_title': 'Una soluzione realizzata',
+        'sy.built_more': 'Guardate come funziona',
+        'sy.poss_title': 'Guardate cosa si può fare',
+        'a11y.video_pause': 'Metti in pausa il video',
+        'a11y.video_play': 'Riproduci il video',
+        'sy.faq_title': 'Domande',
+        'sy.faq_lic_q': 'Serve un’altra licenza software?',
+        'sy.faq_data_q': 'Di chi sono i file?',
+        'sy.faq_data_a': 'Vostri. I file e i dati che la soluzione produce restano alla vostra azienda, anche se l’abbonamento si ferma.',
+        'sy.faq_time_q': 'In quanto tempo funziona?',
+        'sy.faq_time_a': 'La prima versione è di solito in uso entro un mese, secondo ciò che vi serve. Rispondiamo entro 48 ore con come la costruiremmo.',
+        'sy.faq_way_q': 'Dobbiamo cambiare il modo in cui lavoriamo?',
+        'sy.faq_way_a': 'No. La soluzione segue l’ordine, le regole e gli standard che avete già. Ciò che una vostra persona esperta fa a mano diventa una regola che parte con un pulsante.',
+        'case.cta_contact': 'Descrivete il lavoro',
+        'case.cta_call': 'Prenota una chiamata',
+        'case.cta_all': 'Tutte le soluzioni',
+        'sy.frame': 'Sul vostro computer',
+        'sy.link': 'PowerMill API',
+        'sy.n2_t': 'L’applicazione di AidedCAM',
+        'sy.n2_d': 'Si apre accanto a PowerMill. La costruiamo noi, con l’ordine e le regole della vostra azienda.',
+        'sy.n3_t': 'PowerMill fa il lavoro',
+        'sy.n3_d': 'L’applicazione comanda PowerMill tramite PowerMill API. PowerMill lavora con i suoi strumenti: percorsi, utensili, programmi NC.',
+        'sy.faq_lic_a': 'Vi serve la vostra licenza Autodesk PowerMill, con ciò che usate già. Le licenze di terzi non sono incluse nel nostro abbonamento.',
+        'sy.out_title': 'Quale lavoro in PowerMill volete <strong>che vada da solo?</strong>',
+        'sy.out_text': 'Diteci quale. Rispondiamo entro 48 ore con come lo costruiremmo.',
+        'sy.built_t': 'Automazione stampi dentro PowerShape, PowerMill e Siemens NX',
+        'sy.built_d': 'I fori di raffreddamento, i fori per le viti e le lavorazioni di ogni piastra dello stampo si programmano con un pulsante.',
+        'sy.built_v_before': '4 giorni',
+        'sy.built_v_after': '26 min',
+        'sy.built_what': 'per piastra dello stampo',
+        'sy.n1_t': 'I vostri dati',
+        'sy.n1_d': 'Il modello del pezzo, i vostri utensili e le regole che il vostro programmatore segue oggi.',
+        'sy.n4_t': 'Il risultato',
+        'sy.n4_d': 'Percorsi utensile e G-code per la vostra macchina, pronti da controllare.',
+        'case.label': 'Autodesk PowerMill · API e macro',
+        'case.title': 'Automazione per PowerMill. <strong>I percorsi che impostate ogni volta, con un clic.</strong>',
+        'case.lead': 'Sviluppiamo applicazioni che fanno lavorare PowerMill per voi, tramite la sua API e le sue macro. Impostano piani di lavoro, utensili, percorsi e programmi NC con le vostre regole, ciò che oggi si fa a mano.',
+        'sy.u1_d': 'L’interfaccia di PowerMill per i programmi esterni. Con essa l’applicazione apre progetti, crea piani di lavoro, utensili e percorsi, e legge i risultati.',
+        'sy.u2_d': 'Il linguaggio di comandi di PowerMill. Un passo si scrive una volta e gira uguale ogni volta.',
+        'sy.u3_d': 'I programmi NC escono con il postprocessore della vostra macchina.',
+        'sy.c1': 'Percorsi per ogni tipo di foro o elemento, dalle vostre regole',
+        'sy.c2': 'Piani di lavoro e un progetto per pezzo, impostati sempre allo stesso modo',
+        'sy.c3': 'Programmi NC e schede di attrezzaggio per l’operatore',
+        'sy.c4': 'Lavorazioni con robot, con controllo di portata e collisioni',
+        'sy.p1_t': 'Da un file STEP a un lavoro robot, con un clic',
+        'sy.p1_d': 'Scegliete il pezzo e la cella robot. PowerMill crea utensili, percorsi, robot e programma NC, e portata e collisioni si controllano prima che qualcuno vada alla cella.',
+        'cookie_text': 'Questo sito web utilizza i cookie per ottimizzare le sue funzionalit\u00e0 e analizzare il traffico.',
+        'cookie_accept': 'Accetta',
+        'cookie_decline': 'Rifiuta',
+        'cookie_manage': 'Gestisci preferenze',
+        'cookie_privacy_link': 'Informativa Privacy',
+        'cookie_prefs_desc': 'Scegliete quali categorie di cookie desiderate attivare. I cookie essenziali sono sempre attivi per il corretto funzionamento del sito.',
+        'cookie_cat_necessary': 'Essenziali',
+        'cookie_cat_necessary_desc': 'Funzionalit\u00e0 di base del sito web',
+        'cookie_cat_functional': 'Funzionali',
+        'cookie_cat_functional_desc': 'Memorizzazione preferenza lingua',
+        'cookie_cat_analytics': 'Analitici',
+        'cookie_cat_analytics_desc': 'Google Analytics, statistiche anonime',
+        'cookie_cat_marketing': 'Marketing',
+        'cookie_cat_marketing_desc': 'Attualmente non utilizzati',
+        'cookie_back': 'Indietro',
+        'cookie_save': 'Salva preferenze',
+        'footer.privacy': 'Privacy',
+        'footer.legal': 'Note Legali',
+        'footer.cookie_settings': 'Impostazioni Cookie',
+        '_title': 'AidedCAM - Automazione PowerMill: percorsi e programmi NC con un clic',
+        '_description': 'Sviluppiamo applicazioni che comandano Autodesk PowerMill tramite la sua API e le sue macro: piani di lavoro, utensili, percorsi e programmi NC secondo le regole della vostra azienda.'
+      }
+    };
+
+    // ===== I18N ENGINE =====
+    function setLanguage(lang) {
+      var t = translations[lang];
+      if (!t) return;
+
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) el.placeholder = t[key];
+      });
+
+      document.title = t['_title'] || document.title;
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc && t['_description']) desc.setAttribute('content', t['_description']);
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      lsSet('aidedcam-lang', lang);
+    }
+
+    // Init language
+    var urlLangParam = new URLSearchParams(window.location.search).get('lang');
+    var urlLang = (urlLangParam && translations[urlLangParam]) ? urlLangParam : null;
+    var savedLang = lsGet('aidedcam-lang');
+    // Crawlers render with an English browser: they get the Greek default, so the plain URL is indexed
+    // in Greek and English/Italian are found through the ?lang= alternates.
+    var browserLangCode = navigator.language && !/bot|crawl|spider|slurp|mediapartners|Google-InspectionTool/i.test(navigator.userAgent)
+      ? navigator.language.substring(0, 2) : 'el';
+    var browserLang = browserLangCode === 'el' ? 'el' : browserLangCode === 'it' ? 'it' : 'en';
+    var currentLang = urlLang || savedLang || browserLang;
+    if (currentLang !== 'el') setLanguage(currentLang);
+
+    initScrollAnimations();
+        initStory();
+        initDepth();
+    
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var lang = btn.getAttribute('data-lang');
+        setLanguage(lang);
+        gaEvent('switch_site_language', { site_language: lang });
+        // Update user property so all future events are segmented by language
+        if (window.gtag) gtag('set', 'user_properties', { preferred_language: lang });
+      });
+    });
+
+    // ===== NAVBAR SCROLL =====
+    window.addEventListener('scroll', function() {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ===== SCROLL-TRIGGERED FADE-IN =====
+    function initScrollAnimations() {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+      document.querySelectorAll('.roi-content .fade-in:not(.visible)').forEach(function(el) {
+        observer.observe(el);
+      });
+    }
+
+    // ===== STORY =====
+        // The step nearest the middle of the window is the active one: it reads
+        // at full strength and its shot shows in the window, zoomed to the part of
+        // the screen the step is about (each shot's --x/--y/--z). Without JS the
+        // first shot shows and every step reads normally.
+        // ===== READING DEPTH =====
+        // Each step of the story (or panel of commands) counts once, as it is first
+        // reached, and so does the closing ask: section_became_visible with
+        // section "<page>-step-N" / "<page>-end", which the local stats page reads.
+        // The first step is not counted (everyone who opens the page sees it).
+        function initDepth() {
+          if (!('IntersectionObserver' in window)) return;
+          var seen = {};
+          function mark(name) { if (seen[name]) return; seen[name] = true; gaEvent('section_became_visible', { section: name }); }
+          var parts = document.querySelectorAll('.cs-step, .cm-panel');
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              var i = Array.prototype.indexOf.call(parts, e.target);
+              if (i > 0) mark('powermill-step-' + (i + 1));
+              io.unobserve(e.target);
+            });
+          }, { rootMargin: '-45% 0px -45% 0px' });
+          parts.forEach(function (p) { io.observe(p); });
+          var out = document.querySelector('.cs-out');
+          if (out) {
+            var io2 = new IntersectionObserver(function (entries) {
+              if (entries.some(function (e) { return e.isIntersecting; })) { mark('powermill-end'); io2.disconnect(); }
+            }, { threshold: 0.4 });
+            io2.observe(out);
+          }
+        }
+
+        function initStory() {
+          var story = document.querySelector('.cs-story');
+          var steps = document.querySelectorAll('.cs-step');
+          var shots = document.querySelectorAll('.cs-shot');
+          if (!story || !steps.length || !('IntersectionObserver' in window)) return;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          story.classList.add('cs-armed');
+          function activate(i) {
+            steps.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+            shots.forEach(function (im, k) {
+            im.classList.toggle('is-on', k === i);
+            if (im.tagName !== 'VIDEO') return;
+            if (k === i && !reduce) {
+              if (!im.getAttribute('src')) im.src = im.getAttribute('data-src');
+              var p = im.play(); if (p && p.catch) p.catch(function () {});
+            } else if (!im.paused) { im.pause(); }
+          });
+          }
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) activate(+e.target.getAttribute('data-i')); });
+          }, { rootMargin: '-45% 0px -45% 0px' });
+          steps.forEach(function (s) { io.observe(s); });
+          activate(0);
+          document.querySelectorAll('.cs-cta a, .cs-all').forEach(function (a) {
+            a.addEventListener('click', function () {
+              gaEvent('click_call_to_action', { text: a.textContent.trim(), href: a.href || '', location: 'case_powermill' });
+            });
+          });
+        }
+
+        // ===== COOKIE CONSENT =====
+    (function() {
+      var overlay = document.getElementById('prefsOverlay');
+      var prefsPanel = document.getElementById('consentPrefs');
+      var analyticsCheckbox = document.getElementById('cookieAnalytics');
+
+      function showBanner() { overlay.classList.add('visible'); prefsPanel.classList.remove('visible'); }
+      function hideBanner() { overlay.classList.remove('visible'); prefsPanel.classList.remove('visible'); }
+      function loadPrefs() {
+        try {
+          var prefs = JSON.parse(lsGet('cookie-prefs') || '{}');
+          analyticsCheckbox.checked = !!(prefs && prefs.analytics);
+        } catch(e) { analyticsCheckbox.checked = false; }
+      }
+
+      if (!lsGet('privacy-pref')) { showBanner(); }
+
+      document.getElementById('privacyAccept').addEventListener('click', function() {
+        lsSet('privacy-pref', 'accepted');
+        lsSet('cookie-prefs', JSON.stringify({ analytics: true }));
+        hideBanner();
+        loadGA();
+        gaEvent('accepted_cookie_consent', {});
+      });
+      document.getElementById('privacyDecline').addEventListener('click', function() {
+        lsSet('privacy-pref', 'declined');
+        lsSet('cookie-prefs', JSON.stringify({ analytics: false }));
+        hideBanner();
+        revokeGA();
+      });
+      document.getElementById('privacyManage').addEventListener('click', function() {
+        loadPrefs();
+        prefsPanel.classList.toggle('visible');
+      });
+      document.getElementById('privacyBack').addEventListener('click', function() {
+        prefsPanel.classList.remove('visible');
+      });
+      document.getElementById('privacySavePrefs').addEventListener('click', function() {
+        var prefs = { analytics: analyticsCheckbox.checked };
+        lsSet('cookie-prefs', JSON.stringify(prefs));
+        lsSet('privacy-pref', prefs.analytics ? 'accepted' : 'declined');
+        hideBanner();
+        if (prefs.analytics) {
+          loadGA();
+          gaEvent('accepted_cookie_consent', {});
+        } else {
+          revokeGA();
+        }
+      });
+      window.openCookieSettings = function() {
+        loadPrefs();
+        showBanner();
+        prefsPanel.classList.add('visible');
+      };
+    })();
+
+    // ===== GA HELPER =====
+    function gaEvent(name, params) {
+      if (window.gtag) gtag('event', name, params);
+    }
+  </script>
+
+</body>
+</html>

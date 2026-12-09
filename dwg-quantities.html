@@ -11,13 +11,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta name="theme-color" content="#f4f3ee" />
   <link rel="alternate" hreflang="el" href="https://www.aidedcam.com/dwg-quantities.html" />
-  <link rel="alternate" hreflang="en" href="https://www.aidedcam.com/dwg-quantities.html?lang=en" />
-  <link rel="alternate" hreflang="it" href="https://www.aidedcam.com/dwg-quantities.html?lang=it" />
+  <link rel="alternate" hreflang="en" href="https://www.aidedcam.com/dwg-quantities.en.html" />
+  <link rel="alternate" hreflang="it" href="https://www.aidedcam.com/dwg-quantities.it.html" />
   <link rel="alternate" hreflang="x-default" href="https://www.aidedcam.com/dwg-quantities.html" />
   <!-- Canonical per language: ?lang=en and ?lang=it are their own pages, any other query string folds into
        the plain URL. Set from script rather than in the HTML so a ?lang= page never declares a canonical
        that points away from it. -->
-  <script>(function () { var m = /[?&]lang=(en|it)(&|$)/.exec(location.search), l = document.createElement('link'); l.rel = 'canonical'; l.href = 'https://www.aidedcam.com/dwg-quantities.html' + (m ? '?lang=' + m[1] : ''); document.head.appendChild(l); })();</script>
+  <script>(function () { var m = /[?&]lang=(en|it)(&|$)/.exec(location.search), l = document.createElement('link'); l.rel = 'canonical'; l.href = m ? 'https://www.aidedcam.com/dwg-quantities.' + m[1] + '.html' : 'https://www.aidedcam.com/dwg-quantities.html'; document.head.appendChild(l); })();</script>
   <meta property="og:title" content="AidedCAM - Επιμετρήσεις από DWG" />
   <meta property="og:description" content="Ρίξτε σχέδια DWG ή DXF και πάρτε μήκη, εμβαδά και πλήθη μπλοκ ανά στρώση, σε Excel." />
   <meta property="og:type" content="website" />
@@ -102,7 +102,7 @@
   <link rel="stylesheet" href="css/editorial.css?v=20260927" />
   <link rel="stylesheet" href="css/tools.css?v=20260930" />
   <link rel="stylesheet" href="css/sidebar.css?v=20261005" />
-  <script src="js/sidebar.js?v=20261005" defer></script>
+  <script src="js/sidebar.js?v=20261209" defer></script>
 </head>
 <body>
 

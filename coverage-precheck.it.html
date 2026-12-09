@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AidedCAM - Pre-verifica del diagramma di copertura</title>
+  <meta name="description" content="Pre-verifica gratuita del diagramma di copertura (διάγραμμα κάλυψης) da DWG o DXF: copertura, superficie edificata, volume, verde, prospetto delle superfici e coordinate ΕΓΣΑ87, a confronto con i parametri della zona. Senza installazione, senza registrazione." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="alternate" hreflang="el" href="https://www.aidedcam.com/coverage-precheck.html" />
+  <link rel="alternate" hreflang="en" href="https://www.aidedcam.com/coverage-precheck.en.html" />
+  <link rel="alternate" hreflang="it" href="https://www.aidedcam.com/coverage-precheck.it.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.aidedcam.com/coverage-precheck.html" />
+  <!-- Canonical per language: ?lang=en and ?lang=it are their own pages, any other query string folds into
+       the plain URL. Set from script rather than in the HTML so a ?lang= page never declares a canonical
+       that points away from it. -->
+  <link rel="canonical" href="https://www.aidedcam.com/coverage-precheck.it.html" />
+  <meta property="og:title" content="AidedCAM - Pre-verifica del diagramma di copertura" />
+  <meta property="og:description" content="Pre-verifica gratuita del diagramma di copertura (διάγραμμα κάλυψης) da DWG o DXF: copertura, superficie edificata, volume, verde, prospetto delle superfici e coordinate ΕΓΣΑ87, a confronto con i parametri della zona. Senza installazione, senza registrazione." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.aidedcam.com/coverage-precheck.it.html" />
+  <meta property="og:image" content="https://www.aidedcam.com/og/coverage-precheck.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AidedCAM - Pre-verifica del diagramma di copertura" />
+  <meta property="og:site_name" content="AidedCAM" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AidedCAM - Pre-verifica del diagramma di copertura" />
+  <meta name="twitter:description" content="Pre-verifica gratuita del diagramma di copertura (διάγραμμα κάλυψης) da DWG o DXF: copertura, superficie edificata, volume, verde, prospetto delle superfici e coordinate ΕΓΣΑ87, a confronto con i parametri della zona. Senza installazione, senza registrazione." />
+  <meta name="twitter:image" content="https://www.aidedcam.com/og/coverage-precheck.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Coverage diagram pre-check",
+    "url": "https://www.aidedcam.com/coverage-precheck.html",
+    "description": "Free coverage diagram (διάγραμμα κάλυψης) pre-check from DWG or DXF: coverage, built floor area, volume, planting, area schedule and ΕΓΣΑ87 coordinates, against the zone's terms. No installation, no sign-up.",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any (runs in a web browser)",
+    "browserRequirements": "Requires JavaScript and WebAssembly",
+    "inLanguage": ["el", "en", "it"],
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "image": "https://www.aidedcam.com/og/coverage-precheck.png",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AidedCAM",
+      "url": "https://www.aidedcam.com"
+    }
+  }
+  </script>
+  <!-- Google Analytics - loaded only after cookie consent (copied from calculator.html) -->
+  <script>
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function loadGA() {
+      window['ga-disable-G-81935T6DNE'] = false;
+      if (document.getElementById('ga-script')) {
+        if (window.gtag) gtag('consent', 'update', { analytics_storage: 'granted' });
+        return;
+      }
+      var s = document.createElement('script');
+      s.id = 'ga-script'; s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-81935T6DNE';
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      // Only analytics was consented to; without a default Google treats the ad signals as granted.
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+      var userLang = lsGet('aidedcam-lang') || document.documentElement.lang || 'el';
+      gtag('set', 'user_properties', { preferred_language: userLang });
+      gtag('config', 'G-81935T6DNE');
+    }
+    function revokeGA() {
+      window['ga-disable-G-81935T6DNE'] = true;
+      if (window.gtag) gtag('consent', 'update', { analytics_storage: 'denied' });
+      var root = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (n === '_ga' || n.indexOf('_ga_') === 0) {
+          ['', location.hostname, '.' + root].forEach(function (d) {
+            document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+          });
+        }
+      });
+    }
+    if (lsGet('privacy-pref') === 'accepted') { loadGA(); }
+  </script>
+  <link rel="stylesheet" href="fonts.css?v=20260923" />
+  <link rel="stylesheet" href="css/editorial.css?v=20260927" />
+  <link rel="stylesheet" href="css/tools.css?v=20260930" />
+  <link rel="stylesheet" href="css/sidebar.css?v=20261005" />
+  <script src="js/sidebar.js?v=20261209" defer></script>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.it.html" class="nav-logo">
+        <img src="aided-cam-mark.png" alt="AidedCAM" width="30" height="34" />
+        <img class="wordmark" src="aidedcam-wordmark.svg" alt="" width="716" height="67" />
+      </a>
+      <div class="nav-right">
+        <a href="index.it.html" class="nav-back" data-i18n="cp.back">Home</a>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="el">EL</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="it">IT</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="gv cp">
+    <header class="gv-head">
+      <p class="gv-eyebrow" data-i18n="cp.eyebrow">Strumento</p>
+      <h1 data-i18n="cp.title">Pre-verifica del diagramma di copertura</h1>
+      <p class="gv-lede" data-i18n="cp.lede">Trascinate il DWG o DXF di un permesso di costruire greco e ottenete le grandezze del suo diagramma di copertura (διάγραμμα κάλυψης): copertura, superficie edificata, volume, verde, il prospetto delle superfici e le coordinate dei vertici, a confronto con i parametri della zona.</p>
+      <p class="gv-privacy" data-i18n="cp.privacy">I vostri file restano sul vostro computer; nulla viene caricato.</p>
+      <p class="cp-indicative" data-i18n="cp.indicative">Pre-verifica indicativa — non è un calcolo ufficiale.</p>
+      <p class="gv-cross"><a href="free-tools.it.html" data-i18n="cp.cross">Tutti gli strumenti →</a></p>
+    </header>
+
+    <div class="gv-wrap">
+      <div class="gv-print-head" aria-hidden="true">
+        <img src="aidedcam-wordmark.svg" alt="AidedCAM" width="716" height="67" />
+        <span data-i18n="cp.title">Pre-verifica del diagramma di copertura</span><span id="cpPrintName"></span>
+      </div>
+      <noscript><p class="gv-banner">Το εργαλείο χρειάζεται JavaScript. / The tool needs JavaScript.</p></noscript>
+
+      <section class="gv-bar cp-bar" data-i18n-aria="cp.aria.files" aria-label="File">
+        <label class="gv-btn gv-btn-primary gv-file-label">
+          <input type="file" id="cpInput" accept=".dwg,.dxf" class="gv-visually-hidden" />
+          <span data-i18n="cp.open">Apri file</span>
+        </label>
+        <button type="button" class="gv-btn" id="cpExample" data-i18n="cp.example">Carica esempio DXF</button>
+        <a class="gv-link cp-template-link" id="cpTemplate" href="js/coverage/examples/layer-template.dxf" download="aidedcam-layer-template.dxf" data-i18n="cp.template">Scarica il modello dei layer (DXF)</a>
+        <button type="button" class="gv-btn" id="cpClear" data-i18n="cp.clear" hidden>Svuota</button>
+      </section>
+      <details class="gv-settings cp-template-names" id="cpTemplateNames">
+        <summary data-i18n="cp.template.names">I nomi dei layer del modello</summary>
+        <p class="gv-note" data-i18n="cp.template.text">I layer con questi nomi (senza distinguere maiuscole, -, _ o spazi) vengono assegnati automaticamente.</p>
+        <ul class="cp-names" id="cpNames"></ul>
+      </details>
+
+      <div class="gv-banner" id="cpBanner" role="status" hidden></div>
+      <p class="gv-drop-hint" id="cpDropHint" data-i18n="cp.drop">Trascinate qui un file DWG o DXF, oppure premete «Apri file».</p>
+      <p class="gv-note cp-busy" id="cpBusy" hidden></p>
+      <div class="dq-error" id="cpError" role="alert" hidden></div>
+
+      <div class="cp-panel" id="cpPanel" hidden>
+        <div class="dq-status cp-status" id="cpStatus"></div>
+
+        <section class="cp-step" id="cpStep1">
+          <h2 data-i18n="cp.step1">1. Layer</h2>
+          <p class="gv-note" data-i18n="cp.step1.hint">Assegnate a ogni layer il suo ruolo. I layer del modello si compilano da soli; gli altri ricordano la vostra ultima scelta in questo browser.</p>
+          <p class="gv-note" id="cpAuto" hidden></p>
+          <div class="gv-table-wrap">
+            <table class="gv-table cp-map" id="cpMap">
+              <thead><tr><th data-i18n="cp.col.layer">Layer</th><th class="dq-num" data-i18n="cp.col.outlines">Contorni</th><th class="dq-num" data-i18n="cp.col.area">Area (m²)</th><th data-i18n="cp.col.role">Ruolo</th><th data-i18n="cp.col.level">Livello</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <details class="cp-other" id="cpOther"><summary id="cpOtherSummary"></summary><p class="gv-note" id="cpOtherList"></p></details>
+        </section>
+
+        <section class="cp-step" id="cpStep2">
+          <h2 data-i18n="cp.step2">2. Parametri di zona e altezze</h2>
+          <p class="gv-note" data-i18n="cp.step2.hint">Come li riporta il rilievo topografico. Sono salvati solo in questo browser.</p>
+          <div class="gv-settings-grid cp-terms" id="cpTerms">
+            <label><span data-i18n="cp.term.sd">Indice di edificabilità ΣΔ</span><input type="text" inputmode="decimal" id="cpSd" data-term="sd" /><small class="cp-hint" data-i18n="cp.term.sd.hint">Con più fronti, scrivete il ΣΔ ponderato (206 §2).</small></label>
+            <label><span data-i18n="cp.term.sk">Rapporto di copertura Σ.Κ. (%)</span><input type="text" inputmode="decimal" id="cpSk" data-term="sk" /><small class="cp-hint" data-i18n="cp.term.sk.hint">Oltre il 60% valgono casi particolari (207 §1α).</small></label>
+            <label><span data-i18n="cp.term.hmax">Altezza massima Hmax (m)</span><input type="text" inputmode="decimal" id="cpHmax" data-term="hmax" /><small class="cp-hint" id="cpHmaxHint"></small></label>
+            <label><span data-i18n="cp.term.roofAllow">Tetto consentito (m)</span><input type="text" inputmode="decimal" id="cpRoofAllow" data-term="roofAllow" /></label>
+            <label><span data-i18n="cp.term.h">Altezza di progetto H (m)</span><input type="text" inputmode="decimal" id="cpH" data-term="h" /></label>
+            <label><span data-i18n="cp.term.roof">Altezza del tetto (m)</span><input type="text" inputmode="decimal" id="cpRoof" data-term="roof" /></label>
+            <label><span data-i18n="cp.term.basementAbove">Interrato fuori terra (m)</span><input type="text" inputmode="decimal" id="cpBasementAbove" data-term="basementAbove" /></label>
+            <label><span data-i18n="cp.term.roofVolume">Volume del tetto (m³)</span><input type="text" inputmode="decimal" id="cpRoofVolume" data-term="roofVolume" /><small class="cp-hint" data-i18n="cp.term.roofVolume.hint">Solo se il tetto non è obbligatorio (208 §2).</small></label>
+            <label><span data-i18n="cp.term.entrance">Livello d’ingresso</span><select id="cpEntrance"></select></label>
+            <label class="cp-check"><input type="checkbox" id="cpParking" /><span data-i18n="cp.term.parking">Parcheggi scoperti nel lotto</span></label>
+          </div>
+          <div class="gv-settings-grid cp-terms" id="cpStoreys"></div>
+          <p class="gv-note" data-i18n="cp.term.storey.hint">Da pavimento a pavimento; 3,00 m se non ne indicate un’altra.</p>
+        </section>
+
+        <section class="cp-results" id="cpResults">
+          <div class="cp-results-head">
+            <h2 data-i18n="cp.results">3. Risultati</h2>
+            <span class="cp-export">
+              <button type="button" class="gv-btn" id="cpXlsx" data-i18n="cp.xlsx">Scarica Excel (.xlsx)</button>
+              <button type="button" class="gv-btn" id="cpPrint" data-i18n="cp.print">Stampa / PDF</button>
+            </span>
+          </div>
+          <p class="gv-note" data-i18n="cp.rules.asof">Regole in vigore: Ν.5306/2026 (08.06.2026) e circolare 15494/397/2026.</p>
+          <div class="dq-error" id="cpBlocked" role="alert" hidden></div>
+
+          <div id="cpFigures">
+            <div class="cp-table-head"><h3 data-i18n="cp.col.figure">Grandezza</h3><button type="button" class="gv-link" data-copy="summary" data-i18n="cp.copy">Copia</button></div>
+            <div class="gv-table-wrap">
+              <table class="gv-table cp-summary" id="cpSummary">
+                <thead><tr><th data-i18n="cp.col.figure">Grandezza</th><th data-i18n="cp.col.permitted">Consentito</th><th data-i18n="cp.col.proposed">Di progetto</th><th data-i18n="cp.col.mark">Verifica</th><th data-i18n="cp.col.article">Articolo</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="cp-view">
+              <div class="gv-panel-head">
+                <span data-i18n="cp.drawing">Disegno</span>
+                <span class="gv-tools-controls">
+                  <button type="button" class="gv-link" id="cpFit" data-i18n="cp.fit">Adatta</button>
+                  <button type="button" class="gv-zoom" id="cpZoomOut" data-i18n-aria="cp.zoomout" aria-label="Riduci">−</button>
+                  <button type="button" class="gv-zoom" id="cpZoomIn" data-i18n-aria="cp.zoomin" aria-label="Ingrandisci">+</button>
+                </span>
+              </div>
+              <div class="dq-canvas-box">
+                <canvas class="dq-canvas cp-canvas" id="cpCanvas" role="img" data-i18n-aria="cp.aria.drawing" aria-label="Disegno con i contorni assegnati"></canvas>
+                <div class="dq-tip" id="cpTip" hidden></div>
+              </div>
+              <ul class="cp-legend" id="cpLegend" data-i18n-aria="cp.legend" aria-label="Legenda"></ul>
+            </div>
+
+            <div class="cp-table-head"><h3 data-i18n="cp.schedule">Prospetto delle superfici</h3><button type="button" class="gv-link" data-copy="schedule" data-i18n="cp.copy">Copia</button></div>
+            <div class="gv-table-wrap">
+              <table class="gv-table cp-schedule" id="cpSchedule">
+                <thead><tr><th data-i18n="cp.sch.col.item">Superficie</th><th class="dq-num" data-i18n="cp.sch.col.area">Area (m²)</th><th class="dq-num" data-i18n="cp.sch.col.excluded">Esclusa dal ΣΔ (m²)</th><th class="dq-num" data-i18n="cp.sch.col.counts">Conteggiata nel ΣΔ (m²)</th><th data-i18n="cp.col.note">Nota</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="gv-note" data-i18n="cp.sch.mezzNote">I soppalchi contano nella δόμηση dalla Ν.5197/2025; l’esclusione dei soppalchi del modello del 2022 non vale più.</p>
+
+            <div class="cp-table-head"><h3 data-i18n="cp.coords">Coordinate dei vertici ΕΓΣΑ87</h3><button type="button" class="gv-link" data-copy="coords" data-i18n="cp.copy">Copia</button></div>
+            <p class="gv-banner" id="cpNotEgsa" data-i18n="cp.warn.not-egsa" hidden>Le coordinate non sono in ΕΓΣΑ87: il disegno non è georeferenziato, o le sue unità sono errate.</p>
+            <p class="gv-note" id="cpCoordsNote" hidden></p>
+            <div class="cp-coords">
+              <div class="gv-table-wrap">
+                <table class="gv-table cp-coord" id="cpPlotCoords">
+                  <caption data-i18n="cp.coords.plot">Vertici del lotto</caption>
+                  <thead><tr><th data-i18n="cp.coords.col.n">N.</th><th class="dq-num" data-i18n="cp.coords.col.x">X</th><th class="dq-num" data-i18n="cp.coords.col.y">Y</th><th></th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="gv-table-wrap">
+                <table class="gv-table cp-coord" id="cpBuildingCoords">
+                  <caption data-i18n="cp.coords.building">Vertici dell’edificio (contorno di copertura)</caption>
+                  <thead><tr><th data-i18n="cp.coords.col.n">N.</th><th class="dq-num" data-i18n="cp.coords.col.x">X</th><th class="dq-num" data-i18n="cp.coords.col.y">Y</th><th></th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <h3 data-i18n="cp.warnings">Avvisi</h3>
+          <ul class="gv-check-list cp-warnings" id="cpWarnings"></ul>
+          <p class="cp-disclaimer" data-i18n="cp.disclaimer">Pre-verifica indicativa — non è un calcolo ufficiale. Il diagramma di copertura lo redige e lo firma l’ingegnere.</p>
+        </section>
+      </div>
+
+      <section class="gv-cta">
+        <h2 data-i18n="cp.cta.title">Il diagramma di copertura dentro il vostro CAD?</h2>
+        <p data-i18n="cp.cta.text">Lo configuriamo sui layer e sui modelli del vostro studio, e riscriviamo il diagramma nel vostro CAD.</p>
+        <a class="btn-primary" id="cpCta" href="index.it.html#contact" data-i18n="cp.cta.link">Contattateci</a>
+        <div class="gv-survey" id="cpSurvey">
+          <p data-i18n="cp.survey.q">Come preparate oggi il diagramma di copertura?</p>
+          <button type="button" class="gv-chip" data-answer="hand" data-i18n="cp.survey.hand">A mano o in Excel</button>
+          <button type="button" class="gv-chip" data-answer="software" data-i18n="cp.survey.software">Con un software dedicato</button>
+          <button type="button" class="gv-chip" data-answer="other" data-i18n="cp.survey.other">In altro modo</button>
+          <p class="gv-thanks" id="cpThanks" data-i18n="cp.survey.thanks" hidden>Grazie!</p>
+        </div>
+      </section>
+    </div>
+    <p class="cp-print-disclaimer" data-i18n="cp.disclaimer" aria-hidden="true">Pre-verifica indicativa — non è un calcolo ufficiale. Il diagramma di copertura lo redige e lo firma l’ingegnere.</p>
+  </main>
+
+  <footer class="gv-footer">
+    <img src="aidedcam-wordmark.svg" alt="AidedCAM" width="716" height="67" loading="lazy" />
+    <div class="gv-footer-legal">
+      <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+      <a href="legal.html" data-i18n="footer.legal">Note Legali</a>
+      <a href="javascript:void(0)" onclick="openCookieSettings()" data-i18n="footer.cookie_settings">Impostazioni Cookie</a>
+    </div>
+    <p class="lc-notice"><span data-i18n="cp.notice">Motore geometrico: Eyeshot.</span> Portion of copyright © devDept Software S.r.l. All Rights Reserved.</p>
+  </footer>
+
+  <!-- COOKIE CONSENT BANNER: markup identical to calculator.html lines 925-977 -->
+  <div class="consent-banner" id="prefsOverlay">
+    <div class="consent-inner">
+      <p>
+        <span data-i18n="cookie_text">Questo sito web utilizza i cookie per ottimizzare le sue funzionalità e analizzare il traffico.</span>
+        <a href="privacy.html" class="consent-privacy-link" data-i18n="cookie_privacy_link">Informativa Privacy</a>
+      </p>
+      <div class="consent-actions">
+        <button class="consent-btn consent-btn-accept" id="privacyAccept" data-i18n="cookie_accept">Accetta</button>
+        <button class="consent-btn consent-btn-manage" id="privacyManage" data-i18n="cookie_manage">Gestisci preferenze</button>
+        <button class="consent-btn consent-btn-decline" id="privacyDecline" data-i18n="cookie_decline">Rifiuta</button>
+      </div>
+    </div>
+    <div class="consent-prefs" id="consentPrefs">
+      <div class="consent-prefs-inner">
+        <p class="consent-prefs-desc" data-i18n="cookie_prefs_desc">Scegliete quali categorie di cookie desiderate attivare. I cookie essenziali sono sempre attivi per il corretto funzionamento del sito.</p>
+        <div class="consent-categories">
+          <div class="consent-cat">
+            <input type="checkbox" checked disabled id="cookieNecessary">
+            <label for="cookieNecessary">
+              <span class="consent-cat-name" data-i18n="cookie_cat_necessary">Essenziali</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_necessary_desc">Funzionalità di base del sito web</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" checked disabled id="cookieFunctional">
+            <label for="cookieFunctional">
+              <span class="consent-cat-name" data-i18n="cookie_cat_functional">Funzionali</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_functional_desc">Memorizzazione preferenza lingua</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" id="cookieAnalytics">
+            <label for="cookieAnalytics">
+              <span class="consent-cat-name" data-i18n="cookie_cat_analytics">Analitici</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_analytics_desc">Google Analytics, statistiche anonime</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" disabled id="cookieMarketing">
+            <label for="cookieMarketing">
+              <span class="consent-cat-name" data-i18n="cookie_cat_marketing">Marketing</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_marketing_desc">Attualmente non utilizzati</span>
+            </label>
+          </div>
+        </div>
+        <div class="consent-prefs-actions">
+          <button class="consent-btn consent-btn-accept" id="privacySavePrefs" data-i18n="cookie_save">Salva preferenze</button>
+          <button class="consent-btn consent-btn-decline" id="privacyBack" data-i18n="cookie_back">Indietro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/coverage/i18n-coverage.js?v=20260930"></script>
+  <script>
+    var translations = {
+      el: {
+        "_title": "AidedCAM - Προέλεγχος διαγράμματος κάλυψης",
+        "_description": "Δωρεάν προέλεγχος διαγράμματος κάλυψης από DWG ή DXF: κάλυψη, δόμηση, όγκος, φύτευση, αναλυτικός πίνακας επιφανειών και συντεταγμένες ΕΓΣΑ87, απέναντι στους όρους δόμησης. Χωρίς εγκατάσταση, χωρίς εγγραφή.",
+        "cookie_text": "Αυτός ο ιστότοπος χρησιμοποιεί cookies για τη βελτιστοποίηση της λειτουργίας του και την ανάλυση επισκεψιμότητας.",
+        "cookie_accept": "Αποδοχή",
+        "cookie_decline": "Απόρριψη",
+        "cookie_manage": "Διαχείριση προτιμήσεων",
+        "cookie_privacy_link": "Πολιτική Απορρήτου",
+        "cookie_prefs_desc": "Επιλέξτε ποιες κατηγορίες cookies επιθυμείτε να ενεργοποιήσετε. Τα απαραίτητα cookies είναι πάντα ενεργά για τη σωστή λειτουργία του ιστότοπου.",
+        "cookie_cat_necessary": "Απαραίτητα",
+        "cookie_cat_necessary_desc": "Βασική λειτουργία ιστότοπου",
+        "cookie_cat_functional": "Λειτουργικά",
+        "cookie_cat_functional_desc": "Αποθήκευση προτιμήσεων γλώσσας",
+        "cookie_cat_analytics": "Ανάλυση επισκεψιμότητας",
+        "cookie_cat_analytics_desc": "Google Analytics, ανώνυμα στατιστικά",
+        "cookie_cat_marketing": "Διαφημιστικά",
+        "cookie_cat_marketing_desc": "Δεν χρησιμοποιούνται αυτήν τη στιγμή",
+        "cookie_back": "Πίσω",
+        "cookie_save": "Αποθήκευση προτιμήσεων",
+        "footer.privacy": "Απόρρητο",
+        "footer.legal": "Νομικά",
+        "footer.cookie_settings": "Ρυθμίσεις Cookies",
+      },
+      en: {
+        "_title": "AidedCAM - Coverage diagram pre-check",
+        "_description": "Free coverage diagram (διάγραμμα κάλυψης) pre-check from DWG or DXF: coverage, built floor area, volume, planting, area schedule and ΕΓΣΑ87 coordinates, against the zone's terms. No installation, no sign-up.",
+        "cookie_text": "This website uses cookies to optimize functionality and analyze traffic.",
+        "cookie_accept": "Accept",
+        "cookie_decline": "Decline",
+        "cookie_manage": "Manage preferences",
+        "cookie_privacy_link": "Privacy Policy",
+        "cookie_prefs_desc": "Choose which categories of cookies you wish to enable. Essential cookies are always active for the proper functioning of the website.",
+        "cookie_cat_necessary": "Essential",
+        "cookie_cat_necessary_desc": "Basic website functionality",
+        "cookie_cat_functional": "Functional",
+        "cookie_cat_functional_desc": "Language preference storage",
+        "cookie_cat_analytics": "Analytics",
+        "cookie_cat_analytics_desc": "Google Analytics, anonymous statistics",
+        "cookie_cat_marketing": "Marketing",
+        "cookie_cat_marketing_desc": "Not currently used",
+        "cookie_back": "Back",
+        "cookie_save": "Save preferences",
+        "footer.privacy": "Privacy",
+        "footer.legal": "Legal",
+        "footer.cookie_settings": "Cookie Settings",
+      },
+      it: {
+        "_title": "AidedCAM - Pre-verifica del diagramma di copertura",
+        "_description": "Pre-verifica gratuita del diagramma di copertura (διάγραμμα κάλυψης) da DWG o DXF: copertura, superficie edificata, volume, verde, prospetto delle superfici e coordinate ΕΓΣΑ87, a confronto con i parametri della zona. Senza installazione, senza registrazione.",
+        "cookie_text": "Questo sito web utilizza i cookie per ottimizzare le sue funzionalità e analizzare il traffico.",
+        "cookie_accept": "Accetta",
+        "cookie_decline": "Rifiuta",
+        "cookie_manage": "Gestisci preferenze",
+        "cookie_privacy_link": "Informativa Privacy",
+        "cookie_prefs_desc": "Scegliete quali categorie di cookie desiderate attivare. I cookie essenziali sono sempre attivi per il corretto funzionamento del sito.",
+        "cookie_cat_necessary": "Essenziali",
+        "cookie_cat_necessary_desc": "Funzionalità di base del sito web",
+        "cookie_cat_functional": "Funzionali",
+        "cookie_cat_functional_desc": "Memorizzazione preferenza lingua",
+        "cookie_cat_analytics": "Analitici",
+        "cookie_cat_analytics_desc": "Google Analytics, statistiche anonime",
+        "cookie_cat_marketing": "Marketing",
+        "cookie_cat_marketing_desc": "Attualmente non utilizzati",
+        "cookie_back": "Indietro",
+        "cookie_save": "Salva preferenze",
+        "footer.privacy": "Privacy",
+        "footer.legal": "Note Legali",
+        "footer.cookie_settings": "Impostazioni Cookie",
+      },
+    };
+    // The tool's strings first, then this page's own keys on top.
+    ['el', 'en', 'it'].forEach(function (l) {
+      translations[l] = Object.assign({}, (window.CP_I18N || {})[l] || {}, translations[l]);
+    });
+    window.GV_I18N = translations;
+    var currentLang = 'el';
+
+    function setLanguage(lang) {
+      var t = translations[lang];
+      if (!t) return;
+      currentLang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n-aria');
+        if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+      });
+      document.title = t['_title'] || document.title;
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc && t['_description']) desc.setAttribute('content', t['_description']);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      lsSet('aidedcam-lang', lang);
+      document.dispatchEvent(new CustomEvent('gv:lang', { detail: lang }));
+    }
+
+    try {
+      var urlLangParam = 'it';
+      var urlLang = (urlLangParam && translations[urlLangParam]) ? urlLangParam : null;
+      var savedLang = lsGet('aidedcam-lang');
+      if (savedLang && !translations[savedLang]) savedLang = null;
+      // Crawlers render with an English browser: they get the Greek default, so the plain URL is indexed
+      // in Greek and English/Italian are found through the ?lang= alternates.
+      var browserLangCode = navigator.language && !/bot|crawl|spider|slurp|mediapartners|Google-InspectionTool/i.test(navigator.userAgent)
+        ? navigator.language.substring(0, 2) : 'el';
+      var browserLang = browserLangCode === 'el' ? 'el' : browserLangCode === 'it' ? 'it' : 'en';
+      currentLang = urlLang || savedLang || browserLang;
+      if (currentLang !== 'el') setLanguage(currentLang);
+    } catch (e) { console.error('i18n init:', e); }
+
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { setLanguage(btn.getAttribute('data-lang')); });
+    });
+
+    // ===== COOKIE CONSENT (copied from calculator.html) =====
+    (function () {
+      var overlay = document.getElementById('prefsOverlay');
+      var prefsPanel = document.getElementById('consentPrefs');
+      var analyticsCheckbox = document.getElementById('cookieAnalytics');
+      function showBanner() { overlay.classList.add('visible'); prefsPanel.classList.remove('visible'); }
+      function hideBanner() { overlay.classList.remove('visible'); prefsPanel.classList.remove('visible'); }
+      function loadPrefs() {
+        try {
+          var prefs = JSON.parse(lsGet('cookie-prefs') || '{}');
+          analyticsCheckbox.checked = !!(prefs && prefs.analytics);
+        } catch (e) { analyticsCheckbox.checked = false; }
+      }
+      if (!lsGet('privacy-pref')) { showBanner(); }
+      document.getElementById('privacyAccept').addEventListener('click', function () {
+        lsSet('privacy-pref', 'accepted');
+        lsSet('cookie-prefs', JSON.stringify({ analytics: true }));
+        hideBanner(); loadGA(); gaEvent('accepted_cookie_consent', {});
+      });
+      document.getElementById('privacyDecline').addEventListener('click', function () {
+        lsSet('privacy-pref', 'declined');
+        lsSet('cookie-prefs', JSON.stringify({ analytics: false }));
+        hideBanner(); revokeGA();
+      });
+      document.getElementById('privacyManage').addEventListener('click', function () {
+        loadPrefs(); prefsPanel.classList.toggle('visible');
+      });
+      document.getElementById('privacyBack').addEventListener('click', function () {
+        prefsPanel.classList.remove('visible');
+      });
+      document.getElementById('privacySavePrefs').addEventListener('click', function () {
+        var prefs = { analytics: analyticsCheckbox.checked };
+        lsSet('cookie-prefs', JSON.stringify(prefs));
+        lsSet('privacy-pref', prefs.analytics ? 'accepted' : 'declined');
+        hideBanner();
+        if (prefs.analytics) { loadGA(); gaEvent('accepted_cookie_consent', {}); } else { revokeGA(); }
+      });
+      window.openCookieSettings = function () { loadPrefs(); showBanner(); prefsPanel.classList.add('visible'); };
+    })();
+
+    // ===== GA HELPER: events only exist when the visitor accepted analytics =====
+    function gaEvent(name, params) { if (window.gtag) gtag('event', name, params); }
+    window.gaEvent = gaEvent;
+    // ===== WEB VITALS + JS ERRORS (same events as index.html; gaEvent no-ops until consent) =====
+    (function () {
+      try {
+        new PerformanceObserver(function (list) {
+          var entries = list.getEntries();
+          gaEvent('performance_largest_contentful_paint', { value: Math.round(entries[entries.length - 1].startTime), metric: 'LCP' });
+        }).observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch (e) {}
+      try {
+        var clsValue = 0;
+        new PerformanceObserver(function (list) {
+          list.getEntries().forEach(function (entry) { if (!entry.hadRecentInput) clsValue += entry.value; });
+        }).observe({ type: 'layout-shift', buffered: true });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') gaEvent('performance_cumulative_layout_shift', { value: Math.round(clsValue * 1000), metric: 'CLS' });
+        });
+      } catch (e) {}
+      try {
+        var inpValue = 0;
+        new PerformanceObserver(function (list) {
+          list.getEntries().forEach(function (entry) { if (entry.duration > inpValue) inpValue = entry.duration; });
+        }).observe({ type: 'event', buffered: true });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden' && inpValue > 0) gaEvent('performance_interaction_to_next_paint', { value: Math.round(inpValue), metric: 'INP' });
+        });
+      } catch (e) {}
+      try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (nav) gaEvent('performance_time_to_first_byte', { value: Math.round(nav.responseStart), metric: 'TTFB' });
+      } catch (e) {}
+    })();
+    // An engine error can quote a dropped file's name, which may be a client's: file names are cut out before sending.
+    function scrubError(s) {
+      return String(s || '').replace(/[^\s'"«»()]*\.(dwg|dxf|ifc|nc1|nc|zip|xlsx|xls|csv|txt|tap|cnc|gcode|ngc|mpf|eia|ptp)\b/gi, '[file]').substring(0, 100);
+    }
+    window.addEventListener('error', function (e) {
+      gaEvent('javascript_runtime_error', { message: scrubError(e.message), source: (e.filename || '').substring(0, 100), line: e.lineno || 0 });
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      gaEvent('javascript_unhandled_promise_error', { message: scrubError(e.reason && e.reason.message || e.reason) });
+    });
+  </script>
+  <script type="module" src="js/coverage/ui.js?v=20260930"></script>
+  <script>
+    // Static language copy (_src/i18n-static/build.py): the language buttons go to the sibling files.
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.lang-btn');
+      if (!b) return;
+      var l = b.getAttribute('data-lang'), to = { el: 'coverage-precheck.html', en: 'coverage-precheck.en.html', it: 'coverage-precheck.it.html' }[l];
+      if (!to || l === 'it') return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      try { localStorage.setItem('aidedcam-lang', l); } catch (x) {}
+      location.href = to + location.hash;
+    }, true);
+  </script>
+</body>
+</html>

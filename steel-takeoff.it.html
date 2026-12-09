@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AidedCAM - Distinta acciaio e preventivo di zincatura</title>
+  <meta name="description" content="Distinta acciaio gratuita da file NC1 (DSTV) o IFC: kg e m² per pezzo e per profilo, verifica della vasca di zincatura, costi dalle vostre tariffe, Excel e stampa. Nel browser, nessun caricamento, senza registrazione." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="alternate" hreflang="el" href="https://www.aidedcam.com/steel-takeoff.html" />
+  <link rel="alternate" hreflang="en" href="https://www.aidedcam.com/steel-takeoff.en.html" />
+  <link rel="alternate" hreflang="it" href="https://www.aidedcam.com/steel-takeoff.it.html" />
+  <link rel="alternate" hreflang="x-default" href="https://www.aidedcam.com/steel-takeoff.html" />
+  <!-- Canonical per language: ?lang=en and ?lang=it are their own pages, any other query string folds into
+       the plain URL. Set from script rather than in the HTML so a ?lang= page never declares a canonical
+       that points away from it. -->
+  <link rel="canonical" href="https://www.aidedcam.com/steel-takeoff.it.html" />
+  <meta property="og:title" content="AidedCAM - Distinta acciaio e preventivo di zincatura" />
+  <meta property="og:description" content="Distinta acciaio gratuita da file NC1 (DSTV) o IFC: kg e m² per pezzo e per profilo, verifica della vasca di zincatura, costi dalle vostre tariffe, Excel e stampa. Nel browser, nessun caricamento, senza registrazione." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.aidedcam.com/steel-takeoff.it.html" />
+  <meta property="og:image" content="https://www.aidedcam.com/og/steel-takeoff.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AidedCAM - Distinta acciaio e preventivo di zincatura" />
+  <meta property="og:site_name" content="AidedCAM" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="it_IT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AidedCAM - Distinta acciaio e preventivo di zincatura" />
+  <meta name="twitter:description" content="Distinta acciaio gratuita da file NC1 (DSTV) o IFC: kg e m² per pezzo e per profilo, verifica della vasca di zincatura, costi dalle vostre tariffe, Excel e stampa. Nel browser, nessun caricamento, senza registrazione." />
+  <meta name="twitter:image" content="https://www.aidedcam.com/og/steel-takeoff.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Steel take-off and galvanizing quote",
+    "url": "https://www.aidedcam.com/steel-takeoff.html",
+    "description": "Free steel take-off from NC1 (DSTV) or IFC files: kg and m² per piece and per profile, galvanizing bath check, costs from your own rates, Excel and print. In the browser, nothing uploaded, no sign-up.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (runs in a web browser)",
+    "browserRequirements": "Requires JavaScript and WebAssembly",
+    "inLanguage": ["el", "en", "it"],
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "image": "https://www.aidedcam.com/og/steel-takeoff.png",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AidedCAM",
+      "url": "https://www.aidedcam.com"
+    }
+  }
+  </script>
+  <!-- Google Analytics - loaded only after cookie consent (copied from calculator.html) -->
+  <script>
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function loadGA() {
+      window['ga-disable-G-81935T6DNE'] = false;
+      if (document.getElementById('ga-script')) {
+        if (window.gtag) gtag('consent', 'update', { analytics_storage: 'granted' });
+        return;
+      }
+      var s = document.createElement('script');
+      s.id = 'ga-script'; s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-81935T6DNE';
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      // Only analytics was consented to; without a default Google treats the ad signals as granted.
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      gtag('js', new Date());
+      var userLang = lsGet('aidedcam-lang') || document.documentElement.lang || 'el';
+      gtag('set', 'user_properties', { preferred_language: userLang });
+      gtag('config', 'G-81935T6DNE');
+    }
+    function revokeGA() {
+      window['ga-disable-G-81935T6DNE'] = true;
+      if (window.gtag) gtag('consent', 'update', { analytics_storage: 'denied' });
+      var root = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (n === '_ga' || n.indexOf('_ga_') === 0) {
+          ['', location.hostname, '.' + root].forEach(function (d) {
+            document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+          });
+        }
+      });
+    }
+    if (lsGet('privacy-pref') === 'accepted') { loadGA(); }
+  </script>
+  <link rel="stylesheet" href="fonts.css?v=20260923" />
+  <link rel="stylesheet" href="css/editorial.css?v=20260927" />
+  <link rel="stylesheet" href="css/tools.css?v=20261005" />
+  <link rel="stylesheet" href="css/sidebar.css?v=20261005" />
+  <script src="js/sidebar.js?v=20261209" defer></script>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.it.html" class="nav-logo">
+        <img src="aided-cam-mark.png" alt="AidedCAM" width="30" height="34" />
+        <img class="wordmark" src="aidedcam-wordmark.svg" alt="" width="716" height="67" />
+      </a>
+      <div class="nav-right">
+        <a href="index.it.html" class="nav-back" data-i18n="st.back">Home</a>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="el">EL</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="it">IT</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="gv st">
+    <header class="gv-head">
+      <p class="gv-eyebrow" data-i18n="st.eyebrow">Strumento</p>
+      <h1 data-i18n="st.title">Distinta acciaio e preventivo di zincatura</h1>
+      <p class="gv-lede" data-i18n="st.lede">Trascinate i file NC1 (DSTV) di un progetto, una cartella o uno ZIP, oppure un IFC, e ottenete kg e m² per pezzo e per profilo, il controllo della vasca di zincatura e il costo con le vostre tariffe, in Excel o in stampa.</p>
+      <p class="gv-privacy" data-i18n="st.privacy">I file restano sul vostro computer; non viene caricato nulla.</p>
+      <p class="ip-indicative st-indicative" data-i18n="st.indicative">Valori dai dati nominali dei file. Confrontateli con i disegni d’officina.</p>
+      <p class="gv-cross"><a href="free-tools.it.html" data-i18n="st.cross">Tutti gli strumenti →</a></p>
+    </header>
+
+    <div class="gv-wrap">
+      <noscript><p class="gv-banner">Το εργαλείο χρειάζεται JavaScript. / The tool needs JavaScript.</p></noscript>
+
+      <section class="gv-bar st-bar" data-i18n-aria="st.aria.files" aria-label="File">
+        <label class="gv-btn gv-btn-primary gv-file-label">
+          <input type="file" id="stFiles" multiple accept=".nc1,.nc,.NC1,.NC,.zip,.ifc" class="gv-visually-hidden" />
+          <span data-i18n="st.open">Apri file</span>
+        </label>
+        <label class="gv-btn gv-file-label">
+          <input type="file" id="stFolder" webkitdirectory multiple class="gv-visually-hidden" />
+          <span data-i18n="st.folder">Apri cartella</span>
+        </label>
+        <button type="button" class="gv-btn" id="stExample" data-i18n="st.example">Carica esempio NC1</button>
+        <button type="button" class="gv-btn" id="stExampleIfc" data-i18n="st.example.ifc">Carica esempio IFC</button>
+        <button type="button" class="gv-btn" id="stClear" data-i18n="st.clear" hidden>Svuota</button>
+      </section>
+
+      <div class="gv-banner" id="stBanner" role="status" hidden></div>
+      <p class="gv-drop-hint" id="stDropHint" data-i18n="st.drop">Trascinate qui file NC1, una cartella, uno ZIP o un IFC, oppure premete «Apri file».</p>
+      <p class="gv-note st-busy" id="stBusy" role="status" hidden></p>
+      <div class="dq-error" id="stError" role="alert" hidden></div>
+      <details class="st-skipped" id="stSkipped" hidden>
+        <summary id="stSkippedHead"></summary>
+        <ul id="stSkippedList"></ul>
+      </details>
+
+      <section class="st-panel" id="stPanel" hidden>
+        <div class="gv-print-head"><img src="aidedcam-wordmark.svg" alt="AidedCAM" width="716" height="67" /><span data-i18n="st.title">Distinta acciaio e preventivo di zincatura</span></div>
+        <h2 class="st-h" data-i18n="st.summary">Riepilogo</h2>
+        <dl class="st-summary" id="stSummary"></dl>
+        <p class="gv-note" id="stCapped" hidden></p>
+
+        <section class="st-settings" id="stSettings">
+          <h2 class="st-h" data-i18n="st.settings">Impostazioni</h2>
+          <fieldset class="st-fields">
+            <legend data-i18n="st.set.bath">Vasca di zincatura</legend>
+            <div class="gv-settings-grid">
+              <label><span data-i18n="st.set.bath.length">Lunghezza della vasca (m)</span><input type="text" inputmode="decimal" id="stBath_length" /></label>
+              <label><span data-i18n="st.set.bath.width">Larghezza della vasca (m)</span><input type="text" inputmode="decimal" id="stBath_width" /></label>
+              <label><span data-i18n="st.set.bath.depth">Profondità della vasca (m)</span><input type="text" inputmode="decimal" id="stBath_depth" /></label>
+            </div>
+          </fieldset>
+          <fieldset class="st-fields">
+            <legend data-i18n="st.set.rates">Tariffe</legend>
+            <div class="gv-settings-grid">
+              <label><span data-i18n="st.set.galv">Zincatura (€/kg)</span><input type="text" inputmode="decimal" id="stRate_galv" /></label>
+              <label><span data-i18n="st.set.zinc">Sovrapprezzo zinco (€/kg)</span><input type="text" inputmode="decimal" id="stRate_zinc" /></label>
+              <label><span data-i18n="st.set.paint">Verniciatura (€/m²)</span><input type="text" inputmode="decimal" id="stRate_paint" /></label>
+              <label><span data-i18n="st.set.steel">Materiale acciaio (€/kg)</span><input type="text" inputmode="decimal" id="stRate_steel" /></label>
+              <label><span data-i18n="st.set.minimum">Importo minimo (€)</span><input type="text" inputmode="decimal" id="stRate_minimum" /></label>
+            </div>
+            <label class="st-check"><input type="checkbox" id="stPerGrade" /><span data-i18n="st.set.pergrade">Tariffa del materiale per qualità di acciaio</span></label>
+            <div class="gv-settings-grid" id="stGrades" hidden>
+              <label><span data-i18n="st.set.steel.S235">S235 (€/kg)</span><input type="text" inputmode="decimal" id="stGrade_S235" /></label>
+              <label><span data-i18n="st.set.steel.S275">S275 (€/kg)</span><input type="text" inputmode="decimal" id="stGrade_S275" /></label>
+              <label><span data-i18n="st.set.steel.S355">S355 (€/kg)</span><input type="text" inputmode="decimal" id="stGrade_S355" /></label>
+              <label><span data-i18n="st.set.steel.other">Altra qualità (€/kg)</span><input type="text" inputmode="decimal" id="stGrade_other" /></label>
+            </div>
+            <label class="st-check"><input type="checkbox" id="stVat" /><span data-i18n="st.set.vat">IVA 24%</span></label>
+          </fieldset>
+          <p class="gv-note" data-i18n="st.set.hint">Le impostazioni restano in questo browser. Una tariffa vuota lascia la sua riga fuori dal foglio.</p>
+        </section>
+
+        <div class="st-table-head">
+          <h2 class="st-h" data-i18n="st.table">Per profilo e qualità</h2>
+          <label class="st-sort"><span data-i18n="st.sort">Ordina</span>
+            <select id="stSort">
+              <option value="kg" data-i18n="st.sort.kg">per peso</option>
+              <option value="length" data-i18n="st.sort.length">per lunghezza</option>
+              <option value="mark" data-i18n="st.sort.mark">per marca</option>
+            </select>
+          </label>
+        </div>
+        <p class="gv-note st-table-hint" data-i18n="st.table.hint">Aprite un profilo per vederne i pezzi; un clic su un pezzo lo mostra in 3D.</p>
+        <div class="gv-table-wrap">
+          <table class="gv-table st-table" id="stTable">
+            <thead><tr><th data-i18n="st.th.profile">Profilo · marca</th><th data-i18n="st.th.grade">Qualità · disegno</th><th class="dq-num" data-i18n="st.th.length">Lunghezza</th><th class="dq-num" data-i18n="st.th.qty">Pz.</th><th class="dq-num" data-i18n="st.th.kg">kg</th><th class="dq-num" data-i18n="st.th.m2">m²</th><th data-i18n="st.th.check">Controllo</th><th data-i18n="st.th.bath">Vasca</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <section class="st-view" id="stView" data-i18n-aria="st.view" aria-label="Vista 3D" hidden>
+          <div class="gv-panel-head">
+            <span id="st3dHead"></span>
+            <span class="gv-tools-controls">
+              <button type="button" class="gv-link" data-preset="top" data-i18n="st.3d.top">Pianta</button>
+              <button type="button" class="gv-link" data-preset="front" data-i18n="st.3d.front">Fronte</button>
+              <button type="button" class="gv-link" data-preset="side" data-i18n="st.3d.side">Lato</button>
+              <button type="button" class="gv-link" data-preset="iso" data-i18n="st.3d.iso">Iso</button>
+              <button type="button" class="gv-link" id="st3dFit" data-i18n="st.fit">Adatta</button>
+              <button type="button" class="gv-link" id="st3dModel" aria-pressed="false" data-i18n="st.3d.model" hidden>Modello intero</button>
+            </span>
+          </div>
+          <div class="st-3d-box" id="st3dBox">
+            <p class="ip-3d-note" id="st3dNote" role="status" hidden></p>
+          </div>
+        </section>
+
+        <h2 class="st-h" data-i18n="st.costs">Costi</h2>
+        <div class="gv-table-wrap">
+          <table class="gv-table st-costs" id="stCosts">
+            <thead><tr><th data-i18n="st.cth.line">Voce</th><th class="dq-num" data-i18n="st.cth.qty">Quantità</th><th class="dq-num" data-i18n="st.cth.rate">Tariffa</th><th class="dq-num" data-i18n="st.cth.amount">Importo</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="gv-note st-warn st-unpriced-note" id="stUnpriced" role="status" hidden></p>
+        <p class="gv-note st-bath-note" data-i18n="st.bath.note">Il controllo della vasca è indicativo; conferma lo zincatore.</p>
+        <p class="gv-note st-print-note" data-i18n="st.indicative">Valori dai dati nominali dei file. Confrontateli con i disegni d’officina.</p>
+        <div class="st-outputs">
+          <button type="button" class="gv-btn gv-btn-primary" id="stXlsx" data-i18n="st.xlsx">Scarica Excel</button>
+          <button type="button" class="gv-btn" id="stPrint" data-i18n="st.print">Stampa / PDF</button>
+        </div>
+      </section>
+
+      <p class="gv-note st-v1" data-i18n="st.v1">Non inclusi in questa versione: bulloni e saldature, taglio e nesting, prezzi per classe di zincatura, trasporto.</p>
+
+      <section class="gv-cta">
+        <h2 data-i18n="st.cta.title">Preventivi di zincatura e verniciatura dai vostri file?</h2>
+        <p data-i18n="st.cta.text">Lo realizziamo sul listino e sui modelli di preventivo della vostra azienda, collegato al vostro ERP, con interi progetti elaborati in una volta.</p>
+        <a class="btn-primary" id="stCta" href="index.it.html#contact" data-i18n="st.cta.link">Contattateci</a>
+        <div class="gv-survey" id="stSurvey">
+          <p data-i18n="st.survey.q">Come ricavate oggi i chili per un preventivo?</p>
+          <button type="button" class="gv-chip" data-answer="tekla" data-i18n="st.survey.tekla">Dalla lista di Tekla</button>
+          <button type="button" class="gv-chip" data-answer="hand" data-i18n="st.survey.hand">A mano dai disegni</button>
+          <button type="button" class="gv-chip" data-answer="other" data-i18n="st.survey.other">In un altro modo</button>
+          <p class="gv-thanks" id="stThanks" data-i18n="st.survey.thanks" hidden>Grazie!</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="gv-footer">
+    <img src="aidedcam-wordmark.svg" alt="AidedCAM" width="716" height="67" loading="lazy" />
+    <div class="gv-footer-legal">
+      <a href="privacy.html" data-i18n="footer.privacy">Privacy</a>
+      <a href="legal.html" data-i18n="footer.legal">Note Legali</a>
+      <a href="javascript:void(0)" onclick="openCookieSettings()" data-i18n="footer.cookie_settings">Impostazioni Cookie</a>
+    </div>
+    <p class="lc-notice"><span data-i18n="st.notice">Lettura IFC: web-ifc (ThatOpen Company), MPL-2.0,</span> <a href="https://github.com/ThatOpen/engine_web-ifc" rel="noopener" data-i18n="st.notice.link">il codice su GitHub</a></p>
+  </footer>
+
+  <!-- COOKIE CONSENT BANNER: markup identical to calculator.html lines 925-977 -->
+  <div class="consent-banner" id="prefsOverlay">
+    <div class="consent-inner">
+      <p>
+        <span data-i18n="cookie_text">Questo sito web utilizza i cookie per ottimizzare le sue funzionalità e analizzare il traffico.</span>
+        <a href="privacy.html" class="consent-privacy-link" data-i18n="cookie_privacy_link">Informativa Privacy</a>
+      </p>
+      <div class="consent-actions">
+        <button class="consent-btn consent-btn-accept" id="privacyAccept" data-i18n="cookie_accept">Accetta</button>
+        <button class="consent-btn consent-btn-manage" id="privacyManage" data-i18n="cookie_manage">Gestisci preferenze</button>
+        <button class="consent-btn consent-btn-decline" id="privacyDecline" data-i18n="cookie_decline">Rifiuta</button>
+      </div>
+    </div>
+    <div class="consent-prefs" id="consentPrefs">
+      <div class="consent-prefs-inner">
+        <p class="consent-prefs-desc" data-i18n="cookie_prefs_desc">Scegliete quali categorie di cookie desiderate attivare. I cookie essenziali sono sempre attivi per il corretto funzionamento del sito.</p>
+        <div class="consent-categories">
+          <div class="consent-cat">
+            <input type="checkbox" checked disabled id="cookieNecessary">
+            <label for="cookieNecessary">
+              <span class="consent-cat-name" data-i18n="cookie_cat_necessary">Essenziali</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_necessary_desc">Funzionalità di base del sito web</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" checked disabled id="cookieFunctional">
+            <label for="cookieFunctional">
+              <span class="consent-cat-name" data-i18n="cookie_cat_functional">Funzionali</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_functional_desc">Memorizzazione preferenza lingua</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" id="cookieAnalytics">
+            <label for="cookieAnalytics">
+              <span class="consent-cat-name" data-i18n="cookie_cat_analytics">Analitici</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_analytics_desc">Google Analytics, statistiche anonime</span>
+            </label>
+          </div>
+          <div class="consent-cat">
+            <input type="checkbox" disabled id="cookieMarketing">
+            <label for="cookieMarketing">
+              <span class="consent-cat-name" data-i18n="cookie_cat_marketing">Marketing</span>
+              <span class="consent-cat-desc" data-i18n="cookie_cat_marketing_desc">Attualmente non utilizzati</span>
+            </label>
+          </div>
+        </div>
+        <div class="consent-prefs-actions">
+          <button class="consent-btn consent-btn-accept" id="privacySavePrefs" data-i18n="cookie_save">Salva preferenze</button>
+          <button class="consent-btn consent-btn-decline" id="privacyBack" data-i18n="cookie_back">Indietro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/steel/i18n-steel.js?v=20261005"></script>
+  <script>
+    var translations = {
+      el: {
+        "_title": "AidedCAM - Προμέτρηση χάλυβα και προσφορά γαλβανίσματος",
+        "_description": "Δωρεάν προμέτρηση χάλυβα από αρχεία NC1 (DSTV) ή IFC: κιλά και m² ανά τεμάχιο και διατομή, έλεγχος λουτρού γαλβανίσματος, κόστος από τις δικές σας τιμές, Excel και εκτύπωση. Στον browser, χωρίς ανέβασμα, χωρίς εγγραφή.",
+        "cookie_text": "Αυτός ο ιστότοπος χρησιμοποιεί cookies για τη βελτιστοποίηση της λειτουργίας του και την ανάλυση επισκεψιμότητας.",
+        "cookie_accept": "Αποδοχή",
+        "cookie_decline": "Απόρριψη",
+        "cookie_manage": "Διαχείριση προτιμήσεων",
+        "cookie_privacy_link": "Πολιτική Απορρήτου",
+        "cookie_prefs_desc": "Επιλέξτε ποιες κατηγορίες cookies επιθυμείτε να ενεργοποιήσετε. Τα απαραίτητα cookies είναι πάντα ενεργά για τη σωστή λειτουργία του ιστότοπου.",
+        "cookie_cat_necessary": "Απαραίτητα",
+        "cookie_cat_necessary_desc": "Βασική λειτουργία ιστότοπου",
+        "cookie_cat_functional": "Λειτουργικά",
+        "cookie_cat_functional_desc": "Αποθήκευση προτιμήσεων γλώσσας",
+        "cookie_cat_analytics": "Ανάλυση επισκεψιμότητας",
+        "cookie_cat_analytics_desc": "Google Analytics, ανώνυμα στατιστικά",
+        "cookie_cat_marketing": "Διαφημιστικά",
+        "cookie_cat_marketing_desc": "Δεν χρησιμοποιούνται αυτήν τη στιγμή",
+        "cookie_back": "Πίσω",
+        "cookie_save": "Αποθήκευση προτιμήσεων",
+        "footer.privacy": "Απόρρητο",
+        "footer.legal": "Νομικά",
+        "footer.cookie_settings": "Ρυθμίσεις Cookies",
+      },
+      en: {
+        "_title": "AidedCAM - Steel take-off and galvanizing quote",
+        "_description": "Free steel take-off from NC1 (DSTV) or IFC files: kg and m² per piece and per profile, galvanizing bath check, costs from your own rates, Excel and print. In the browser, nothing uploaded, no sign-up.",
+        "cookie_text": "This website uses cookies to optimize functionality and analyze traffic.",
+        "cookie_accept": "Accept",
+        "cookie_decline": "Decline",
+        "cookie_manage": "Manage preferences",
+        "cookie_privacy_link": "Privacy Policy",
+        "cookie_prefs_desc": "Choose which categories of cookies you wish to enable. Essential cookies are always active for the proper functioning of the website.",
+        "cookie_cat_necessary": "Essential",
+        "cookie_cat_necessary_desc": "Basic website functionality",
+        "cookie_cat_functional": "Functional",
+        "cookie_cat_functional_desc": "Language preference storage",
+        "cookie_cat_analytics": "Analytics",
+        "cookie_cat_analytics_desc": "Google Analytics, anonymous statistics",
+        "cookie_cat_marketing": "Marketing",
+        "cookie_cat_marketing_desc": "Not currently used",
+        "cookie_back": "Back",
+        "cookie_save": "Save preferences",
+        "footer.privacy": "Privacy",
+        "footer.legal": "Legal",
+        "footer.cookie_settings": "Cookie Settings",
+      },
+      it: {
+        "_title": "AidedCAM - Distinta acciaio e preventivo di zincatura",
+        "_description": "Distinta acciaio gratuita da file NC1 (DSTV) o IFC: kg e m² per pezzo e per profilo, verifica della vasca di zincatura, costi dalle vostre tariffe, Excel e stampa. Nel browser, nessun caricamento, senza registrazione.",
+        "cookie_text": "Questo sito web utilizza i cookie per ottimizzare le sue funzionalità e analizzare il traffico.",
+        "cookie_accept": "Accetta",
+        "cookie_decline": "Rifiuta",
+        "cookie_manage": "Gestisci preferenze",
+        "cookie_privacy_link": "Informativa Privacy",
+        "cookie_prefs_desc": "Scegliete quali categorie di cookie desiderate attivare. I cookie essenziali sono sempre attivi per il corretto funzionamento del sito.",
+        "cookie_cat_necessary": "Essenziali",
+        "cookie_cat_necessary_desc": "Funzionalità di base del sito web",
+        "cookie_cat_functional": "Funzionali",
+        "cookie_cat_functional_desc": "Memorizzazione preferenza lingua",
+        "cookie_cat_analytics": "Analitici",
+        "cookie_cat_analytics_desc": "Google Analytics, statistiche anonime",
+        "cookie_cat_marketing": "Marketing",
+        "cookie_cat_marketing_desc": "Attualmente non utilizzati",
+        "cookie_back": "Indietro",
+        "cookie_save": "Salva preferenze",
+        "footer.privacy": "Privacy",
+        "footer.legal": "Note Legali",
+        "footer.cookie_settings": "Impostazioni Cookie",
+      },
+    };
+    // The tool's strings first, then this page's own keys on top.
+    ['el', 'en', 'it'].forEach(function (l) {
+      translations[l] = Object.assign({}, (window.ST_I18N || {})[l] || {}, translations[l]);
+    });
+    window.GV_I18N = translations;
+    var currentLang = 'el';
+
+    function setLanguage(lang) {
+      var t = translations[lang];
+      if (!t) return;
+      currentLang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n-aria');
+        if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+      });
+      document.title = t['_title'] || document.title;
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc && t['_description']) desc.setAttribute('content', t['_description']);
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+      lsSet('aidedcam-lang', lang);
+      document.dispatchEvent(new CustomEvent('gv:lang', { detail: lang }));
+    }
+
+    try {
+      var urlLangParam = 'it';
+      var urlLang = (urlLangParam && translations[urlLangParam]) ? urlLangParam : null;
+      var savedLang = lsGet('aidedcam-lang');
+      if (savedLang && !translations[savedLang]) savedLang = null;
+      // Crawlers render with an English browser: they get the Greek default, so the plain URL is indexed
+      // in Greek and English/Italian are found through the ?lang= alternates.
+      var browserLangCode = navigator.language && !/bot|crawl|spider|slurp|mediapartners|Google-InspectionTool/i.test(navigator.userAgent)
+        ? navigator.language.substring(0, 2) : 'el';
+      var browserLang = browserLangCode === 'el' ? 'el' : browserLangCode === 'it' ? 'it' : 'en';
+      currentLang = urlLang || savedLang || browserLang;
+      if (currentLang !== 'el') setLanguage(currentLang);
+    } catch (e) { console.error('i18n init:', e); }
+
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { setLanguage(btn.getAttribute('data-lang')); });
+    });
+
+    // ===== COOKIE CONSENT (copied from calculator.html) =====
+    (function () {
+      var overlay = document.getElementById('prefsOverlay');
+      var prefsPanel = document.getElementById('consentPrefs');
+      var analyticsCheckbox = document.getElementById('cookieAnalytics');
+      function showBanner() { overlay.classList.add('visible'); prefsPanel.classList.remove('visible'); }
+      function hideBanner() { overlay.classList.remove('visible'); prefsPanel.classList.remove('visible'); }
+      function loadPrefs() {
+        try {
+          var prefs = JSON.parse(lsGet('cookie-prefs') || '{}');
+          analyticsCheckbox.checked = !!(prefs && prefs.analytics);
+        } catch (e) { analyticsCheckbox.checked = false; }
+      }
+      if (!lsGet('privacy-pref')) { showBanner(); }
+      document.getElementById('privacyAccept').addEventListener('click', function () {
+        lsSet('privacy-pref', 'accepted');
+        lsSet('cookie-prefs', JSON.stringify({ analytics: true }));
+        hideBanner(); loadGA(); gaEvent('accepted_cookie_consent', {});
+      });
+      document.getElementById('privacyDecline').addEventListener('click', function () {
+        lsSet('privacy-pref', 'declined');
+        lsSet('cookie-prefs', JSON.stringify({ analytics: false }));
+        hideBanner(); revokeGA();
+      });
+      document.getElementById('privacyManage').addEventListener('click', function () {
+        loadPrefs(); prefsPanel.classList.toggle('visible');
+      });
+      document.getElementById('privacyBack').addEventListener('click', function () {
+        prefsPanel.classList.remove('visible');
+      });
+      document.getElementById('privacySavePrefs').addEventListener('click', function () {
+        var prefs = { analytics: analyticsCheckbox.checked };
+        lsSet('cookie-prefs', JSON.stringify(prefs));
+        lsSet('privacy-pref', prefs.analytics ? 'accepted' : 'declined');
+        hideBanner();
+        if (prefs.analytics) { loadGA(); gaEvent('accepted_cookie_consent', {}); } else { revokeGA(); }
+      });
+      window.openCookieSettings = function () { loadPrefs(); showBanner(); prefsPanel.classList.add('visible'); };
+    })();
+
+    // ===== GA HELPER: events only exist when the visitor accepted analytics =====
+    function gaEvent(name, params) { if (window.gtag) gtag('event', name, params); }
+    window.gaEvent = gaEvent;
+    // ===== WEB VITALS + JS ERRORS (same events as index.html; gaEvent no-ops until consent) =====
+    (function () {
+      try {
+        new PerformanceObserver(function (list) {
+          var entries = list.getEntries();
+          gaEvent('performance_largest_contentful_paint', { value: Math.round(entries[entries.length - 1].startTime), metric: 'LCP' });
+        }).observe({ type: 'largest-contentful-paint', buffered: true });
+      } catch (e) {}
+      try {
+        var clsValue = 0;
+        new PerformanceObserver(function (list) {
+          list.getEntries().forEach(function (entry) { if (!entry.hadRecentInput) clsValue += entry.value; });
+        }).observe({ type: 'layout-shift', buffered: true });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') gaEvent('performance_cumulative_layout_shift', { value: Math.round(clsValue * 1000), metric: 'CLS' });
+        });
+      } catch (e) {}
+      try {
+        var inpValue = 0;
+        new PerformanceObserver(function (list) {
+          list.getEntries().forEach(function (entry) { if (entry.duration > inpValue) inpValue = entry.duration; });
+        }).observe({ type: 'event', buffered: true });
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden' && inpValue > 0) gaEvent('performance_interaction_to_next_paint', { value: Math.round(inpValue), metric: 'INP' });
+        });
+      } catch (e) {}
+      try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        if (nav) gaEvent('performance_time_to_first_byte', { value: Math.round(nav.responseStart), metric: 'TTFB' });
+      } catch (e) {}
+    })();
+    // An engine error can quote a dropped file's name, which may be a client's: file names are cut out before sending.
+    function scrubError(s) {
+      return String(s || '').replace(/[^\s'"«»()]*\.(dwg|dxf|ifc|nc1|nc|zip|xlsx|xls|csv|txt|tap|cnc|gcode|ngc|mpf|eia|ptp)\b/gi, '[file]').substring(0, 100);
+    }
+    window.addEventListener('error', function (e) {
+      gaEvent('javascript_runtime_error', { message: scrubError(e.message), source: (e.filename || '').substring(0, 100), line: e.lineno || 0 });
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      gaEvent('javascript_unhandled_promise_error', { message: scrubError(e.reason && e.reason.message || e.reason) });
+    });
+  </script>
+  <script type="module" src="js/steel/ui.js?v=20261005"></script>
+  <script>
+    // Static language copy (_src/i18n-static/build.py): the language buttons go to the sibling files.
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.lang-btn');
+      if (!b) return;
+      var l = b.getAttribute('data-lang'), to = { el: 'steel-takeoff.html', en: 'steel-takeoff.en.html', it: 'steel-takeoff.it.html' }[l];
+      if (!to || l === 'it') return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      try { localStorage.setItem('aidedcam-lang', l); } catch (x) {}
+      location.href = to + location.hash;
+    }, true);
+  </script>
+</body>
+</html>

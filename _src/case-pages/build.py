@@ -98,7 +98,9 @@ LATHE_STEPS = [('img/lathe-cam/step-1.webp', 40, 45, 1.35), ('img/lathe-cam/step
                ('img/lathe-cam/step-4.webp', 55, 45, 1.35), ('img/lathe-cam/step-5.webp', 40, 32, 1.6), ('img/lathe-cam/step-6.webp', 90, 32, 1.9)]
 
 
-def build(w, PAGE, T, STEPS, BAR, SLUG, PANELS=None):
+def build(w, PAGE, T, STEPS, BAR, SLUG, PANELS=None, main_html=None, css_extra='', head_extra=''):
+    """main_html / css_extra / head_extra: a page with its own body (the system pages, _src/case-pages/systems.py);
+    main_html marks the footer's place with __FOOTER__."""
     EL = T['el']
 
     head = w[:w.index('  <noscript>')]
@@ -185,7 +187,9 @@ def build(w, PAGE, T, STEPS, BAR, SLUG, PANELS=None):
         return f'<img class="cs-shot{on}" src="{m}" alt="" width="2400" height="1368" style="{st}"{"" if i == 0 else " loading=\"lazy\""} />'
     shots_html = ''.join(shot_html(i, *st) for i, st in enumerate(STEPS))
 
-    if PANELS:
+    if main_html:
+        story = ''
+    elif PANELS:
         # the commands, grouped like the add-in's ribbon panels: icon, the add-in's own (English) name,
         # one line on what it does. Names carry no data-i18n: they are the UI's names in every language.
         rows = ''
@@ -234,7 +238,7 @@ def build(w, PAGE, T, STEPS, BAR, SLUG, PANELS=None):
         </section>
 '''
 
-    MAIN = f'''  <main id="main" class="roi-content">
+    MAIN = main_html.replace('__FOOTER__', footer) if main_html else f'''  <main id="main" class="roi-content">
         <section class="cs-hero">
           <div class="container">
             <div class="cs-eyebrow" data-i18n="case.label">{EL['case.label']}</div>
@@ -260,6 +264,8 @@ def build(w, PAGE, T, STEPS, BAR, SLUG, PANELS=None):
     {footer}  </main>
 
     '''
+
+    CSS += css_extra
 
     # ---------- script ----------
     script = w[w.index('  <script>\n    // ===== TRANSLATIONS ====='):w.index('</body>')]
@@ -358,9 +364,9 @@ def build(w, PAGE, T, STEPS, BAR, SLUG, PANELS=None):
     ''' + script[b:]
     assert 'getLeadData' not in script and 'startBarAnimations' not in script, 'leftovers'
 
-    page = (head + '  <noscript><style>.fade-in { opacity: 1 !important; transform: none !important; }</style></noscript>\n'
+    page = (head + head_extra + '  <noscript><style>.fade-in { opacity: 1 !important; transform: none !important; }</style></noscript>\n'
             '  <style>\n' + CSS + '  </style>\n'
-            '  <link rel="stylesheet" href="css/sidebar.css?v=20261005" />\n  <script src="js/sidebar.js?v=20261005" defer></script>\n'
+            '  <link rel="stylesheet" href="css/sidebar.css?v=20261005" />\n  <script src="js/sidebar.js?v=20261209" defer></script>\n'
             '</head>\n<body>\n\n' + nav + MAIN + consent + script + '</body>\n</html>\n')
     page = page.replace('__SLUG__', SLUG)
     open(PAGE, 'w', encoding='utf-8', newline='\n').write(page)

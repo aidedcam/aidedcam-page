@@ -7,13 +7,13 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/?lang=en</loc>
+    <loc>https://www.aidedcam.com/index.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/?lang=it</loc>
+    <loc>https://www.aidedcam.com/index.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -25,13 +25,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/what-you-gain.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/what-you-gain.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/what-you-gain.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/what-you-gain.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -43,13 +43,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/lathe-cam.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/lathe-cam.en.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/lathe-cam.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/lathe-cam.it.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -61,13 +61,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/mold-cam.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/mold-cam.en.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/mold-cam.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/mold-cam.it.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -79,13 +79,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/projects-app.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/projects-app.en.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/projects-app.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/projects-app.it.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -97,13 +97,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/revit-commands.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/revit-commands.en.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/revit-commands.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/revit-commands.it.html</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -115,13 +115,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/calculator.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/calculator.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/calculator.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/calculator.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -133,13 +133,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/gcode-viewer.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/gcode-viewer.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/gcode-viewer.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/gcode-viewer.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -151,13 +151,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/milling-gcode-viewer.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/milling-gcode-viewer.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/milling-gcode-viewer.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/milling-gcode-viewer.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -169,13 +169,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/free-tools.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/free-tools.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/free-tools.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/free-tools.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -187,13 +187,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/laser-dxf-checker.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/laser-dxf-checker.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/laser-dxf-checker.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/laser-dxf-checker.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -205,13 +205,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/dwg-quantities.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/dwg-quantities.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/dwg-quantities.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/dwg-quantities.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -223,13 +223,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/coverage-precheck.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/coverage-precheck.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/coverage-precheck.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/coverage-precheck.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -241,13 +241,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/ifc-plans.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/ifc-plans.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/ifc-plans.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/ifc-plans.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -259,15 +259,177 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/steel-takeoff.html?lang=en</loc>
+    <loc>https://www.aidedcam.com/steel-takeoff.en.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aidedcam.com/steel-takeoff.html?lang=it</loc>
+    <loc>https://www.aidedcam.com/steel-takeoff.it.html</loc>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/siemens-nx-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/siemens-nx-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/siemens-nx-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/powermill-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/powermill-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/powermill-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/powershape-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/powershape-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/powershape-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/revit-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/revit-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/revit-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/fusion-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/fusion-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/fusion-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/featurecam-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/featurecam-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/featurecam-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/inventor-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/inventor-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/inventor-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/autocad-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/autocad-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/autocad-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/topsolid-automation.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/topsolid-automation.en.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.aidedcam.com/topsolid-automation.it.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

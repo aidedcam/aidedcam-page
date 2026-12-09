@@ -170,12 +170,19 @@ CSS = '''
     .sy-num { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 500; letter-spacing: 0.14em; color: var(--accent-deep); }
     .sy-node h3 { margin: 0.35rem 0 0.45rem; font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; line-height: 1.25; color: var(--ink); }
     .sy-node p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); }
-    .sy-arrow { position: relative; align-self: center; height: 2px; margin: 0 0.35rem; background: var(--line-strong); transform-origin: left; transform: scaleX(0); transition: transform 0.5s var(--ease-out); }
-    .sy-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--line-strong); border-right: 0; }
-    .sy-arrow.is-api { height: 3px; margin: 0 0.5rem; background: var(--accent); }
-    .sy-arrow.is-api::before { content: ""; position: absolute; left: -1px; top: -4px; border: 5px solid transparent; border-right: 7px solid var(--accent); border-left: 0; }
-    .sy-arrow.is-api::after { border-left-color: var(--accent); }
-    .sy-api { position: absolute; left: 50%; bottom: calc(50% + 0.6rem); transform: translateX(-50%); width: 6.6rem; text-align: center; line-height: 1.3;
+    /* arrows: a line with SVG chevron heads (crisp at any size); the line runs into each chevron's tip */
+    .sy-arrow { display: flex; align-items: center; align-self: center; margin: 0 0.45rem; color: var(--line-strong);
+      transform-origin: left; transform: scaleX(0); transition: transform 0.5s var(--ease-out); }
+    .sy-arrow i { flex: 1; height: 1.5px; border-radius: 1px; background: currentColor; }
+    .sy-head { flex: none; width: 8px; height: 10px; overflow: visible; }
+    .sy-head path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .sy-head-r { margin-left: -6.5px; }
+    .sy-head-l { margin-right: -6.5px; transform: rotate(180deg); }
+    .sy-arrow.is-api { margin: 0 0.6rem; color: var(--accent); }
+    .sy-arrow.is-api i { height: 2px; }
+    .sy-arrow.is-api .sy-head path { stroke-width: 1.9; }
+    /* centred by left/right, not by transform: the fade-in below animates the transform */
+    .sy-api { position: absolute; left: 0; right: 0; bottom: calc(50% + 0.6rem); margin: 0 auto; width: 6.6rem; text-align: center; line-height: 1.3;
       font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent-deep); }
     .sy-link { position: relative; display: flex; align-items: center; }
     .sy-link .sy-arrow { flex: 1; }
@@ -213,15 +220,29 @@ CSS = '''
     .sy-toggle[hidden] { display: none; }
     .sy-toggle:hover { border-color: var(--ink); background: var(--panel); }
     .sy-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .sy-toggle svg { width: 11px; height: 11px; }
-    .sy-toggle .hv-play, .sy-toggle.is-paused .hv-pause { display: none; }
-    .sy-toggle.is-paused .hv-play { display: block; }
+    /* play and pause sit on top of each other and turn into one another; a press shrinks the button */
+    .sy-toggle svg { position: absolute; width: 11px; height: 11px; transition: opacity 0.15s ease, transform 0.2s var(--ease-out); }
+    .sy-toggle .hv-play, .sy-toggle.is-paused .hv-pause { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+    .sy-toggle.is-paused .hv-pause { transform: rotate(90deg) scale(0.6); }
+    .sy-toggle.is-paused .hv-play { opacity: 1; transform: none; }
+    .sy-toggle { transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out); }
+    .sy-toggle:active { transform: scale(0.96); transition-duration: 0.08s; }
     .sy-card figcaption { padding: 1.1rem 1.3rem 1.3rem; }
     .sy-card h3 { margin: 0 0 0.45rem; font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; color: var(--ink); }
     .sy-card p { margin: 0; line-height: 1.55; color: var(--ink-soft); }
+    /* FAQ: "+" turns into "x" like the homepage FAQ, and the answer opens to its height (browsers
+       without ::details-content open it at once) */
+    .sy-faq { interpolate-size: allow-keywords; }
     .sy-faq details { border-top: 1px solid var(--line); padding: 1rem 0; }
     .sy-faq details:last-child { border-bottom: 1px solid var(--line); }
-    .sy-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .sy-faq summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .sy-faq summary::-webkit-details-marker { display: none; }
+    .sy-faq summary::after { content: "+"; flex: none; font-weight: 300; font-size: 1.5rem; line-height: 1; color: var(--accent); transition: transform 0.2s ease; }
+    .sy-faq details[open] summary::after { transform: rotate(45deg); }
+    .sy-faq summary:hover { color: var(--accent-deep); }
+    .sy-faq details::details-content { block-size: 0; overflow: hidden; transition: block-size 0.25s var(--ease-out), content-visibility 0.25s allow-discrete; }
+    .sy-faq details[open]::details-content { block-size: auto; }
+    .cs-cta a:active { transform: scale(0.96); transition-duration: 0.08s; }
     .sy-faq details p { margin: 0.7rem 0 0; max-width: 44rem; line-height: 1.6; color: var(--ink-soft); }
     .sy-out { padding: clamp(3rem, 6vw, 5rem) 0; background: var(--paper-2); text-align: center; }
     .sy-out h2 { margin: 0 auto; max-width: 24ch; font-family: var(--font-display); font-weight: 300; font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.15; color: var(--ink); }
@@ -234,13 +255,14 @@ CSS = '''
       .sy-flow, .sy-frame { grid-template-columns: 1fr; }
       .sy-frame { grid-column: 1; padding-top: 2.4rem; }
       .sy-arrow, .sy-link { height: 2.4rem; }
-      .sy-arrow { justify-self: center; width: 2px; height: 2rem; margin: 0.2rem 0; transform-origin: top; transform: scaleY(0); }
-      .sy-arrow::after { right: -4px; top: auto; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--line-strong); border-bottom: 0; }
+      .sy-arrow { justify-self: center; flex-direction: column; width: 10px; height: 2rem; margin: 0.2rem 0; transform-origin: top; transform: scaleY(0); }
+      .sy-arrow i { width: 1.5px; height: auto; }
+      .sy-head-r { margin: -6.5px 0 0; transform: rotate(90deg); }
+      .sy-head-l { margin: 0 0 -6.5px; transform: rotate(-90deg); }
+      .sy-arrow.is-api i { width: 2px; }
       .sy-link { justify-content: center; height: 3.2rem; }
-      .sy-link .sy-arrow { flex: none; width: 3px; height: 2.6rem; }
-      .sy-arrow.is-api::before { left: -4px; top: -1px; border: 5px solid transparent; border-bottom: 7px solid var(--accent); border-top: 0; }
-      .sy-arrow.is-api::after { border-top-color: var(--accent); border-left-color: transparent; }
-      .sy-api { left: calc(50% + 1rem); bottom: auto; top: 50%; width: auto; white-space: nowrap; text-align: left; transform: translateY(-50%); }
+      .sy-link .sy-arrow { flex: none; height: 2.6rem; margin: 0; }
+      .sy-api { left: calc(50% + 1rem); right: auto; margin: 0; bottom: auto; top: 50%; width: auto; white-space: nowrap; text-align: left; transform: translateY(-50%); }
       .sy-flow.visible .sy-api { transform: translateY(-50%); }
       .sy-flow.visible .sy-arrow { transform: scaleY(1); }
       .sy-built { grid-template-columns: 1fr; }
@@ -266,14 +288,14 @@ def page(w, S):
     icon_img = f'<img src="icons/{ICON}" alt="" width="16" height="16" loading="lazy">' if ICON else ''
     flow = f'''<div class="sy-flow fade-in">
               {node(1)}
-              <div class="sy-arrow sy-a1" aria-hidden="true"></div>
+              <div class="sy-arrow sy-a1" aria-hidden="true"><i></i><svg class="sy-head sy-head-r" viewBox="0 0 8 10"><path d="M1.5 1.5 6.5 5 1.5 8.5"/></svg></div>
               <div class="sy-frame">
                 <div class="sy-frame-label">{icon_img}{tx("sy.frame")}</div>
                 {node(2)}
-                <div class="sy-link"><div class="sy-arrow is-api sy-a2" aria-hidden="true"></div><span class="sy-api" data-i18n="sy.link">{EL["sy.link"]}</span></div>
+                <div class="sy-link"><div class="sy-arrow is-api sy-a2" aria-hidden="true"><svg class="sy-head sy-head-l" viewBox="0 0 8 10"><path d="M1.5 1.5 6.5 5 1.5 8.5"/></svg><i></i><svg class="sy-head sy-head-r" viewBox="0 0 8 10"><path d="M1.5 1.5 6.5 5 1.5 8.5"/></svg></div><span class="sy-api" data-i18n="sy.link">{EL["sy.link"]}</span></div>
                 {node(3)}
               </div>
-              <div class="sy-arrow sy-a3" aria-hidden="true"></div>
+              <div class="sy-arrow sy-a3" aria-hidden="true"><i></i><svg class="sy-head sy-head-r" viewBox="0 0 8 10"><path d="M1.5 1.5 6.5 5 1.5 8.5"/></svg></div>
               {node(4)}
             </div>
             <p class="sy-legend">{EL["sy.legend"]}</p>'''.replace(f'<p class="sy-legend">{EL["sy.legend"]}</p>', f'<p class="sy-legend" data-i18n="sy.legend">{EL["sy.legend"]}</p>')

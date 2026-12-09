@@ -761,6 +761,13 @@
     .integration-logos .integration-sys:hover .is-arrow,
     .integration-logos .integration-sys:focus-visible .is-arrow { opacity: 1; transform: none; }
     .integration-logos .integration-sys:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .integration-logos .integration-sys:active { transform: scale(0.97); box-shadow: none; transition-duration: 0.08s; }
+    /* a soft light under the pointer (--mx/--my from the SYSTEMS SPOTLIGHT script; pointer devices only) */
+    .integration-logos .integration-sys > img, .integration-logos .integration-sys > .is-name { position: relative; z-index: 1; }
+    .integration-logos .integration-sys::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+      background: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+      transition: opacity 0.2s ease; }
+    @media (hover: hover) and (pointer: fine) { .integration-logos .integration-sys:hover::before { opacity: 1; } }
     .integration-logos .integration-ask { flex: 0 0 auto; margin-top: 0.7rem; }
     .integration-logos::after { content: ""; flex: 0 0 100%; order: 1; }       /* "ask us" on its own line */
     .integration-logos .integration-ask { order: 2; }
@@ -1535,8 +1542,13 @@
     .nav-drop-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
     .nav-drop-panel { position: absolute; top: calc(100% + 0.7rem); left: 50%; transform: translateX(-50%); z-index: 20;
       width: 30rem; padding: 1rem 1rem 0.9rem; background: var(--paper); border: 1px solid var(--line-strong);
-      border-radius: 3px; box-shadow: var(--elev-2); display: none; }
-    .nav-drop.is-open .nav-drop-panel { display: block; }
+      border-radius: 3px; box-shadow: var(--elev-2);
+      /* opens from under its button; transitions (not keyframes), so a second click reverses mid-way */
+      opacity: 0; visibility: hidden; pointer-events: none; transform-origin: 50% 0;
+      transform: translateX(-50%) translateY(-6px) scale(0.98);
+      transition: opacity 0.16s ease, transform 0.22s var(--ease-out), visibility 0s linear 0.22s; }
+    .nav-drop.is-open .nav-drop-panel { opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateX(-50%); transition-delay: 0s; }
     .nav-drop-head { margin: 0 0 0.6rem 0.5rem; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
     .nav-drop-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 0.5rem; }
     .nav-sys { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.5rem; border-radius: 2px; text-decoration: none; color: var(--ink); }
@@ -1547,7 +1559,9 @@
     .nav-drop-ask { display: inline-block; margin: 0.7rem 0.5rem 0; font-size: 0.8rem; font-weight: 600; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 1140px) {
       .nav-drop-btn { width: 100%; justify-content: space-between; }
-      .nav-drop-panel { position: static; transform: none; width: auto; margin: 0.2rem 0 0.4rem; padding: 0.4rem 0.2rem; box-shadow: none; border-width: 1px 0; border-radius: 0; }
+      .nav-drop-panel { position: static; transform: none; width: auto; margin: 0.2rem 0 0.4rem; padding: 0.4rem 0.2rem; box-shadow: none; border-width: 1px 0; border-radius: 0;
+        display: none; opacity: 1; visibility: visible; pointer-events: auto; transition: none; }
+      .nav-drop.is-open .nav-drop-panel { display: block; transform: none; }
       .nav-drop-head { display: none; }
       /* with the systems list open the menu is taller than a phone: let it scroll */
       .nav-menu { max-height: calc(100vh - 74px); max-height: calc(100dvh - 74px); overflow-y: auto; overscroll-behavior: contain; }
@@ -3617,6 +3631,19 @@
     document.querySelectorAll('a.nav-link, .nav-cta, .nav-sys, .nav-drop-ask').forEach(link => {
       link.addEventListener('click', () => setMenuOpen(false));
     });
+
+    // ===== SYSTEMS SPOTLIGHT =====
+    // The light on a system button follows the pointer (CSS reads --mx/--my). Mouse/trackpad only,
+    // and not under reduced motion.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector('.integration-logos').addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.integration-sys');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    }
 
     // ===== NAV: SYSTEMS DROPDOWN =====
     const navDrop = document.querySelector('.nav-drop');

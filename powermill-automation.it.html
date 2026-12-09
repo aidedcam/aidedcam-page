@@ -299,7 +299,14 @@
     .sy-can { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem 2rem; }
     .sy-can li { position: relative; padding-left: 1.6rem; font-size: 1.02rem; line-height: 1.5; color: var(--ink); }
     .sy-can li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.7rem; height: 0.38rem; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
-    .sy-built { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; padding: 1.6rem 1.8rem; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; }
+    .sy-built { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
+    .sy-built-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; padding: 1.6rem 1.8rem; }
+    /* with the solution's own clip: the clip on the left, the text and the measured result beside it */
+    .sy-built.has-media { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+    .sy-built.has-media .sy-media { height: 100%; min-height: 100%; }
+    .sy-built.has-media .sy-built-body { grid-template-columns: 1fr; align-content: center; gap: 1.4rem; }
+    .sy-builts { display: grid; gap: 1.6rem; }
+    .sy-result s, .sy-result b { white-space: nowrap; }
     .sy-built h3 { margin: 0.4rem 0 0.5rem; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; color: var(--ink); }
     .sy-built p { margin: 0; max-width: 34rem; color: var(--ink-soft); line-height: 1.55; }
     .sy-built a { display: inline-block; margin-top: 0.9rem; font-size: 0.9rem; font-weight: 600; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
@@ -362,7 +369,7 @@
       .sy-api { left: calc(50% + 1rem); right: auto; margin: 0; bottom: auto; top: 50%; width: auto; white-space: nowrap; text-align: left; transform: translateY(-50%); }
       .sy-flow.visible .sy-api { transform: translateY(-50%); }
       .sy-flow.visible .sy-arrow { transform: scaleY(1); }
-      .sy-built { grid-template-columns: 1fr; }
+      .sy-built-body, .sy-built.has-media { grid-template-columns: 1fr; }
       .cs-cta { flex-direction: column; align-items: stretch; }
     }
   </style>
@@ -437,6 +444,23 @@
             <div class="sy-poss"><figure class="sy-card fade-in"><div class="sy-media"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="960" height="600" poster="video/sys-robot-cell.webp" data-src="video/sys-robot-cell.mp4"></video><button type="button" class="sy-toggle" aria-label="Riproduci il video" data-i18n-aria="a11y.video_play" hidden><svg class="hv-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="hv-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg></button></div><figcaption><h3 data-i18n="sy.p1_t">Da un file STEP a un lavoro robot, con un clic</h3><p data-i18n="sy.p1_d">Scegliete il pezzo e la cella robot. PowerMill crea utensili, percorsi, robot e programma NC, e portata e collisioni si controllano prima che qualcuno vada alla cella.</p></figcaption></figure></div>
           </div>
         </section>
+        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.built_title">Una soluzione realizzata</h2>
+            <div class="sy-built fade-in has-media">
+              <div class="sy-media"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="960" height="600" poster="video/built-plate.webp" data-src="video/built-plate.mp4"></video><button type="button" class="sy-toggle" aria-label="Riproduci il video" data-i18n-aria="a11y.video_play" hidden><svg class="hv-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="hv-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg></button></div>
+              <div class="sy-built-body">
+                <div>
+                  <div class="cs-eyebrow" data-i18n="sy.built_title">Una soluzione realizzata</div>
+                  <h3 data-i18n="sy.built_t">Automazione stampi dentro PowerShape, PowerMill e Siemens NX</h3>
+                  <p data-i18n="sy.built_d">I fori di raffreddamento, i fori per le viti e le lavorazioni di ogni piastra dello stampo si programmano con un pulsante.</p>
+                  <a href="mold-cam.it.html" data-i18n="sy.built_more">Guardate come funziona</a>
+                </div>
+                <p class="sy-result"><s data-i18n="sy.built_v_before">4 giorni</s><b data-i18n="sy.built_v_after">26 min</b><span data-i18n="sy.built_what">per piastra dello stampo</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
         <script>
           // The clips play only while on screen, after the page has loaded, like the #lyseis loops (no src in
           // the markup, data-src). Under reduced motion or Save-Data they stay on their poster; the button
@@ -475,20 +499,6 @@
             });
           })();
         </script>
-        <section class="sy-sec">
-          <div class="container">
-            <h2 data-i18n="sy.built_title">Una soluzione realizzata</h2>
-            <div class="sy-built fade-in">
-              <div>
-                <div class="cs-eyebrow" data-i18n="sy.built_title">Una soluzione realizzata</div>
-                <h3 data-i18n="sy.built_t">Automazione stampi dentro PowerShape, PowerMill e Siemens NX</h3>
-                <p data-i18n="sy.built_d">I fori di raffreddamento, i fori per le viti e le lavorazioni di ogni piastra dello stampo si programmano con un pulsante.</p>
-                <a href="mold-cam.it.html" data-i18n="sy.built_more">Guardate come funziona</a>
-              </div>
-              <p class="sy-result"><s data-i18n="sy.built_v_before">4 giorni</s><b data-i18n="sy.built_v_after">26 min</b><span data-i18n="sy.built_what">per piastra dello stampo</span></p>
-            </div>
-          </div>
-        </section>
         <section class="sy-sec sy-faq">
           <div class="container">
             <h2 data-i18n="sy.faq_title">Domande</h2>

@@ -737,6 +737,7 @@
       gap: 0.65rem;
       flex: 0 0 calc((100% - (var(--sys-cols) - 1) * 0.6rem) / var(--sys-cols));
       padding: 0.7rem 0.8rem;
+      min-height: 4.55rem;   /* one height for every row: "Αυτόνομες εφαρμογές" takes two lines */
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 3px;
@@ -1676,6 +1677,7 @@
               <li><a href="fusion-automation.en.html" class="nav-sys"><img src="icons/Fusion360.png" alt="" width="22" height="22"><span><b>Fusion 360</b><small>Fusion API</small></span></a></li>
               <li><a href="featurecam-automation.en.html" class="nav-sys"><img src="icons/FeatureCAM.png" alt="" width="22" height="22"><span><b>FeatureCAM</b><small>FeatureCAM API</small></span></a></li>
               <li><a href="topsolid-automation.en.html" class="nav-sys"><img src="icons/TopSolid.png" alt="" width="22" height="22"><span><b>TopSolid</b><small>TopSolid'Automation</small></span></a></li>
+              <li><a href="standalone-apps.en.html" class="nav-sys" data-system="Standalone"><img src="icons/AidedCAM.png" alt="" width="22" height="22"><span><b data-i18n="nav.standalone">Standalone applications</b></span></a></li>
             </ul>
             <a href="#contact" class="nav-drop-ask" data-i18n="hero.ask">Something else? Ask us</a>
           </div>
@@ -1780,6 +1782,7 @@
         <a href="autocad-automation.en.html" class="integration-sys" data-system="AutoCAD"><img src="icons/AutoCAD.png" alt="AutoCAD" class="integration-icon" width="20" height="20"><span class="is-name">AutoCAD<small>.NET API · AutoLISP</small></span><svg class="is-arrow" viewBox="0 0 12 10" aria-hidden="true" focusable="false"><path d="M1 5h9M6.5 1.5 10 5 6.5 8.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
         <a href="siemens-nx-automation.en.html" class="integration-sys" data-system="SiemensNX"><img src="icons/SiemensNX.png" alt="Siemens NX" class="integration-icon" width="20" height="20"><span class="is-name">Siemens NX<small>NX Open</small></span><svg class="is-arrow" viewBox="0 0 12 10" aria-hidden="true" focusable="false"><path d="M1 5h9M6.5 1.5 10 5 6.5 8.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
         <a href="topsolid-automation.en.html" class="integration-sys" data-system="TopSolid"><img src="icons/TopSolid.png" alt="TopSolid" class="integration-icon" width="20" height="20"><span class="is-name">TopSolid<small>TopSolid'Automation</small></span><svg class="is-arrow" viewBox="0 0 12 10" aria-hidden="true" focusable="false"><path d="M1 5h9M6.5 1.5 10 5 6.5 8.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        <a href="standalone-apps.en.html" class="integration-sys" data-system="Standalone"><img src="icons/AidedCAM.png" alt="AidedCAM" class="integration-icon" width="20" height="20"><span class="is-name"><span data-i18n="nav.standalone">Standalone applications</span></span><svg class="is-arrow" viewBox="0 0 12 10" aria-hidden="true" focusable="false"><path d="M1 5h9M6.5 1.5 10 5 6.5 8.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
         <a href="#contact" class="integration-ask" data-i18n="hero.ask">Something else? Ask us</a>
       </div>
     </div>
@@ -2328,6 +2331,7 @@
         'nav.freetools': 'Εργαλεία',
         'nav.systems': 'Ενσωματώσεις CAD/CAM/BIM',
         'nav.systems_head': 'Λογισμικό που ενσωματώνεται σε συστήματα CAD/CAM/BIM',
+        'nav.standalone': 'Αυτόνομες εφαρμογές',
         'nav.contact': 'Επικοινωνία',
         // Hero
         'hero.title': 'Λογισμικό <span class="highlight">στα μέτρα σας</span>.<br>Φτιαγμένο για μία εταιρεία:<br class="hero-br"> τη δική σας.',
@@ -2574,6 +2578,7 @@
         'nav.freetools': 'Tools',
         'nav.systems': 'CAD/CAM/BIM Integrations',
         'nav.systems_head': 'Software that integrates with CAD/CAM/BIM systems',
+        'nav.standalone': 'Standalone applications',
         'nav.contact': 'Contact',
         // Hero
         'hero.title': 'Software <span class="highlight">made to fit</span>.<br>Built for one company:<br class="hero-br"> yours.',
@@ -2820,6 +2825,7 @@
         'nav.freetools': 'Strumenti',
         'nav.systems': 'Integrazioni CAD/CAM/BIM',
         'nav.systems_head': 'Software che si integra con sistemi CAD/CAM/BIM',
+        'nav.standalone': 'Applicazioni standalone',
         'nav.contact': 'Contatti',
         // Hero
         'hero.title': 'Software <span class="highlight">su misura</span>.<br>Fatto per una sola azienda:<br class="hero-br"> la vostra.',
@@ -3659,7 +3665,7 @@
       if (e.key === 'Escape' && navDrop.classList.contains('is-open')) { setDropOpen(false); navDropBtn.focus(); }
     });
     navDrop.querySelectorAll('.nav-sys').forEach(a => a.addEventListener('click', () => {
-      gaEvent('click_integration_system', { system: a.querySelector('b').textContent.replace(/\s+/g, ''), location: 'nav' });
+      gaEvent('click_integration_system', { system: a.dataset.system || a.querySelector('b').textContent.replace(/\s+/g, ''), location: 'nav' });
     }));
 
     // Escape closes the open menu and hands focus back to the toggle

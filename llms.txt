@@ -48,7 +48,7 @@
 - Autodesk Inventor (CAD): add-ins built with the Inventor API and iLogic in their own ribbon tab; drawings and lists, numbered weld maps, customer review comments on the part (https://www.aidedcam.com/inventor-automation.en.html)
 - Autodesk AutoCAD (CAD): add-ins built with the AutoCAD .NET API and AutoLISP; drawings from data, layer/block standards, quantities (https://www.aidedcam.com/autocad-automation.en.html)
 - TopSolid (CAD/CAM): applications built with TopSolid'Automation, its .NET API; CAD and CAM steps and drawings (https://www.aidedcam.com/topsolid-automation.en.html)
-- Standalone solutions via DevDept (no third-party CAD/CAM required)
+- Standalone applications, no other CAD/CAM required: .NET/C# with DevExpress, the Eyeshot 3D engine (devDept), SQL Server and WebAssembly; the lathe CAM and project manager are built this way (https://www.aidedcam.com/standalone-apps.en.html)
 
 ## Process
 1. Workflow analysis - map every production step

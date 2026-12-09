@@ -202,7 +202,14 @@ CSS = '''
     .sy-can { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem 2rem; }
     .sy-can li { position: relative; padding-left: 1.6rem; font-size: 1.02rem; line-height: 1.5; color: var(--ink); }
     .sy-can li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.7rem; height: 0.38rem; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
-    .sy-built { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; padding: 1.6rem 1.8rem; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; }
+    .sy-built { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
+    .sy-built-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 3rem; align-items: center; padding: 1.6rem 1.8rem; }
+    /* with the solution's own clip: the clip on the left, the text and the measured result beside it */
+    .sy-built.has-media { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+    .sy-built.has-media .sy-media { height: 100%; min-height: 100%; }
+    .sy-built.has-media .sy-built-body { grid-template-columns: 1fr; align-content: center; gap: 1.4rem; }
+    .sy-builts { display: grid; gap: 1.6rem; }
+    .sy-result s, .sy-result b { white-space: nowrap; }
     .sy-built h3 { margin: 0.4rem 0 0.5rem; font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; color: var(--ink); }
     .sy-built p { margin: 0; max-width: 34rem; color: var(--ink-soft); line-height: 1.55; }
     .sy-built a { display: inline-block; margin-top: 0.9rem; font-size: 0.9rem; font-weight: 600; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
@@ -265,7 +272,7 @@ CSS = '''
       .sy-api { left: calc(50% + 1rem); right: auto; margin: 0; bottom: auto; top: 50%; width: auto; white-space: nowrap; text-align: left; transform: translateY(-50%); }
       .sy-flow.visible .sy-api { transform: translateY(-50%); }
       .sy-flow.visible .sy-arrow { transform: scaleY(1); }
-      .sy-built { grid-template-columns: 1fr; }
+      .sy-built-body, .sy-built.has-media { grid-template-columns: 1fr; }
       .cs-cta { flex-direction: column; align-items: stretch; }
     }
 '''
@@ -301,32 +308,61 @@ def page(w, S):
             <p class="sy-legend">{EL["sy.legend"]}</p>'''.replace(f'<p class="sy-legend">{EL["sy.legend"]}</p>', f'<p class="sy-legend" data-i18n="sy.legend">{EL["sy.legend"]}</p>')
     use = ''.join(f'<li><b>{name}</b>{tx(f"sy.{k}_d")}</li>' for name, k in USE)
     can = ''.join(f'<li data-i18n="sy.c{i}">{EL[f"sy.c{i}"]}</li>' for i in range(1, CAN_N + 1))
+    def clip(video, poster):
+        return (f'<div class="sy-media"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback '
+                f'width="960" height="600" poster="{poster}" data-src="{video}"></video>'
+                f'<button type="button" class="sy-toggle" aria-label="{EL["a11y.video_play"]}" data-i18n-aria="a11y.video_play" hidden>'
+                '<svg class="hv-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>'
+                '<svg class="hv-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg>'
+                '</button></div>')
+    BUILT_MEDIA = S.get('built_media')
     built = ''
     if BUILT:
         built = f'''
         <section class="sy-sec">
           <div class="container">
             <h2 data-i18n="sy.built_title">{EL["sy.built_title"]}</h2>
-            <div class="sy-built fade-in">
-              <div>
-                <div class="cs-eyebrow" data-i18n="sy.built_title">{EL["sy.built_title"]}</div>
-                {tx("sy.built_t", "h3")}
-                {tx("sy.built_d", "p")}
-                <a href="{BUILT}" data-i18n="sy.built_more">{EL["sy.built_more"]}</a>
+            <div class="sy-built fade-in{' has-media' if BUILT_MEDIA else ''}">
+              {clip(*BUILT_MEDIA) if BUILT_MEDIA else ''}
+              <div class="sy-built-body">
+                <div>
+                  <div class="cs-eyebrow" data-i18n="sy.built_title">{EL["sy.built_title"]}</div>
+                  {tx("sy.built_t", "h3")}
+                  {tx("sy.built_d", "p")}
+                  <a href="{BUILT}" data-i18n="sy.built_more">{EL["sy.built_more"]}</a>
+                </div>
+                <p class="sy-result"><s data-i18n="sy.built_v_before">{EL["sy.built_v_before"]}</s><b data-i18n="sy.built_v_after">{EL["sy.built_v_after"]}</b><span data-i18n="sy.built_what">{EL["sy.built_what"]}</span></p>
               </div>
-              <p class="sy-result"><s data-i18n="sy.built_v_before">{EL["sy.built_v_before"]}</s><b data-i18n="sy.built_v_after">{EL["sy.built_v_after"]}</b><span data-i18n="sy.built_what">{EL["sy.built_what"]}</span></p>
+            </div>
+          </div>
+        </section>'''
+    BUILTS = S.get('builts', [])           # [(key, href, video, poster)]: solutions with their own clip
+    if BUILTS:
+        cards = ''.join(f'''
+            <div class="sy-built fade-in has-media">
+              {clip(video, poster)}
+              <div class="sy-built-body">
+                <div>
+                  <div class="cs-eyebrow" data-i18n="sy.{k}_label">{EL[f"sy.{k}_label"]}</div>
+                  {tx(f"sy.{k}_t", "h3")}
+                  {tx(f"sy.{k}_d", "p")}
+                  <a href="{href}" data-i18n="sy.built_more">{EL["sy.built_more"]}</a>
+                </div>
+                <p class="sy-result"><s data-i18n="sy.{k}_v_before">{EL[f"sy.{k}_v_before"]}</s><b data-i18n="sy.{k}_v_after">{EL[f"sy.{k}_v_after"]}</b><span data-i18n="sy.{k}_what">{EL[f"sy.{k}_what"]}</span></p>
+              </div>
+            </div>''' for k, href, video, poster in BUILTS)
+        built = f'''
+        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.builts_title">{EL["sy.builts_title"]}</h2>
+            <div class="sy-builts">{cards}
             </div>
           </div>
         </section>'''
     poss = ''
     if POSS:
         cards = ''.join(
-            f'<figure class="sy-card fade-in"><div class="sy-media"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback '
-            f'width="960" height="600" poster="{poster}" data-src="{video}"></video>'
-            f'<button type="button" class="sy-toggle" aria-label="{EL["a11y.video_play"]}" data-i18n-aria="a11y.video_play" hidden>'
-            '<svg class="hv-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>'
-            '<svg class="hv-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg>'
-            '</button></div>'
+            f'<figure class="sy-card fade-in">{clip(video, poster)}'
             f'<figcaption>{tx(f"sy.{k}_t", "h3")}{tx(f"sy.{k}_d", "p")}</figcaption></figure>'
             for k, video, poster in POSS)
         poss = f'''
@@ -335,45 +371,48 @@ def page(w, S):
             <h2 data-i18n="sy.poss_title">{EL["sy.poss_title"]}</h2>
             <div class="sy-poss">{cards}</div>
           </div>
-        </section>
+        </section>'''
+    # after both clip sections, so it finds every clip (it runs as the page is parsed)
+    BUILT_MEDIA = BUILT_MEDIA or BUILTS
+    clip_script = '''
         <script>
           // The clips play only while on screen, after the page has loaded, like the #lyseis loops (no src in
           // the markup, data-src). Under reduced motion or Save-Data they stay on their poster; the button
           // can still start them. A pause from the button holds until the button plays it again.
-          (function () {{
+          (function () {
             var cards = document.querySelectorAll('.sy-media');
             if (!cards.length) return;
             var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-            function label(key) {{ var t = window.translations && translations[document.documentElement.lang]; return (t && t[key]) || ''; }}
-            function play(v) {{ if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {{}}); }}
-            function show(b, paused) {{
+            function label(key) { var t = window.translations && translations[document.documentElement.lang]; return (t && t[key]) || ''; }
+            function play(v) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            function show(b, paused) {
               b.classList.toggle('is-paused', paused);
               b.setAttribute('data-i18n-aria', paused ? 'a11y.video_play' : 'a11y.video_pause');
               var l = label(paused ? 'a11y.video_play' : 'a11y.video_pause');
               if (l) b.setAttribute('aria-label', l);   // before the page's translations load, keep the markup's label
-            }}
-            cards.forEach(function (c) {{
+            }
+            cards.forEach(function (c) {
               var v = c.querySelector('video'), b = c.querySelector('.sy-toggle');
               b.hidden = false; show(b, true);
-              b.addEventListener('click', function () {{
-                if (v.paused) {{ c.dataset.held = ''; play(v); }} else {{ c.dataset.held = '1'; v.pause(); }}
-              }});
-              v.addEventListener('play', function () {{ show(b, false); }});
-              v.addEventListener('pause', function () {{ show(b, true); }});
-            }});
+              b.addEventListener('click', function () {
+                if (v.paused) { c.dataset.held = ''; play(v); } else { c.dataset.held = '1'; v.pause(); }
+              });
+              v.addEventListener('play', function () { show(b, false); });
+              v.addEventListener('pause', function () { show(b, true); });
+            });
             if (still || !('IntersectionObserver' in window)) return;
-            window.addEventListener('load', function () {{
-              var io = new IntersectionObserver(function (entries) {{
-                entries.forEach(function (e) {{
+            window.addEventListener('load', function () {
+              var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
                   var c = e.target, v = c.querySelector('video');
-                  if (e.isIntersecting) {{ if (!c.dataset.held) play(v); }}
+                  if (e.isIntersecting) { if (!c.dataset.held) play(v); }
                   else if (!v.paused) v.pause();
-                }});
-              }}, {{ threshold: 0.35 }});
-              cards.forEach(function (c) {{ io.observe(c); }});
-            }});
-          }})();
-        </script>'''
+                });
+              }, { threshold: 0.35 });
+              cards.forEach(function (c) { io.observe(c); });
+            });
+          })();
+        </script>''' if (POSS or BUILT_MEDIA) else ''
     faq_keys = ['lic', 'data', 'time', 'way']
     faq = ''.join(f'<details>{tx(f"sy.faq_{k}_q", "summary")}{tx(f"sy.faq_{k}_a", "p")}</details>' for k in faq_keys)
 
@@ -406,7 +445,7 @@ def page(w, S):
             <ul class="sy-can fade-in">{can}</ul>
           </div>
         </section>
-{poss}{built}
+{poss}{built}{clip_script}
         <section class="sy-sec sy-faq">
           <div class="container">
             <h2 data-i18n="sy.faq_title">{EL["sy.faq_title"]}</h2>

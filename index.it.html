@@ -1550,8 +1550,9 @@
     .nav-drop.is-open .nav-drop-panel { opacity: 1; visibility: visible; pointer-events: auto;
       transform: translateX(-50%); transition-delay: 0s; }
     .nav-drop-head { margin: 0 0 0.6rem 0.5rem; font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    .nav-drop-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.15rem 0.5rem; }
-    .nav-sys { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.5rem; border-radius: 2px; text-decoration: none; color: var(--ink); }
+    .nav-drop-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 0.15rem 0.5rem; }
+    .nav-drop-panel li { display: flex; }   /* every entry fills its row, so the hover boxes match */
+    .nav-sys { flex: 1; display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.5rem; border-radius: 2px; text-decoration: none; color: var(--ink); }
     .nav-sys:hover, .nav-sys:focus-visible { background: var(--paper-2); }
     .nav-sys img { width: 22px; height: 22px; object-fit: contain; flex: none; }
     .nav-sys b { display: block; font-size: 0.9rem; font-weight: 600; }
@@ -1677,7 +1678,7 @@
               <li><a href="fusion-automation.it.html" class="nav-sys"><img src="icons/Fusion360.png" alt="" width="22" height="22"><span><b>Fusion 360</b><small>Fusion API</small></span></a></li>
               <li><a href="featurecam-automation.it.html" class="nav-sys"><img src="icons/FeatureCAM.png" alt="" width="22" height="22"><span><b>FeatureCAM</b><small>FeatureCAM API</small></span></a></li>
               <li><a href="topsolid-automation.it.html" class="nav-sys"><img src="icons/TopSolid.png" alt="" width="22" height="22"><span><b>TopSolid</b><small>TopSolid'Automation</small></span></a></li>
-              <li><a href="standalone-apps.it.html" class="nav-sys" data-system="Standalone"><img src="icons/AidedCAM.png" alt="" width="22" height="22"><span><b data-i18n="nav.standalone">Applicazioni standalone</b></span></a></li>
+              <li><a href="standalone-apps.it.html" class="nav-sys" data-system="Standalone"><img src="icons/AidedCAM.png" alt="" width="22" height="22"><span><b data-i18n-html="nav.standalone_2l">Applicazioni<br>standalone</b></span></a></li>
             </ul>
             <a href="#contact" class="nav-drop-ask" data-i18n="hero.ask">Qualcos’altro? Chiedeteci</a>
           </div>
@@ -2332,6 +2333,7 @@
         'nav.systems': 'Ενσωματώσεις CAD/CAM/BIM',
         'nav.systems_head': 'Λογισμικό που ενσωματώνεται σε συστήματα CAD/CAM/BIM',
         'nav.standalone': 'Αυτόνομες εφαρμογές',
+        'nav.standalone_2l': 'Αυτόνομες<br>εφαρμογές',
         'nav.contact': 'Επικοινωνία',
         // Hero
         'hero.title': 'Λογισμικό <span class="highlight">στα μέτρα σας</span>.<br>Φτιαγμένο για μία εταιρεία:<br class="hero-br"> τη δική σας.',
@@ -2579,6 +2581,7 @@
         'nav.systems': 'CAD/CAM/BIM Integrations',
         'nav.systems_head': 'Software that integrates with CAD/CAM/BIM systems',
         'nav.standalone': 'Standalone applications',
+        'nav.standalone_2l': 'Standalone<br>applications',
         'nav.contact': 'Contact',
         // Hero
         'hero.title': 'Software <span class="highlight">made to fit</span>.<br>Built for one company:<br class="hero-br"> yours.',
@@ -2826,6 +2829,7 @@
         'nav.systems': 'Integrazioni CAD/CAM/BIM',
         'nav.systems_head': 'Software che si integra con sistemi CAD/CAM/BIM',
         'nav.standalone': 'Applicazioni standalone',
+        'nav.standalone_2l': 'Applicazioni<br>standalone',
         'nav.contact': 'Contatti',
         // Hero
         'hero.title': 'Software <span class="highlight">su misura</span>.<br>Fatto per una sola azienda:<br class="hero-br"> la vostra.',

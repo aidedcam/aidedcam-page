@@ -440,6 +440,12 @@
 
         <section class="sy-sec">
           <div class="container">
+            <h2 data-i18n="sy.poss_title">See what is possible</h2>
+            <div class="sy-poss"><figure class="sy-card fade-in"><div class="sy-media"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="960" height="600" poster="video/sys-element-dossier.webp" data-src="video/sys-element-dossier.mp4"></video><button type="button" class="sy-toggle" aria-label="Play the video" data-i18n-aria="a11y.video_play" hidden><svg class="hv-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg><svg class="hv-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z" fill="currentColor"/></svg></button></div><figcaption><h3 data-i18n="sy.p1_t">Inspection reports filed onto the elements of the Revit model</h3><p data-i18n="sy.p1_d">The model is exported from Revit as IFC. Open an inspection report and the application finds which elements each finding refers to: the sentence on the page, the element in 3D. Anything that doesn’t match the model is marked, and nothing is filed until the engineer approves it. The report is read by an AI model running on your own computers, not in the cloud, so the documents never leave the office.</p></figcaption></figure></div>
+          </div>
+        </section>
+        <section class="sy-sec">
+          <div class="container">
             <h2 data-i18n="sy.built_title">A solution we built</h2>
             <div class="sy-built fade-in">
               
@@ -455,6 +461,44 @@
             </div>
           </div>
         </section>
+        <script>
+          // The clips play only while on screen, after the page has loaded, like the #lyseis loops (no src in
+          // the markup, data-src). Under reduced motion or Save-Data they stay on their poster; the button
+          // can still start them. A pause from the button holds until the button plays it again.
+          (function () {
+            var cards = document.querySelectorAll('.sy-media');
+            if (!cards.length) return;
+            var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+            function label(key) { var t = window.translations && translations[document.documentElement.lang]; return (t && t[key]) || ''; }
+            function play(v) { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            function show(b, paused) {
+              b.classList.toggle('is-paused', paused);
+              b.setAttribute('data-i18n-aria', paused ? 'a11y.video_play' : 'a11y.video_pause');
+              var l = label(paused ? 'a11y.video_play' : 'a11y.video_pause');
+              if (l) b.setAttribute('aria-label', l);   // before the page's translations load, keep the markup's label
+            }
+            cards.forEach(function (c) {
+              var v = c.querySelector('video'), b = c.querySelector('.sy-toggle');
+              b.hidden = false; show(b, true);
+              b.addEventListener('click', function () {
+                if (v.paused) { c.dataset.held = ''; play(v); } else { c.dataset.held = '1'; v.pause(); }
+              });
+              v.addEventListener('play', function () { show(b, false); });
+              v.addEventListener('pause', function () { show(b, true); });
+            });
+            if (still || !('IntersectionObserver' in window)) return;
+            window.addEventListener('load', function () {
+              var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                  var c = e.target, v = c.querySelector('video');
+                  if (e.isIntersecting) { if (!c.dataset.held) play(v); }
+                  else if (!v.paused) v.pause();
+                });
+              }, { threshold: 0.35 });
+              cards.forEach(function (c) { io.observe(c); });
+            });
+          })();
+        </script>
         <section class="sy-sec sy-faq">
           <div class="container">
             <h2 data-i18n="sy.faq_title">Questions</h2>
@@ -599,6 +643,8 @@
         'sy.built_v_before': '1 μέρα',
         'sy.built_v_after': '11 λεπτά',
         'sy.built_what': 'για σχέδια και πίνακες από το μοντέλο',
+        'sy.p1_t': 'Οι εκθέσεις αυτοψίας πάνω στα στοιχεία του μοντέλου Revit',
+        'sy.p1_d': 'Το μοντέλο βγαίνει από το Revit σε IFC. Ανοίγετε μια έκθεση αυτοψίας και η εφαρμογή βρίσκει ποια στοιχεία αναφέρει κάθε εύρημα: τη φράση στη σελίδα, το στοιχείο στο 3D. Ό,τι δεν ταιριάζει με το μοντέλο σημειώνεται, και τίποτα δεν αρχειοθετείται πριν το εγκρίνει ο μηχανικός. Την έκθεση τη διαβάζει ένα μοντέλο AI που τρέχει στους δικούς σας υπολογιστές, όχι στο cloud, οπότε τα έγγραφα δεν φεύγουν από το γραφείο.',
         'cookie_text': 'Αυτός ο ιστότοπος χρησιμοποιεί cookies για τη βελτιστοποίηση της λειτουργίας του και την ανάλυση επισκεψιμότητας.',
         'cookie_accept': 'Αποδοχή',
         'cookie_decline': 'Απόρριψη',
@@ -671,6 +717,8 @@
         'sy.built_v_before': '1 day',
         'sy.built_v_after': '11 min',
         'sy.built_what': 'for drawings and schedules from the model',
+        'sy.p1_t': 'Inspection reports filed onto the elements of the Revit model',
+        'sy.p1_d': 'The model is exported from Revit as IFC. Open an inspection report and the application finds which elements each finding refers to: the sentence on the page, the element in 3D. Anything that doesn’t match the model is marked, and nothing is filed until the engineer approves it. The report is read by an AI model running on your own computers, not in the cloud, so the documents never leave the office.',
         'cookie_text': 'This website uses cookies to optimize functionality and analyze traffic.',
         'cookie_accept': 'Accept',
         'cookie_decline': 'Decline',
@@ -743,6 +791,8 @@
         'sy.built_v_before': '1 giorno',
         'sy.built_v_after': '11 min',
         'sy.built_what': 'per tavole e abachi dal modello',
+        'sy.p1_t': 'I verbali di sopralluogo sugli elementi del modello Revit',
+        'sy.p1_d': 'Il modello esce da Revit in IFC. Aprite un verbale di sopralluogo e l’applicazione trova a quali elementi si riferisce ogni rilievo: la frase sulla pagina, l’elemento in 3D. Ciò che non corrisponde al modello viene segnalato, e nulla viene archiviato finché l’ingegnere non lo approva. Il verbale lo legge un modello di AI che gira sui vostri computer, non nel cloud, quindi i documenti non escono dall’ufficio.',
         'cookie_text': 'Questo sito web utilizza i cookie per ottimizzare le sue funzionalit\u00e0 e analizzare il traffico.',
         'cookie_accept': 'Accetta',
         'cookie_decline': 'Rifiuta',

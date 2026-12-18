@@ -42,7 +42,7 @@
 - Siemens NX (CAD/CAM): add-ins built with NX Open; 3- and 5-axis milling CAM operations, G-code through machine postprocessors, drawing generation (https://www.aidedcam.com/siemens-nx-automation.en.html)
 - Autodesk PowerMill (CAM): applications driving PowerMill through its API (COM) and macros; workplanes, tools, toolpaths, NC programs, robot machining jobs (https://www.aidedcam.com/powermill-automation.en.html)
 - Autodesk PowerShape (CAD): applications driving PowerShape through its API (COM) and macros; mould components and hole features read and sorted for machining (https://www.aidedcam.com/powershape-automation.en.html)
-- Autodesk Revit (BIM): add-ins built with the Revit API in their own ribbon tab; MEP modelling commands, checks against Excel, sheet export to PDF/DWG/DWFX/IFC (https://www.aidedcam.com/revit-automation.en.html)
+- Autodesk Revit (BIM): add-ins built with the Revit API in their own ribbon tab; MEP modelling commands, checks against Excel, sheet export to PDF/DWG/DWFX/IFC; inspection reports filed onto the elements of the model exported as IFC (https://www.aidedcam.com/revit-automation.en.html)
 - Autodesk Fusion, formerly Fusion 360 (CAD/CAM): add-ins built with the Fusion API; CAM setups, operations, toolpaths and post processing (https://www.aidedcam.com/fusion-automation.en.html)
 - Autodesk FeatureCAM (CAM): add-ins built with the FeatureCAM API (COM); features, operations and NC code (https://www.aidedcam.com/featurecam-automation.en.html)
 - Autodesk Inventor (CAD): add-ins built with the Inventor API and iLogic in their own ribbon tab; drawings and lists, numbered weld maps, customer review comments on the part (https://www.aidedcam.com/inventor-automation.en.html)

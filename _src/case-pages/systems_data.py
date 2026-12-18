@@ -263,6 +263,8 @@ SYSTEMS.append({
  'page': 'revit-automation.html', 'slug': 'revit-sys', 'icon': 'Revit.png', 'host': 'building', 'result': 'drawing',
  'use': [('Revit API', 'u1'), ('Ribbon tab', 'u2'), ('Sheets & schedules', 'u3')], 'can': 4,
  'built': 'revit-commands.html',
+ # owner 2026-12-18: the standalone page's element dossier clip, here too (it reads the model exported as IFC)
+ 'poss': [('p1', 'video/sys-element-dossier.mp4', 'video/sys-element-dossier.webp')],
  'schema': {'name': 'Autodesk Revit add-in development', 'serviceType': 'Custom Revit add-ins (Revit API)',
             'description': 'Custom Revit add-ins built with the Revit API, in their own ribbon tab: repetitive MEP modelling as one-button commands, model checks against Excel standards, and sheet export to PDF, DWG, DWFX and IFC in one run.'},
  'T': merge(frame_texts('Revit', 'Revit API', 'inside', ('μοντέλο, φύλλα, πίνακες', 'model, sheets, schedules', 'modello, tavole, abachi')),
@@ -282,7 +284,9 @@ SYSTEMS.append({
    'sy.built_t': 'Σαράντα εντολές Revit σε μία καρτέλα',
    'sy.built_d': 'Για το τμήμα BIM εταιρείας βιομηχανικού εξοπλισμού: κάθε επαναλαμβανόμενη δουλειά μοντελοποίησης έγινε ένα κουμπί.',
    'sy.built_v_before': '1 μέρα', 'sy.built_v_after': '11 λεπτά', 'sy.built_what': 'για σχέδια και πίνακες από το μοντέλο',
-   'sy.built_more': 'Δείτε τις εντολές'},
+   'sy.built_more': 'Δείτε τις εντολές',
+   'sy.p1_t': 'Οι εκθέσεις αυτοψίας πάνω στα στοιχεία του μοντέλου Revit',
+   'sy.p1_d': 'Το μοντέλο βγαίνει από το Revit σε IFC. Ανοίγετε μια έκθεση αυτοψίας και η εφαρμογή βρίσκει ποια στοιχεία αναφέρει κάθε εύρημα: τη φράση στη σελίδα, το στοιχείο στο 3D. Ό,τι δεν ταιριάζει με το μοντέλο σημειώνεται, και τίποτα δεν αρχειοθετείται πριν το εγκρίνει ο μηχανικός. Την έκθεση τη διαβάζει ένα μοντέλο AI που τρέχει στους δικούς σας υπολογιστές, όχι στο cloud, οπότε τα έγγραφα δεν φεύγουν από το γραφείο.'},
   {'_title': 'AidedCAM - Revit add-ins: every repetitive job, one button',
    '_description': 'We build Autodesk Revit add-ins with the Revit API, in their own ribbon tab: ducts, cables, piping, checks against Excel and sheet export to PDF, DWG, DWFX and IFC in one run.',
    'case.label': 'Autodesk Revit · Revit API',
@@ -298,7 +302,9 @@ SYSTEMS.append({
    'sy.built_t': 'Forty Revit commands in one ribbon tab',
    'sy.built_d': 'For an industrial equipment maker’s BIM department: every repetitive modelling job became a button.',
    'sy.built_v_before': '1 day', 'sy.built_v_after': '11 min', 'sy.built_what': 'for drawings and schedules from the model',
-   'sy.built_more': 'See the commands'},
+   'sy.built_more': 'See the commands',
+   'sy.p1_t': 'Inspection reports filed onto the elements of the Revit model',
+   'sy.p1_d': 'The model is exported from Revit as IFC. Open an inspection report and the application finds which elements each finding refers to: the sentence on the page, the element in 3D. Anything that doesn’t match the model is marked, and nothing is filed until the engineer approves it. The report is read by an AI model running on your own computers, not in the cloud, so the documents never leave the office.'},
   {'_title': 'AidedCAM - Add-in per Revit: ogni lavoro ripetitivo, un pulsante',
    '_description': 'Sviluppiamo add-in per Autodesk Revit con la Revit API, in una scheda tutta loro: canali, cavi, tubazioni, controlli da Excel ed esportazione tavole in PDF, DWG, DWFX e IFC in un’unica esecuzione.',
    'case.label': 'Autodesk Revit · Revit API',
@@ -314,7 +320,9 @@ SYSTEMS.append({
    'sy.built_t': 'Quaranta comandi Revit in una scheda',
    'sy.built_d': 'Per il reparto BIM di un costruttore di attrezzature industriali: ogni lavoro di modellazione ripetitivo è diventato un pulsante.',
    'sy.built_v_before': '1 giorno', 'sy.built_v_after': '11 min', 'sy.built_what': 'per tavole e abachi dal modello',
-   'sy.built_more': 'Guardate i comandi'})),
+   'sy.built_more': 'Guardate i comandi',
+   'sy.p1_t': 'I verbali di sopralluogo sugli elementi del modello Revit',
+   'sy.p1_d': 'Il modello esce da Revit in IFC. Aprite un verbale di sopralluogo e l’applicazione trova a quali elementi si riferisce ogni rilievo: la frase sulla pagina, l’elemento in 3D. Ciò che non corrisponde al modello viene segnalato, e nulla viene archiviato finché l’ingegnere non lo approva. Il verbale lo legge un modello di AI che gira sui vostri computer, non nel cloud, quindi i documenti non escono dall’ufficio.'})),
 })
 
 # ---------------------------------------------------------------- Autodesk Fusion (Fusion 360)

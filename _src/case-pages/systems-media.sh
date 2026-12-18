@@ -27,4 +27,7 @@ clip v4_clean.mp4 3.5 35.7 2.6 sys-order-desk       # standalone page: shop boar
 # The mould plate builder (marketing 15-10-2026 project, its Final video, copied into the same folder as
 # "mold plate builder.mp4"): the plan and 3D panes only, above the burned-in captions; the title card and the empty plate are skipped, so the poster already shows holes.
 clip "mold plate builder.mp4" 19 55 3 sys-plate-builder 1125:703:390:180
+# The element dossier (standalone page, p3) comes ready from the marketing 17-12-2026 project: its compositor
+# renders the 960x600 card itself (Work/b_card.json: no captions, no logo). Copy "Final/<date> Inspection
+# report on the model - website card.mp4" and its "poster.webp" to video/sys-element-dossier.mp4 / .webp.
 ls -l video/sys-*

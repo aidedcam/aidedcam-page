@@ -563,7 +563,8 @@ SYSTEMS.append({
 # ---------------------------------------------------------------- Standalone applications (owner 2026-12-09)
 # Our own applications, no host CAD/CAM: the delivered lathe CAM and project manager (their texts come
 # from the case pages, build.py, so both say the same), plus the order desk and the browser mould plate
-# builder as possibilities. "What we use" is the owner-confirmed list: .NET/C#, WinForms + DevExpress,
+# builder and the element dossier (inspection reports filed onto an IFC model, read by a local AI model;
+# marketing 17-12-2026 project, owner 2026-12-18) as possibilities. "What we use" is the owner-confirmed list: .NET/C#, WinForms + DevExpress,
 # Eyeshot (devDept), SQL Server, WebAssembly.
 from build import LATHE_T, PROJ_T
 
@@ -580,9 +581,10 @@ SYSTEMS.append({
  'builts': [('b1', 'lathe-cam.html', 'video/built-lathe.mp4', 'video/built-lathe.webp'),
             ('b2', 'projects-app.html', 'video/built-projects.mp4', 'video/built-projects.webp')],
  'poss': [('p1', 'video/sys-order-desk.mp4', 'video/sys-order-desk.webp'),
-          ('p2', 'video/sys-plate-builder.mp4', 'video/sys-plate-builder.webp')],
+          ('p2', 'video/sys-plate-builder.mp4', 'video/sys-plate-builder.webp'),
+          ('p3', 'video/sys-element-dossier.mp4', 'video/sys-element-dossier.webp')],
  'schema': {'name': 'Custom standalone CAD/CAM and business applications', 'serviceType': 'Custom desktop and browser application development (.NET, Eyeshot, WebAssembly)',
-            'description': 'Standalone applications built for one company, with no other CAD/CAM needed: CAD/CAM from drawing to G-code, project estimation, scheduling and workload on a shared database, shop-floor order handling and browser tools, in .NET with DevExpress, Eyeshot and WebAssembly.'},
+            'description': 'Standalone applications built for one company, with no other CAD/CAM needed: CAD/CAM from drawing to G-code, project estimation, scheduling and workload on a shared database, shop-floor order handling, inspection reports filed onto the elements of an IFC building model, and browser tools, in .NET with DevExpress, Eyeshot and WebAssembly.'},
  'T': merge(_case(LATHE_T, 'b1'), _case(PROJ_T, 'b2'), T3(
   {'_title': 'AidedCAM - Αυτόνομες εφαρμογές CAD/CAM και διαχείρισης, στα μέτρα σας',
    '_description': 'Φτιάχνουμε δικές σας εφαρμογές, χωρίς άλλο CAD/CAM: από το σχέδιο στο G-code, κοστολόγηση και χρονοδιάγραμμα σε κοινή βάση, εφαρμογές παραγωγής και εργαλεία στον browser. .NET, DevExpress, Eyeshot, WebAssembly.',
@@ -609,6 +611,8 @@ SYSTEMS.append({
    'sy.p1_d': 'Κάθε κομμάτι μετριέται από το αρχείο STEP του και ελέγχεται απέναντι στο ρομποτικό κελί: ό,τι δεν χωρά στο τραπέζι πάει για χειροκίνητη δουλειά, τα υπόλοιπα στο ρομπότ. Ο πίνακας της παραγωγής δείχνει ποιος δουλεύει τι.',
    'sy.p2_t': 'Σχεδιασμός πλάκας καλουπιού μέσα στον browser',
    'sy.p2_d': 'Διαστάσεις και υλικό, τρύπες από κατάλογο με ένα κλικ, έλεγχος συγκρούσεων και εξαγωγή STEP με χρώμα ανά τύπο τρύπας, έτοιμη για το CAM. Χωρίς εγκατάσταση.',
+   'sy.p3_t': 'Κάθε εύρημα της έκθεσης αυτοψίας, πάνω στο στοιχείο του στο μοντέλο',
+   'sy.p3_d': 'Ανοίγετε την έκθεση και η εφαρμογή βρίσκει ποια στοιχεία του μοντέλου IFC αναφέρει κάθε εύρημα: τη φράση στη σελίδα, το στοιχείο στο 3D. Ό,τι δεν ταιριάζει με το μοντέλο σημειώνεται, και τίποτα δεν αρχειοθετείται πριν το εγκρίνει ο μηχανικός. Την έκθεση τη διαβάζει ένα μοντέλο AI που τρέχει στους δικούς σας υπολογιστές, όχι στο cloud, οπότε τα έγγραφα δεν φεύγουν από το γραφείο.',
    'sy.faq_lic_q': 'Χρειάζεται να αγοράσουμε άλλο λογισμικό;',
    'sy.faq_lic_a': 'Όχι για την εφαρμογή. Δεν χρειάζεται άλλο CAD/CAM, και οι βιβλιοθήκες που χρησιμοποιεί περιλαμβάνονται στη συνδρομή μας.',
    'sy.out_title': 'Ποια δουλειά θέλετε <strong>σε δική σας εφαρμογή;</strong>',
@@ -638,6 +642,8 @@ SYSTEMS.append({
    'sy.p1_d': 'Each part is measured from its STEP file and checked against the robot cell: too large for the table goes to manual work, the rest to the robot. The shop board shows who works on what.',
    'sy.p2_t': 'A mould plate designed in the browser',
    'sy.p2_d': 'Size and steel, holes from a catalogue in one click, a live clash check and a STEP export with every face coloured by hole type, ready for CAM. Nothing to install.',
+   'sy.p3_t': 'Every finding of an inspection report, on its element in the model',
+   'sy.p3_d': 'Open the report and the application finds which elements of the IFC model each finding refers to: the sentence on the page, the element in 3D. Anything that doesn’t match the model is marked, and nothing is filed until the engineer approves it. The report is read by an AI model running on your own computers, not in the cloud, so the documents never leave the office.',
    'sy.faq_lic_q': 'Do we need to buy other software?',
    'sy.faq_lic_a': 'Not for the application. No other CAD/CAM is needed, and the libraries it uses are included in our subscription.',
    'sy.out_title': 'Which job should <strong>get its own application?</strong>',
@@ -667,6 +673,8 @@ SYSTEMS.append({
    'sy.p1_d': 'Ogni pezzo viene misurato dal suo file STEP e confrontato con la cella robot: ciò che non entra nella tavola va alla lavorazione manuale, il resto al robot. La lavagna di reparto mostra chi lavora su cosa.',
    'sy.p2_t': 'Una piastra stampo progettata nel browser',
    'sy.p2_d': 'Misure e acciaio, fori da catalogo con un clic, controllo collisioni dal vivo ed esportazione STEP con ogni faccia colorata per tipo di foro, pronta per il CAM. Senza installazione.',
+   'sy.p3_t': 'Ogni rilievo del verbale di sopralluogo, sul suo elemento nel modello',
+   'sy.p3_d': 'Aprite il verbale e l’applicazione trova a quali elementi del modello IFC si riferisce ogni rilievo: la frase sulla pagina, l’elemento in 3D. Ciò che non corrisponde al modello viene segnalato, e nulla viene archiviato finché l’ingegnere non lo approva. Il verbale lo legge un modello di AI che gira sui vostri computer, non nel cloud, quindi i documenti non escono dall’ufficio.',
    'sy.faq_lic_q': 'Dobbiamo acquistare altro software?',
    'sy.faq_lic_a': 'Non per l’applicazione. Non serve altro CAD/CAM, e le librerie che usa sono incluse nel nostro abbonamento.',
    'sy.out_title': 'Quale lavoro merita <strong>un’applicazione vostra?</strong>',

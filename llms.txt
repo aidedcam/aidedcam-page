@@ -37,10 +37,11 @@
 ## Ways to work with us
 - Per solution: EUR 299 a month per solution, with all the features it needs
 - Partnership: EUR 1,399 a month for the whole company, with as many solutions as needed, built one at a time in the client's order, AI integration included
-- Unlimited features and unlimited users in both. Prices do not include VAT
+- EUR 0 upfront: a demo first, and the subscription starts the day the solution is delivered
+- AI integration available in both; unlimited features and unlimited users in both. Prices do not include VAT
 - One fee covers development, the libraries the software uses, updates, changes and after-sales support. Third-party licences (Revit, PowerMill and so on) and AI running costs (the use of a paid AI service) are not included.
 - Typical delivery: a working solution in use within a month, depending on the needs
-- AidedCAM keeps and maintains the source code; the software stops when the subscription stops, and the files and data it produced stay the client's. No minimum term. After 24 months the client can buy a permanent licence to use the solution, for 24 monthly fees at the price then in force.
+- AidedCAM keeps and maintains the source code; the software stops when the subscription stops, and the files and data it produced stay the client's. No minimum term. After 24 months the client can buy a permanent licence to use the solution, for 24 monthly fees at the price then in force; in the partnership the licence covers every solution delivered by then.
 - Support Monday to Friday by email, phone or Teams; on-site installation and training in Greece and Italy (support in English in Italy). NDA on request.
 
 ## Supported Software (9 CAD / CAM / BIM systems), one page each: what we use and how a solution plugs in

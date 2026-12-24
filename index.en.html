@@ -196,7 +196,7 @@
           "itemOffered": {
             "@type": "Service",
             "name": "Special CAD/CAM/BIM solutions",
-            "description": "Tools no off-the-shelf program offers: add-ins inside PowerMill, PowerShape, Revit and other systems, or standalone design and machine-programming applications."
+            "description": "Tools no off-the-shelf program offers, with AI integrated where it helps: add-ins inside PowerMill, PowerShape, Revit and other systems, or standalone design and machine-programming applications."
           }
         }
       ]
@@ -1396,50 +1396,9 @@
        Two plans side by side (owner 2026-12-24: both prices public, the PDF request form is gone). */
     .pricing-section { border-top: 1px solid var(--line); }
 
-    /* ===== FIRST-SOLUTION OFFER CARD ===== */
-    /* A small non-modal card, shown once per session: when the visitor
-       reaches the benefits (after the built solutions), or (with cookie consent) on a returning visit once
-       they scroll past the hero. Sits above the back-to-top button and is
-       tucked away while the pricing or contact form is on screen. */
-    .offer-card {
-      position: fixed; right: 1.8rem; bottom: calc(1.8rem + 44px + 12px); z-index: 997;
-      width: min(340px, calc(100vw - 32px)); padding: 1.15rem 1.3rem 1.25rem;
-      background: var(--panel); border: 1px solid var(--line-strong); border-top: 3px solid var(--accent);
-      border-radius: 2px; box-shadow: var(--elev-3);
-      opacity: 0; transform: translateY(12px);
-      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .offer-card.is-in { opacity: 1; transform: none; }
-    .offer-close {
-      position: absolute; top: 0.45rem; right: 0.45rem; width: 32px; height: 32px;
-      display: flex; align-items: center; justify-content: center;
-      border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 2px;
-    }
-    .offer-close:hover { color: var(--ink); }
-    .offer-close svg { width: 16px; height: 16px; }
-    .offer-label {
-      margin: 0 2rem 0.55rem 0; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500;
-      letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-deep);
-    }
-    .offer-price { margin: 0 0 0.6rem; font-family: var(--font-display); font-weight: 300; font-size: 3rem; line-height: 1; color: var(--ink); }
-    .offer-price small { font-size: 0.36em; font-weight: 400; color: var(--muted); margin-left: 0.2em; }
-    .offer-text { margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
-    .offer-actions { display: flex; align-items: center; gap: 0.6rem 1.1rem; flex-wrap: wrap; }
-    .offer-cta {
-      display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 2px;
-      background: var(--ink); color: #fff; text-decoration: none;
-      font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
-      transition: background 0.2s ease;
-    }
-    .offer-cta:hover { background: var(--accent-deep); }
-    .offer-call { font-size: 0.92rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .offer-call:hover { color: var(--accent-deep); }
-    @media (max-width: 768px) {
-      .offer-card { left: 16px; right: 16px; width: auto; bottom: calc(16px + 44px + 12px + env(safe-area-inset-bottom, 0px)); }
-    }
-    @media print { .offer-card { display: none !important; } }
-
-    .pr-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .pr-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.6rem; }
+    .pr-start { margin: 2.2rem 0 0; padding-left: 1rem; border-left: 3px solid var(--accent); font-size: 1.12rem; line-height: 1.55; color: var(--ink-soft); }
+    .pr-start strong { font-weight: 600; color: var(--ink); }
     .pr-plan { display: flex; flex-direction: column; padding: 2rem 2.2rem 2.2rem; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 2px; }
     .pr-plan.is-partner { border-top: 3px solid var(--accent); padding-top: calc(2rem - 2px); }
     .pr-plan h3 { margin: 0; }
@@ -1630,20 +1589,6 @@
   <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" data-i18n-aria="a11y.back_to_top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
   </button>
-
-  <!-- FIRST-SOLUTION OFFER (shown by script, once per session) -->
-  <aside class="offer-card" id="offerCard" hidden aria-labelledby="offerLabel offerPrice">
-    <button type="button" class="offer-close" id="offerClose" aria-label="Close" data-i18n-aria="a11y.offer_close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
-    </button>
-    <div class="offer-label" id="offerLabel" data-i18n="offer.label">Your first solution</div>
-    <p class="offer-price" id="offerPrice" data-i18n-html="offer.price">€0<small> upfront cost</small></p>
-    <p class="offer-text" data-i18n="offer.text">You see a demo first. Then we build your solution, and the €299 a month subscription starts the day you get it.</p>
-    <div class="offer-actions">
-      <a href="#contact" class="offer-cta" id="offerCta" data-i18n="offer.cta">I want to see a demo</a>
-      <a href="call.html" class="offer-call" id="offerCall" data-i18n="offer.call">or book a call</a>
-    </div>
-  </aside>
 
   <!-- SKIP TO CONTENT -->
   <a href="#main" class="skip-to-content" data-i18n="a11y.skip">Skip to main content</a>
@@ -2007,6 +1952,7 @@
         <h2 data-i18n-html="pricing.title">Two ways <strong>to work with us</strong>.</h2>
         <p class="section-subtitle" data-i18n="pricing.subtitle">Start with one solution, or let us take on the software and AI of your whole company. Both at a fixed monthly price.</p>
       </div>
+      <p class="pr-start fade-in" data-i18n-html="pricing.start"><strong>€0 upfront.</strong> You see a demo first, and the subscription starts the day you get your solution.</p>
       <div class="pr-plans fade-in fade-in-delay-1" id="pricingPlans">
         <div class="pr-plan">
           <h3 class="contact-label" data-i18n="pricing.s_name">One solution</h3>
@@ -2016,8 +1962,9 @@
             <li data-i18n="pricing.s_1">Unlimited features</li>
             <li data-i18n="pricing.s_2">Unlimited users in your company</li>
             <li data-i18n="pricing.s_3">Development, changes, updates and support</li>
+            <li data-i18n="pricing.s_4">AI integrated where it helps</li>
           </ul>
-          <a href="#contact" class="btn-secondary pr-cta" data-i18n="pricing.s_cta">I want one solution</a>
+          <a href="#contact" class="btn-secondary pr-cta" data-plan="One solution, EUR 299/month" data-i18n="pricing.s_cta">I want one solution</a>
         </div>
         <div class="pr-plan is-partner">
           <h3 class="contact-label" data-i18n="pricing.p_name">Partnership</h3>
@@ -2025,10 +1972,10 @@
           <p class="pr-for" data-i18n="pricing.p_for">The software and AI of your whole company.</p>
           <ul>
             <li data-i18n="pricing.p_1">As many solutions as you need, one at a time, in your order</li>
-            <li data-i18n="pricing.p_2">AI integrated into your processes</li>
+            <li data-i18n="pricing.p_2">AI across all your processes</li>
             <li data-i18n="pricing.p_3">Everything one solution includes, for every solution</li>
           </ul>
-          <a href="#contact" class="btn-primary pr-cta" data-i18n="pricing.p_cta">I want the partnership</a>
+          <a href="#contact" class="btn-primary pr-cta" data-plan="Partnership, EUR 1,399/month" data-i18n="pricing.p_cta">I want the partnership</a>
         </div>
       </div>
       <p class="pr-vat" data-i18n="pricing.vat">Prices do not include VAT.</p>
@@ -2084,7 +2031,7 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q5">What happens if the subscription stops?</summary>
-          <p data-i18n="faq.a5">The software stops too. The files and data it produced stay yours. There is no minimum term. If you want to keep a solution for good, after 24 months you can buy a permanent licence to use it, for 24 monthly fees at the price in force then.</p>
+          <p data-i18n="faq.a5">The software stops too. The files and data it produced stay yours. There is no minimum term. If you want to keep a solution for good, after 24 months you can buy a permanent licence to use it, for 24 monthly fees at the price in force then. In the partnership, the licence covers every solution delivered by then.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q6">When is support available?</summary>
@@ -2126,6 +2073,7 @@
       <div class="contact-grid">
         <form class="contact-form fade-in fade-in-delay-1" id="contactForm" action="https://formspree.io/f/xaqllyao" method="POST" novalidate>
           <input type="hidden" name="_source" value="index_contact" />
+          <input type="hidden" name="plan" value="" />
           <!-- Guided form (CONTACT FORM script): three tap questions, the contact details last.
                Without JS (no .is-guided) every step shows at once and the form posts as before.
                Option values are plain English so the lead e-mail reads the same in any language. -->
@@ -2473,18 +2421,20 @@
         'pricing.label': 'Τιμολόγηση',
         'pricing.title': 'Δύο τρόποι <strong>να δουλέψουμε μαζί</strong>.',
         'pricing.subtitle': 'Ξεκινάτε με μία λύση ή αναλαμβάνουμε το λογισμικό και το AI όλης της εταιρείας σας. Και στα δύο, σταθερή μηνιαία τιμή.',
+        'pricing.start': '<strong>€0 αρχικό κόστος.</strong> Βλέπετε πρώτα ένα demo, και η συνδρομή ξεκινά την ημέρα που παραλαμβάνετε τη λύση.',
         'pricing.s_name': 'Μία λύση',
         'pricing.s_price': '€299<small>/μήνα</small>',
         'pricing.s_for': 'Λογισμικό για μία διαδικασία σας.',
         'pricing.s_1': 'Απεριόριστες λειτουργίες',
         'pricing.s_2': 'Απεριόριστοι χρήστες στην εταιρεία σας',
         'pricing.s_3': 'Ανάπτυξη, αλλαγές, ενημερώσεις και υποστήριξη',
+        'pricing.s_4': 'Ενσωμάτωση AI όπου βοηθά',
         'pricing.s_cta': 'Θέλω μία λύση',
         'pricing.p_name': 'Συνεργασία',
         'pricing.p_price': '€1.399<small>/μήνα</small>',
         'pricing.p_for': 'Το λογισμικό και το AI όλης της εταιρείας σας.',
         'pricing.p_1': 'Όσες λύσεις χρειάζεστε, μία μία, με τη σειρά που θέλετε',
-        'pricing.p_2': 'Ενσωμάτωση AI στις διαδικασίες σας',
+        'pricing.p_2': 'AI σε όλες τις διαδικασίες σας',
         'pricing.p_3': 'Όλα όσα περιλαμβάνει η μία λύση, για κάθε λύση',
         'pricing.p_cta': 'Θέλω συνεργασία',
         'pricing.vat': 'Οι τιμές δεν περιλαμβάνουν ΦΠΑ.',
@@ -2499,7 +2449,7 @@
         'faq.q4': 'Σε ποιον ανήκει ο κώδικας;',
         'faq.a4': 'Τον κώδικα τον κρατάμε και τον συντηρούμε εμείς. Γι’ αυτό η συνδρομή καλύπτει όλη τη συντήρηση και δεν χρειάζεστε δικό σας προγραμματιστή. Ό,τι παράγει το λογισμικό, σχέδια, G-code, αναφορές και δεδομένα, είναι δικό σας.',
         'faq.q5': 'Τι γίνεται αν σταματήσει η συνδρομή;',
-        'faq.a5': 'Σταματά και το λογισμικό. Τα αρχεία και τα δεδομένα που έφτιαξε μένουν δικά σας. Δεν υπάρχει ελάχιστη διάρκεια συνδρομής. Αν θέλετε να κρατήσετε μια λύση οριστικά, μετά από 24 μήνες μπορείτε να αγοράσετε άδεια μόνιμης χρήσης, με κόστος 24 μηνιαίες συνδρομές στην τιμή που ισχύει τότε.',
+        'faq.a5': 'Σταματά και το λογισμικό. Τα αρχεία και τα δεδομένα που έφτιαξε μένουν δικά σας. Δεν υπάρχει ελάχιστη διάρκεια συνδρομής. Αν θέλετε να κρατήσετε μια λύση οριστικά, μετά από 24 μήνες μπορείτε να αγοράσετε άδεια μόνιμης χρήσης, με κόστος 24 μηνιαίες συνδρομές στην τιμή που ισχύει τότε. Στη συνεργασία, η άδεια καλύπτει όλες τις λύσεις που έχετε παραλάβει ως τότε.',
         'faq.q6': 'Πότε έχουμε υποστήριξη;',
         'faq.a6': 'Δευτέρα με Παρασκευή, με email, τηλέφωνο ή Teams. Ερχόμαστε και στην εταιρεία σας για εγκατάσταση και εκπαίδευση, στην Ελλάδα και στην Ιταλία. Στην Ιταλία η υποστήριξη γίνεται στα αγγλικά.',
         'faq.q7': 'Υπογράφετε NDA;',
@@ -2535,13 +2485,6 @@
         'footer.rights': 'Με την επιφύλαξη παντός δικαιώματος.',
         // Accessibility labels (data-i18n-aria / skip link)
         'a11y.back_to_top': 'Επιστροφή στην αρχή',
-        'a11y.offer_close': 'Κλείσιμο',
-        'offer.label': 'Η πρώτη σας λύση',
-        'offer.label_back': 'Καλώς ήρθατε ξανά: η πρώτη σας λύση',
-        'offer.price': '€0<small> αρχικό κόστος</small>',
-        'offer.text': 'Βλέπετε πρώτα ένα demo. Μετά φτιάχνουμε τη λύση σας, και η συνδρομή των €299 τον μήνα ξεκινά την ημέρα που την παραλαμβάνετε.',
-        'offer.cta': 'Θέλω να δω ένα demo',
-        'offer.call': 'ή κλείστε μια κλήση',
         'a11y.menu': 'Άνοιγμα/κλείσιμο μενού',
         'a11y.skip': 'Μετάβαση στο κύριο περιεχόμενο',
         'a11y.video_pause': 'Παύση του βίντεο',
@@ -2725,18 +2668,20 @@
         'pricing.label': 'Pricing',
         'pricing.title': 'Two ways <strong>to work with us</strong>.',
         'pricing.subtitle': 'Start with one solution, or let us take on the software and AI of your whole company. Both at a fixed monthly price.',
+        'pricing.start': '<strong>€0 upfront.</strong> You see a demo first, and the subscription starts the day you get your solution.',
         'pricing.s_name': 'One solution',
         'pricing.s_price': '€299<small>/month</small>',
         'pricing.s_for': 'Software for one of your processes.',
         'pricing.s_1': 'Unlimited features',
         'pricing.s_2': 'Unlimited users in your company',
         'pricing.s_3': 'Development, changes, updates and support',
+        'pricing.s_4': 'AI integrated where it helps',
         'pricing.s_cta': 'I want one solution',
         'pricing.p_name': 'Partnership',
         'pricing.p_price': '€1,399<small>/month</small>',
         'pricing.p_for': 'The software and AI of your whole company.',
         'pricing.p_1': 'As many solutions as you need, one at a time, in your order',
-        'pricing.p_2': 'AI integrated into your processes',
+        'pricing.p_2': 'AI across all your processes',
         'pricing.p_3': 'Everything one solution includes, for every solution',
         'pricing.p_cta': 'I want the partnership',
         'pricing.vat': 'Prices do not include VAT.',
@@ -2751,7 +2696,7 @@
         'faq.q4': 'Who owns the code?',
         'faq.a4': 'We keep the code and maintain it. That is why the subscription covers all maintenance and you don\'t need a developer of your own. Everything the software produces, drawings, G-code, reports and data, is yours.',
         'faq.q5': 'What happens if the subscription stops?',
-        'faq.a5': 'The software stops too. The files and data it produced stay yours. There is no minimum term. If you want to keep a solution for good, after 24 months you can buy a permanent licence to use it, for 24 monthly fees at the price in force then.',
+        'faq.a5': 'The software stops too. The files and data it produced stay yours. There is no minimum term. If you want to keep a solution for good, after 24 months you can buy a permanent licence to use it, for 24 monthly fees at the price in force then. In the partnership, the licence covers every solution delivered by then.',
         'faq.q6': 'When is support available?',
         'faq.a6': 'Monday to Friday, by email, phone or Teams. We also come to your company for installation and training, in Greece and in Italy. In Italy, support is in English.',
         'faq.q7': 'Do you sign an NDA?',
@@ -2787,13 +2732,6 @@
         'footer.rights': 'All rights reserved.',
         // Accessibility labels (data-i18n-aria / skip link)
         'a11y.back_to_top': 'Back to top',
-        'a11y.offer_close': 'Close',
-        'offer.label': 'Your first solution',
-        'offer.label_back': 'Welcome back: your first solution',
-        'offer.price': '€0<small> upfront cost</small>',
-        'offer.text': 'You see a demo first. Then we build your solution, and the €299 a month subscription starts the day you get it.',
-        'offer.cta': 'I want to see a demo',
-        'offer.call': 'or book a call',
         'a11y.menu': 'Open or close the menu',
         'a11y.skip': 'Skip to main content',
         'a11y.video_pause': 'Pause the video',
@@ -2977,18 +2915,20 @@
         'pricing.label': 'Prezzi',
         'pricing.title': 'Due modi <strong>di lavorare con noi</strong>.',
         'pricing.subtitle': 'Iniziate con una soluzione, oppure ci occupiamo del software e dell’AI di tutta la vostra azienda. In entrambi i casi, un prezzo mensile fisso.',
+        'pricing.start': '<strong>€0 di costo iniziale.</strong> Prima vedete una demo, e l’abbonamento parte il giorno in cui ricevete la soluzione.',
         'pricing.s_name': 'Una soluzione',
         'pricing.s_price': '€299<small>/mese</small>',
         'pricing.s_for': 'Software per un vostro processo.',
         'pricing.s_1': 'Funzioni illimitate',
         'pricing.s_2': 'Utenti illimitati nella vostra azienda',
         'pricing.s_3': 'Sviluppo, modifiche, aggiornamenti e assistenza',
+        'pricing.s_4': 'AI integrata dove serve',
         'pricing.s_cta': 'Voglio una soluzione',
         'pricing.p_name': 'Partnership',
         'pricing.p_price': '€1.399<small>/mese</small>',
         'pricing.p_for': 'Il software e l’AI di tutta la vostra azienda.',
         'pricing.p_1': 'Tutte le soluzioni che vi servono, una alla volta, nell’ordine che volete',
-        'pricing.p_2': 'AI integrata nei vostri processi',
+        'pricing.p_2': 'AI in tutti i vostri processi',
         'pricing.p_3': 'Tutto ciò che include una soluzione, per ogni soluzione',
         'pricing.p_cta': 'Voglio la partnership',
         'pricing.vat': 'I prezzi non includono l’IVA.',
@@ -3003,7 +2943,7 @@
         'faq.q4': 'Di chi è il codice?',
         'faq.a4': 'Il codice lo teniamo e lo manteniamo noi. Per questo l’abbonamento copre tutta la manutenzione e non vi serve un vostro programmatore. Tutto ciò che il software produce, disegni, G-code, report e dati, è vostro.',
         'faq.q5': 'Cosa succede se l’abbonamento si interrompe?',
-        'faq.a5': 'Si ferma anche il software. I file e i dati che ha prodotto restano vostri. Non c’è una durata minima. Se volete tenere una soluzione in modo definitivo, dopo 24 mesi potete acquistare una licenza d’uso permanente, al costo di 24 canoni mensili al prezzo in vigore in quel momento.',
+        'faq.a5': 'Si ferma anche il software. I file e i dati che ha prodotto restano vostri. Non c’è una durata minima. Se volete tenere una soluzione in modo definitivo, dopo 24 mesi potete acquistare una licenza d’uso permanente, al costo di 24 canoni mensili al prezzo in vigore in quel momento. Nella partnership, la licenza copre tutte le soluzioni consegnate fino a quel momento.',
         'faq.q6': 'Quando c’è assistenza?',
         'faq.a6': 'Dal lunedì al venerdì, via email, telefono o Teams. Veniamo anche nella vostra azienda per installazione e formazione, in Grecia e in Italia. In Italia l’assistenza è in inglese.',
         'faq.q7': 'Firmate un NDA?',
@@ -3039,13 +2979,6 @@
         'footer.rights': 'Tutti i diritti riservati.',
         // Accessibility labels (data-i18n-aria / skip link)
         'a11y.back_to_top': 'Torna all’inizio',
-        'a11y.offer_close': 'Chiudi',
-        'offer.label': 'La vostra prima soluzione',
-        'offer.label_back': 'Bentornati: la vostra prima soluzione',
-        'offer.price': '€0<small> di costo iniziale</small>',
-        'offer.text': 'Prima vedete una demo. Poi costruiamo la vostra soluzione, e l’abbonamento di €299 al mese parte il giorno in cui la ricevete.',
-        'offer.cta': 'Voglio vedere una demo',
-        'offer.call': 'o prenotate una chiamata',
         'a11y.menu': 'Apri o chiudi il menu',
         'a11y.skip': 'Vai al contenuto principale',
         'a11y.video_pause': 'Metti in pausa il video',
@@ -3312,8 +3245,11 @@
       sync();
     });
 
-    // The ask under the cards: like the offer card's button, land in the message field.
-    // The two plans' buttons do the same.
+    // The ask under the cards: land on the guided form's current question.
+    // The two plans' buttons do the same, and the lead says which plan was asked for (hidden field `plan`).
+    document.querySelectorAll('.pr-cta').forEach(a => {
+      a.addEventListener('click', () => { const f = document.getElementById('contactForm'); if (f) f.elements.plan.value = a.dataset.plan; });
+    });
     document.querySelectorAll('#builtCtaContact, .pr-cta').forEach(a => {
       a.addEventListener('click', () => { setTimeout(() => focusContactStart(), 700); });
     });
@@ -3432,7 +3368,7 @@
     }
 
     // ===== FORM FIELDS =====
-    // Each field of the two forms confirms itself: .is-ok (green tick) once it
+    // Each field of the contact form confirms itself: .is-ok (green tick) once it
     // is filled in validly, .is-bad (red edge) only after the visitor leaves it
     // filled in wrongly, and cleared again as soon as it is put right.
     document.querySelectorAll('.contact-form .contact-input').forEach(inp => {
@@ -3485,10 +3421,6 @@
     // Posts to Formspree like the gated pages. If the network fails we fall
     // back to the visitor's mail client with the message prefilled, so the
     // lead is never lost silently.
-    // Which way a lead came in, for the form events: 'offer_card' when the
-    // visitor clicked the offer card's button earlier in this session
-    // (sessionStorage aidedcam-offer-clicked), otherwise 'page'.
-    const leadSource = () => { try { return sessionStorage.getItem('aidedcam-offer-clicked') === '1' ? 'offer_card' : 'page'; } catch (e) { return 'page'; } };
     // The form is guided: three questions answered by tapping (what the company
     // does, which programs, where time is lost), then the contact details. A
     // tap on a one-answer question moves on by itself; keyboard users use
@@ -3496,7 +3428,7 @@
     // (advance_contact_form_step), never an answer.
     const contactForm = document.getElementById('contactForm');
     let cfGo = null;
-    // The links that send visitors to the form (offer card, #builtCta) land on
+    // The links that send visitors to the form (#builtCta, the plans) land on
     // the question they are at, not on a field further down.
     function focusContactStart() {
       const q = contactForm && contactForm.querySelector('.cf-step.is-current .cf-q');
@@ -3555,14 +3487,14 @@
         const done = () => {
           contactForm.classList.add('is-sent');
           document.getElementById('contactDone').hidden = false;
-          gaEvent('submit_contact_form', { section: 'contact', lead_source: leadSource() });
+          gaEvent('submit_contact_form', { section: 'contact' });
         };
         fetch(contactForm.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
           .then((r) => { if (!r.ok) throw new Error('formspree ' + r.status); done(); })
           .catch(() => {
             btn.disabled = false; btn.textContent = T('contact.form_submit'); btn.classList.remove('is-sending');
             const subject = encodeURIComponent('AidedCAM - ' + (fd.get('company') || ''));
-            const answers = [fd.get('sector'), fd.get('systems'), fd.get('time_lost')].filter(Boolean).join('\n');
+            const answers = [fd.get('plan'), fd.get('sector'), fd.get('systems'), fd.get('time_lost')].filter(Boolean).join('\n');
             const body = encodeURIComponent((answers ? answers + '\n\n' : '') + (fd.get('message') || '') + '\n\n' + (fd.get('company') || '') + ' / ' + (fd.get('email') || ''));
             window.location.href = 'mailto:info@aidedcam.com?subject=' + subject + '&body=' + body;
           });
@@ -3906,115 +3838,8 @@
       sections.forEach(function(sec) { activeObserver.observe(sec); });
     })();
 
-    // ===== FIRST-SOLUTION OFFER CARD =====
-    // Shown once per session, never over the consent banner, and not after a
-    // form was sent. Two triggers: reaching the built solutions (#lyseis, the
-    // four cards with their measured results), or, for a
-    // returning visitor, scrolling past the hero. "Returning" needs the
-    // visitor's cookie consent: only then is the last-visit time stored
-    // (aidedcam-last-visit); without consent the key is removed. While the
-    // pricing or contact form, or the #builtCta box, is on screen the card is tucked away.
-    (function() {
-      var card = document.getElementById('offerCard');
-      if (!card || !('IntersectionObserver' in window)) return;
-      function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
-      function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
-
-      var visitType = ss('aidedcam-visit-type');
-      if (ls('privacy-pref') === 'accepted') {
-        if (!visitType) {
-          var last = parseInt(ls('aidedcam-last-visit'), 10) || 0;
-          visitType = (last && Date.now() - last > 30 * 60 * 1000) ? 'returning' : 'new';
-          ss('aidedcam-visit-type', visitType);
-        }
-        ls('aidedcam-last-visit', String(Date.now()));
-      } else {
-        ls('aidedcam-last-visit', null);
-        visitType = 'new';
-      }
-      var returning = visitType === 'returning';
-
-      var state = 'idle';            // idle -> shown <-> tucked -> closed
-      var formsOnScreen = 0;
-      var banner = document.getElementById('prefsOverlay');
-
-      function done() { return ss('aidedcam-offer-seen') === '1' || ss('aidedcam-form-sent') === '1'; }
-      function setLabel() {
-        var key = returning ? 'offer.label_back' : 'offer.label';
-        var label = document.getElementById('offerLabel');
-        label.setAttribute('data-i18n', key);
-        var t = translations[document.documentElement.lang] || translations.el;
-        if (t[key]) label.textContent = t[key];
-      }
-      function reveal() {
-        card.hidden = false;
-        requestAnimationFrame(function() { requestAnimationFrame(function() { card.classList.add('is-in'); }); });
-      }
-      function conceal() {
-        card.classList.remove('is-in');
-        setTimeout(function() { if (!card.classList.contains('is-in')) card.hidden = true; }, 360);
-      }
-      function show() {
-        if (state !== 'idle' || done()) return;
-        if (banner && banner.classList.contains('visible')) {
-          new MutationObserver(function(_, mo) {
-            if (!banner.classList.contains('visible')) { mo.disconnect(); show(); }
-          }).observe(banner, { attributes: true, attributeFilter: ['class'] });
-          return;
-        }
-        state = formsOnScreen ? 'tucked' : 'shown';
-        ss('aidedcam-offer-seen', '1');
-        setLabel();
-        if (state === 'shown') reveal();
-        gaEvent('first_solution_offer_shown', { visitor_type: visitType });
-      }
-      function close() { state = 'closed'; conceal(); }
-
-      var trigger = document.getElementById(returning ? 'megali-eikona' : 'lyseis');
-      if (trigger && !done()) {
-        var to = new IntersectionObserver(function(entries) {
-          if (entries.some(function(e) { return e.isIntersecting; })) { to.disconnect(); show(); }
-        }, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
-        to.observe(trigger);
-      }
-
-      var fo = new IntersectionObserver(function(entries) {
-        entries.forEach(function(e) { formsOnScreen += e.isIntersecting ? 1 : -1; });
-        formsOnScreen = Math.max(0, formsOnScreen);
-        if (state === 'shown' && formsOnScreen) { state = 'tucked'; conceal(); }
-        else if (state === 'tucked' && !formsOnScreen) { state = 'shown'; reveal(); }
-      }, { threshold: 0 });
-      ['contactForm'].forEach(function(id) {
-        var f = document.getElementById(id);
-        if (!f) return;
-        fo.observe(f);
-        f.addEventListener('submit', function() { ss('aidedcam-form-sent', '1'); if (state !== 'idle') close(); });
-      });
-      // The ask under the built solutions (#builtCta) carries its own buttons,
-      // so the card steps aside while that box is on screen, as for the forms.
-      // The same over the two plans, which already show the prices.
-      ['builtCta', 'pricingPlans'].forEach(function(id) {
-        var box = document.getElementById(id);
-        if (box) fo.observe(box);
-      });
-
-      document.getElementById('offerClose').addEventListener('click', function() {
-        gaEvent('dismiss_first_solution_offer', { visitor_type: visitType });
-        close();
-      });
-      card.addEventListener('keydown', function(e) { if (e.key === 'Escape') document.getElementById('offerClose').click(); });
-      document.getElementById('offerCta').addEventListener('click', function() {
-        gaEvent('click_first_solution_offer', { action: 'contact', visitor_type: visitType });
-        ss('aidedcam-offer-clicked', '1');
-        close();
-        setTimeout(function() {
-          focusContactStart();
-        }, 700);
-      });
-      document.getElementById('offerCall').addEventListener('click', function() {
-        gaEvent('click_first_solution_offer', { action: 'call', visitor_type: visitType });
-      });
-    })();
+    // Stored for the offer card, removed on 2026-12-24: clear it for returning visitors.
+    try { localStorage.removeItem('aidedcam-last-visit'); } catch (e) {}
 
     // 3D card tilt on hover was removed for the editorial redesign.
 

@@ -332,6 +332,17 @@
     .sy-toggle { transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out); }
     .sy-toggle:active { transform: scale(0.96); transition-duration: 0.08s; }
     .sy-card figcaption { padding: 1.1rem 1.3rem 1.3rem; }
+    /* the AI page: an intro under the section title, the sectors as a hairline grid */
+    .sy-sec > .container > h2.has-lead { margin-bottom: 0.9rem; }
+    .sy-lead { max-width: 44rem; margin: 0 0 2rem; font-size: 1.08rem; line-height: 1.6; color: var(--ink-soft); }
+    .sy-poss.is-design .sy-toggle { left: auto; right: 0.6rem; }   /* the build videos carry their captions bottom left */
+    .sy-poss.is-single { max-width: 800px; }
+    .sy-note { margin: 1.1rem 0 0; font-size: 0.85rem; color: var(--muted); }
+    .sy-sectors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 2.4rem; border-top: 1px solid var(--line); }
+    .sy-sectors > li { padding: 1.4rem 0 1.6rem; border-bottom: 1px solid var(--line); }
+    .sy-sectors h3 { margin: 0 0 0.8rem; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; color: var(--ink); }
+    .sy-sectors .sy-can { grid-template-columns: 1fr; gap: 0.6rem; }
+    .sy-sectors .sy-can li { font-size: 0.97rem; color: var(--ink-soft); }
     .sy-card h3 { margin: 0 0 0.45rem; font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; color: var(--ink); }
     .sy-card p { margin: 0; line-height: 1.55; color: var(--ink-soft); }
     /* FAQ: "+" turns into "x" like the homepage FAQ, and the answer opens to its height (browsers

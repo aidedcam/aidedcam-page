@@ -92,9 +92,9 @@
     var tool = new URLSearchParams(location.search).get('tool') || 'gcode-viewer';
     if (tool === 'home') {
       // The homepage card: the hero title as on the page (its highlight in 600), the hero video's first frame.
-      document.getElementById('eyebrow').textContent = 'CAD · CAM · BIM · Αυτοματισμός';
+      document.getElementById('eyebrow').textContent = 'CAD · CAM · BIM · AI';
       var hh = document.getElementById('title');
-      hh.innerHTML = 'Λογισμικό <span class="highlight">στα μέτρα σας</span>.<br>Φτιαγμένο για μία εταιρεία:<br>τη δική σας.';
+      hh.innerHTML = 'Λογισμικό <span class="highlight">στα μέτρα σας</span>.<br>Με <span class="highlight">AI</span> που πάει τη δουλειά<br>σε άλλο επίπεδο.';
       hh.classList.add('home');
       document.getElementById('sub').textContent = 'Μέσα στα προγράμματα που ήδη χρησιμοποιείτε, ή ως δική σας εφαρμογή.';
       var v = document.getElementById('view');

@@ -11,6 +11,10 @@
 - Management, from Excel to a live picture: estimates, schedules, workload and time tracking move from Excel files into one shared application everyone sees and updates
 - Special CAD/CAM/BIM solutions: add-ins inside PowerMill, PowerShape, Revit and other systems, or standalone design and machine-programming applications
 
+## AI integration (https://www.aidedcam.com/ai-automation.en.html)
+- AI built into the custom software, for manufacturing and construction: 3D model design from a description, reading drawings, orders and inspection reports, quote drafts, answers from a company's own manuals and specifications
+- AI proposes, fixed rules check, the client's engineer approves. The AI model can run on the client's own computers
+
 ## Built so far (anonymised)
 - Lathe machine shop: a standalone CAD/CAM application, from DXF drawing to Fanuc G-code in six steps (2 days -> 12 min of design and programming)
 - Mould making: automation inside PowerShape and PowerMill, routing plan per phase, cooling/screw/plate holes with one button (4 days -> 26 min per mould plate)
@@ -31,11 +35,12 @@
 - Requirements analysis, development, testing, installation, training, bug fixes, new features and ongoing support
 
 ## Ways to work with us
-- Per solution: from EUR 199 a month per solution, set by what is built
-- Unlimited users in the company. The full price list is sent as a PDF on request: https://www.aidedcam.com/index.en.html#timologisi
-- One fee covers development, the libraries the software uses, updates, changes and after-sales support. Third-party licences (Revit, PowerMill and so on) are not included.
+- Per solution: EUR 299 a month per solution, with all the features it needs
+- Partnership: EUR 1,399 a month for the whole company, with as many solutions as needed, built one at a time in the client's order, AI integration included
+- Unlimited features and unlimited users in both. Prices do not include VAT
+- One fee covers development, the libraries the software uses, updates, changes and after-sales support. Third-party licences (Revit, PowerMill and so on) and AI running costs (the use of a paid AI service) are not included.
 - Typical delivery: a working solution in use within a month, depending on the needs
-- AidedCAM keeps and maintains the source code; the software stops when the subscription stops, and the files and data it produced stay the client's. No minimum term; a buy-out can be discussed.
+- AidedCAM keeps and maintains the source code; the software stops when the subscription stops, and the files and data it produced stay the client's. No minimum term. After 24 months the client can buy a permanent licence to use the solution, for 24 monthly fees at the price then in force.
 - Support Monday to Friday by email, phone or Teams; on-site installation and training in Greece and Italy (support in English in Italy). NDA on request.
 
 ## Supported Software (9 CAD / CAM / BIM systems), one page each: what we use and how a solution plugs in

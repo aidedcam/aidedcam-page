@@ -50,12 +50,12 @@
     }
     @keyframes introWord { from { opacity: 0; filter: blur(10px); transform: translateY(6px); } to { opacity: 1; filter: none; transform: none; } }
   </style>
-  <title>AidedCAM - Software made to fit your company, automation where the time goes</title>
-  <meta name="description" content="Software built for one company: yours. Inside the CAD/CAM/BIM you already use, or as an application of your own. Task automation, from Excel to a live picture, special CAD/CAM/BIM solutions. Autodesk Authorized Developer. Athens &amp; Thessaloniki." />
+  <title>AidedCAM - Custom software with AI, made to fit your company</title>
+  <meta name="description" content="Software built for one company, yours, with AI integrated. Inside the CAD/CAM/BIM you already use, or as an application of your own. Task automation, from Excel to a live picture, special CAD/CAM/BIM solutions. Autodesk Authorized Developer. Athens &amp; Thessaloniki." />
   <meta name="robots" content="index, follow" />
   <!-- Open Graph -->
-  <meta property="og:title" content="AidedCAM - Software made to fit your company, automation where the time goes" />
-  <meta property="og:description" content="Software built for one company: yours. Inside the CAD/CAM/BIM you already use, or as an application of your own. Task automation, from Excel to a live picture, special CAD/CAM/BIM solutions. Autodesk Authorized Developer. Athens &amp; Thessaloniki." />
+  <meta property="og:title" content="AidedCAM - Custom software with AI, made to fit your company" />
+  <meta property="og:description" content="Software built for one company, yours, with AI integrated. Inside the CAD/CAM/BIM you already use, or as an application of your own. Task automation, from Excel to a live picture, special CAD/CAM/BIM solutions. Autodesk Authorized Developer. Athens &amp; Thessaloniki." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.aidedcam.com/index.en.html" />
   <meta property="og:image" content="https://www.aidedcam.com/og/home.png" />
@@ -68,8 +68,8 @@
   <meta property="og:locale:alternate" content="it_IT" />
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AidedCAM - Software made to fit your company, automation where the time goes" />
-  <meta name="twitter:description" content="Software built for one company: yours. Inside the CAD/CAM/BIM you already use, or as an application of your own. Task automation, from Excel to a live picture, special CAD/CAM/BIM solutions. Autodesk Authorized Developer. Athens &amp; Thessaloniki." />
+  <meta name="twitter:title" content="AidedCAM - Custom software with AI, made to fit your company" />
+  <meta name="twitter:description" content="Software built for one company, yours, with AI integrated. Inside the CAD/CAM/BIM you already use, or as an application of your own. Task automation, from Excel to a live picture, special CAD/CAM/BIM solutions. Autodesk Authorized Developer. Athens &amp; Thessaloniki." />
   <meta name="twitter:image" content="https://www.aidedcam.com/og/home.png" />
   <link rel="alternate" hreflang="el" href="https://www.aidedcam.com/" />
   <link rel="alternate" hreflang="en" href="https://www.aidedcam.com/index.en.html" />
@@ -90,7 +90,7 @@
     "name": "AidedCAM",
     "url": "https://www.aidedcam.com",
     "logo": "https://www.aidedcam.com/aided-cam-transparent.png",
-    "description": "Software tailor-made to one company, with automation where time and money are lost: inside Autodesk and Siemens CAD/CAM/BIM tools or as standalone desktop applications. Autodesk Authorized Developer based in Greece.",
+    "description": "Software tailor-made to one company, with AI integration and automation where time and money are lost: inside Autodesk and Siemens CAD/CAM/BIM tools or as standalone desktop applications. Autodesk Authorized Developer based in Greece.",
     "slogan": "Software made to fit your company. Automation where the time goes.",
     "foundingLocation": {
       "@type": "Place",
@@ -534,6 +534,8 @@
       margin: 0 auto 2.5rem;
       line-height: 1.7;
     }
+
+    .hero .subtitle a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
     .hero-ctas {
       display: flex;
@@ -1390,11 +1392,8 @@
     }
 
 
-    /* ===== PRICING REQUEST ===== */
-    /* Only the per-solution starting price is in the HTML (.pricing-from);
-       the full prices go out as a PDF in the visitor's language after they
-       leave company + email (the repo is public, so the PDFs are not
-       published). Form styles are shared with the contact form. */
+    /* ===== PRICING =====
+       Two plans side by side (owner 2026-12-24: both prices public, the PDF request form is gone). */
     .pricing-section { border-top: 1px solid var(--line); }
 
     /* ===== FIRST-SOLUTION OFFER CARD ===== */
@@ -1440,17 +1439,21 @@
     }
     @media print { .offer-card { display: none !important; } }
 
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-      align-items: start;
-    }
-    .pricing-gets { padding: 2.2rem 0; }
-    /* Under the pricing form: the three answers to "will we be locked in?", the facts FAQ 4-5 state.
+    .pr-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .pr-plan { display: flex; flex-direction: column; padding: 2rem 2.2rem 2.2rem; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 2px; }
+    .pr-plan.is-partner { border-top: 3px solid var(--accent); padding-top: calc(2rem - 2px); }
+    .pr-plan h3 { margin: 0; }
+    .pr-price { margin: 0.7rem 0 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(2.6rem, 4.4vw, 3.6rem); line-height: 1.05; color: var(--ink); }
+    .pr-price small { font-size: 0.38em; font-weight: 400; color: var(--muted); margin-left: 0.15em; }
+    .pr-for { margin: 0.6rem 0 0; font-size: 1.05rem; line-height: 1.5; color: var(--ink-soft); }
+    .pr-plan ul { list-style: none; margin: 1.5rem 0 1.9rem; padding: 1.5rem 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.8rem; }
+    .pr-plan li { position: relative; padding-left: 1.6rem; font-size: 1.02rem; line-height: 1.45; color: var(--ink); }
+    .pr-plan li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.6rem; height: 0.6rem; background: var(--accent); border-radius: 1px; }
+    .pr-vat { margin: 0.9rem 0 0; padding: 0 0.2rem; font-size: 0.85rem; color: var(--muted); }
+    .pr-cta { align-self: flex-start; margin-top: auto; }
+    /* Under the plans: the three answers to "will we be locked in?", the facts FAQ 4-5 state.
        Each line icon draws itself once when the row comes into view. */
-    .pr-guard { margin-top: 1.4rem; padding: 0 0.2rem; }
+    .pr-guard { margin-top: 2rem; padding: 0 0.2rem; }
     .pr-guard ul { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 1.4rem; }
     .pr-guard li { --i: 0; display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.9rem; line-height: 1.45; color: var(--ink-soft); }
     .pr-guard i { flex: none; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
@@ -1460,14 +1463,6 @@
       transition: stroke-dashoffset 0.9s var(--ease-out); transition-delay: calc(var(--i) * 0.2s + 0.2s); }
     .pr-guard.visible path, .pr-guard.visible circle, .pr-guard.visible rect { stroke-dashoffset: 0; }
     @media (max-width: 768px) { .pr-guard ul { grid-template-columns: 1fr; } }
-    .pricing-gets ul { list-style: none; margin: 0.8rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
-    .pricing-gets li { position: relative; padding-left: 1.6rem; font-size: 1.05rem; line-height: 1.45; color: var(--ink); }
-    .pricing-gets li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.6rem; height: 0.6rem; background: var(--accent); border-radius: 1px; }
-    .pricing-form .contact-form-row { grid-template-columns: 1fr 1fr; }
-    .pricing-from { display: flex; flex-direction: column; gap: 0.35rem; margin: 0 0 1.8rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
-    .pricing-from-price { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1.05; color: var(--ink); }
-    .pricing-from-price small { font-size: 0.4em; font-weight: 400; color: var(--muted); margin-left: 0.15em; }
-    .pricing-from-note { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
 
     /* ===== FAQ ===== */
     .faq-section { background: var(--bg-light); border-top: 1px solid var(--line); }
@@ -1573,8 +1568,7 @@
     @media (max-width: 768px) {
       .hero { min-height: 500px; }
 
-      .built-grid, .big-grid, .big-stats, .contact-grid, .pricing-grid { grid-template-columns: 1fr; }
-      .pricing-gets { padding: 0; }
+      .built-grid, .big-grid, .big-stats, .contact-grid, .pr-plans { grid-template-columns: 1fr; }
       .faq-item summary { font-size: 1.08rem; }
 
       #giati .about-content p { font-size: 1rem; line-height: 1.75; }
@@ -1587,7 +1581,7 @@
       .built-shot.is-video { --shot-pad: 1.2rem; }
       .built-cta-actions { flex-direction: column; align-items: stretch; }
       .roi-teaser-ctas { flex-direction: column; align-items: stretch; }
-      .contact-form-row, .pricing-form .contact-form-row { grid-template-columns: 1fr; }
+      .contact-form-row { grid-template-columns: 1fr; }
       .cf-options { grid-template-columns: 1fr 1fr; }
       .cf-opt { font-size: 0.9rem; }
       .cf-ico { height: 54px; }
@@ -1643,10 +1637,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
     </button>
     <div class="offer-label" id="offerLabel" data-i18n="offer.label">Your first solution</div>
-    <p class="offer-price" id="offerPrice" data-i18n-html="offer.price">€199<small>/month, fixed</small></p>
-    <p class="offer-text" data-i18n="offer.text">Whatever solution you need, the first one costs €199 a month, with no quote to wait for. The price stays the same for as long as you subscribe.</p>
+    <p class="offer-price" id="offerPrice" data-i18n-html="offer.price">€0<small> upfront cost</small></p>
+    <p class="offer-text" data-i18n="offer.text">You see a demo first. Then we build your solution, and the €299 a month subscription starts the day you get it.</p>
     <div class="offer-actions">
-      <a href="#contact" class="offer-cta" id="offerCta" data-i18n="offer.cta">I want it for €199</a>
+      <a href="#contact" class="offer-cta" id="offerCta" data-i18n="offer.cta">I want to see a demo</a>
       <a href="call.html" class="offer-call" id="offerCall" data-i18n="offer.call">or book a call</a>
     </div>
   </aside>
@@ -1683,6 +1677,7 @@
             <a href="#contact" class="nav-drop-ask" data-i18n="hero.ask">Something else? Ask us</a>
           </div>
         </li>
+        <li><a href="ai-automation.en.html" class="nav-link">AI</a></li>
         <li><a href="#timologisi" class="nav-link" data-i18n="nav.pricing">Pricing</a></li>
         <li><a href="#giati" class="nav-link" data-i18n="nav.whyus">Why Us</a></li>
         <li><a href="#erotiseis" class="nav-link" data-i18n="nav.faq_short">FAQ</a></li>
@@ -1734,13 +1729,13 @@
             </span>
           </span>
         </div>
-        <h1 data-i18n-html="hero.title">Software <span class="highlight">made to fit</span>.<br>Built for one company:<br class="hero-br"> yours.</h1>
-        <p class="subtitle" data-i18n-html="hero.subtitle">We build custom software for time-consuming processes and automation in CAD/CAM/BIM programs.<br>Don’t have CAD/CAM/BIM? We build it.</p>
+        <h1 data-i18n-html="hero.title">Software <span class="highlight">made to fit</span>.<br>With <span class="highlight">AI</span> that takes your work<br class="hero-br"> to the next level.</h1>
+        <p class="subtitle" data-i18n-html="hero.subtitle">We build custom software and <a href="ai-automation.en.html">integrate AI</a> into your time-consuming processes and your CAD/CAM/BIM programs.<br>Don’t have CAD/CAM/BIM? We build it.</p>
         <div class="hero-ctas">
           <a href="#contact" class="btn-primary" data-i18n="hero.cta">Get in Touch</a>
           <a href="call.html" class="btn-secondary" data-i18n="hero.book">Book a Call</a>
         </div>
-        <p class="hero-proof" data-i18n-html="hero.proof"><span>Projects in <b>5 countries</b></span><span><b>8</b> CAD/CAM/BIM systems</span><span>Reply <b>within 48 hours</b></span></p>
+        <p class="hero-proof" data-i18n-html="hero.proof"><span>Projects in <b>5 countries</b></span><span><b>9</b> CAD/CAM/BIM systems</span><span>Reply <b>within 48 hours</b></span></p>
       </div>
       <button type="button" class="hero-video-toggle" id="heroVideoToggle" aria-label="Pause the video" data-i18n-aria="a11y.video_pause" hidden>
         <svg class="hv-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>
@@ -2009,56 +2004,37 @@
     <div class="container">
       <div class="section-header fade-in">
         <div class="section-label" data-i18n="pricing.label">Pricing</div>
-        <h2 data-i18n-html="pricing.title">Every solution has <strong>its own price</strong>.</h2>
-        <p class="section-subtitle" data-i18n="pricing.subtitle">The price of each solution is set by what you need. For several solutions there is also one flat monthly price. Leave your email and we'll send you the prices as a PDF.</p>
+        <h2 data-i18n-html="pricing.title">Two ways <strong>to work with us</strong>.</h2>
+        <p class="section-subtitle" data-i18n="pricing.subtitle">Start with one solution, or let us take on the software and AI of your whole company. Both at a fixed monthly price.</p>
       </div>
-      <div class="pricing-grid">
-        <div class="pricing-gets fade-in fade-in-delay-1">
-          <p class="pricing-from">
-            <span class="contact-label" data-i18n="pricing.from_label">One solution</span>
-            <span class="pricing-from-price" data-i18n-html="pricing.from_price">from €199<small>/month</small></span>
-            <span class="pricing-from-note" data-i18n="pricing.from_note">Depending on the solution, with unlimited users in your company.</span>
-          </p>
-          <div class="contact-label" data-i18n="pricing.gets_label">In the PDF</div>
+      <div class="pr-plans fade-in fade-in-delay-1" id="pricingPlans">
+        <div class="pr-plan">
+          <h3 class="contact-label" data-i18n="pricing.s_name">One solution</h3>
+          <p class="pr-price" data-i18n-html="pricing.s_price">€299<small>/month</small></p>
+          <p class="pr-for" data-i18n="pricing.s_for">Software for one of your processes.</p>
           <ul>
-            <li data-i18n="pricing.get_1">The prices of both ways of working</li>
-            <li data-i18n="pricing.get_2">What's included: development, support, changes, users</li>
-            <li data-i18n="pricing.get_3">Which way fits your company</li>
+            <li data-i18n="pricing.s_1">Unlimited features</li>
+            <li data-i18n="pricing.s_2">Unlimited users in your company</li>
+            <li data-i18n="pricing.s_3">Development, changes, updates and support</li>
           </ul>
+          <a href="#contact" class="btn-secondary pr-cta" data-i18n="pricing.s_cta">I want one solution</a>
         </div>
-        <div class="pricing-side">
-          <form class="contact-form pricing-form fade-in fade-in-delay-2" id="pricingForm" action="https://formspree.io/f/xaqllyao" method="POST" novalidate>
-            <input type="hidden" name="_source" value="index_pricing" />
-            <input type="hidden" name="subject" value="Pricing PDF request" />
-            <input type="hidden" name="language" value="el" />
-            <div class="contact-form-row">
-              <div class="contact-field">
-                <label class="contact-label" for="pfCompany" data-i18n="contact.form_company">Company</label>
-                <input type="text" id="pfCompany" name="company" class="contact-input" required autocomplete="organization" />
-              </div>
-              <div class="contact-field">
-                <label class="contact-label" for="pfEmail">Email</label>
-                <input type="email" id="pfEmail" name="email" class="contact-input" required autocomplete="email" />
-              </div>
-            </div>
-            <div class="contact-form-foot">
-              <button type="submit" class="btn-primary contact-submit" data-i18n="pricing.form_submit">Send me the prices</button>
-              <p class="contact-privacy" data-i18n-html="contact.form_privacy">By submitting you accept our <a href="privacy.html">Privacy Policy</a>. We use your details only to reply to you.</p>
-            </div>
-            <div class="contact-done" id="pricingDone" hidden>
-              <strong data-i18n="contact.form_done_title">Got it.</strong>
-              <ol class="next-steps">
-                <li class="is-done" style="--i:0"><b aria-hidden="true">✓</b><span data-i18n="next.p1">Your request has arrived.</span></li>
-                <li style="--i:1"><b aria-hidden="true">02</b><span data-i18n="next.p2">The PDF with the prices reaches your inbox in a few minutes. If you don’t see it, check your spam folder.</span></li>
-                <li style="--i:2"><b aria-hidden="true">03</b><span data-i18n-html="next.p3">Questions? <a href="#contact">Write to us</a> or <a href="call.html" data-cta>book a call</a>.</span></li>
-              </ol>
-            </div>
-          </form>
-          <div class="pr-guard fade-in">
-            <div class="contact-label" data-i18n="guard.label">No lock-in</div>
-            <ul><li style="--i:0"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 14l2 2 4-4"/></svg></i><span data-i18n="guard.g1">Your files and data stay yours</span></li><li style="--i:1"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 6.6-1.6"/><path d="M12 15v2"/></svg></i><span data-i18n="guard.g2">No minimum term</span></li><li style="--i:2"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="8" cy="16" r="3.5"/><path d="M10.5 13.5L19 5"/><path d="M16 8l2 2M14 10l1.5 1.5"/></svg></i><span data-i18n="guard.g3">Want to own a solution outright? We can discuss a buy-out</span></li></ul>
-          </div>
+        <div class="pr-plan is-partner">
+          <h3 class="contact-label" data-i18n="pricing.p_name">Partnership</h3>
+          <p class="pr-price" data-i18n-html="pricing.p_price">€1,399<small>/month</small></p>
+          <p class="pr-for" data-i18n="pricing.p_for">The software and AI of your whole company.</p>
+          <ul>
+            <li data-i18n="pricing.p_1">As many solutions as you need, one at a time, in your order</li>
+            <li data-i18n="pricing.p_2">AI integrated into your processes</li>
+            <li data-i18n="pricing.p_3">Everything one solution includes, for every solution</li>
+          </ul>
+          <a href="#contact" class="btn-primary pr-cta" data-i18n="pricing.p_cta">I want the partnership</a>
         </div>
+      </div>
+      <p class="pr-vat" data-i18n="pricing.vat">Prices do not include VAT.</p>
+      <div class="pr-guard fade-in">
+        <div class="contact-label" data-i18n="guard.label">No lock-in</div>
+        <ul><li style="--i:0"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 14l2 2 4-4"/></svg></i><span data-i18n="guard.g1">Your files and data stay yours</span></li><li style="--i:1"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 6.6-1.6"/><path d="M12 15v2"/></svg></i><span data-i18n="guard.g2">No minimum term</span></li><li style="--i:2"><i aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="8" cy="16" r="3.5"/><path d="M10.5 13.5L19 5"/><path d="M16 8l2 2M14 10l1.5 1.5"/></svg></i><span data-i18n="guard.g3">Want to keep a solution for good? You can buy it after 24 months</span></li></ul>
       </div>
     </div>
   </section>
@@ -2092,7 +2068,7 @@
       <div class="faq-list fade-in">
         <details class="faq-item">
           <summary data-i18n="faq.q1">What does it cost?</summary>
-          <p data-i18n-html="faq.a1">Each solution has its own price, depending on what you need, from €199 a month. For several solutions there is also one flat monthly price. We <a href="#timologisi">send the detailed prices as a PDF</a>.</p>
+          <p data-i18n-html="faq.a1">One solution costs €299 a month, with all the features you need. The partnership, with as many solutions as your company needs, costs €1,399 a month. Users are unlimited in both. <a href="#timologisi">See what they include</a>.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q2">How soon will we have it?</summary>
@@ -2100,7 +2076,7 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q3">What does the price include?</summary>
-          <p data-i18n="faq.a3">Everything, in one fee: development, the libraries the software uses, updates, changes and support after delivery. It does not include third-party software: Revit, PowerMill or other licences you already have or buy from their vendor.</p>
+          <p data-i18n="faq.a3">In one fee: development, the libraries the software uses, updates, changes and support after delivery. It does not include third-party software: Revit, PowerMill or other licences you already have or buy from their vendor. AI running costs are not included either: if a solution uses a paid AI service, you pay for its use, and we tell you roughly how much before we start.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q4">Who owns the code?</summary>
@@ -2108,7 +2084,7 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q5">What happens if the subscription stops?</summary>
-          <p data-i18n="faq.a5">The software stops too. The files and data it produced stay yours. There is no minimum term, and if you want to own a solution outright, we can discuss a buy-out.</p>
+          <p data-i18n="faq.a5">The software stops too. The files and data it produced stay yours. There is no minimum term. If you want to keep a solution for good, after 24 months you can buy a permanent licence to use it, for 24 monthly fees at the price in force then.</p>
         </details>
         <details class="faq-item">
           <summary data-i18n="faq.q6">When is support available?</summary>
@@ -2336,8 +2312,8 @@
         'nav.standalone_2l': 'Αυτόνομες<br>εφαρμογές',
         'nav.contact': 'Επικοινωνία',
         // Hero
-        'hero.title': 'Λογισμικό <span class="highlight">στα μέτρα σας</span>.<br>Φτιαγμένο για μία εταιρεία:<br class="hero-br"> τη δική σας.',
-        'hero.subtitle': 'Φτιάχνουμε custom λογισμικό για χρονοβόρες διαδικασίες και αυτοματοποιήσεις σε προγράμματα CAD/CAM/BIM.<br>Δεν έχετε CAD/CAM/BIM; Φτιάχνουμε εμείς.',
+        'hero.title': 'Λογισμικό <span class="highlight">στα μέτρα σας</span>.<br>Με <span class="highlight">AI</span> που πάει τη δουλειά<br class="hero-br"> σε άλλο επίπεδο.',
+        'hero.subtitle': 'Φτιάχνουμε custom λογισμικό και <a href="ai-automation.en.html">ενσωματώνουμε AI</a> στις χρονοβόρες διαδικασίες σας και στα προγράμματα CAD/CAM/BIM.<br>Δεν έχετε CAD/CAM/BIM; Φτιάχνουμε εμείς.',
         'hero.cta': 'Επικοινωνήστε Μαζί Μας',
         'hero.book': 'Κλείστε μια Κλήση',
         'roi_teaser.heading': '<span class="roi-line">Πόσο χρόνο <span class="roi-hl">θα γλιτώνατε</span> εσείς;</span>',
@@ -2446,7 +2422,7 @@
         'contact.addresses_label': 'Διευθύνσεις',
         'contact.addresses': 'Ρογκότη 3, 546 24 Θεσσαλονίκη<br>Κορινθίας 7, 115 26 Αθήνα',
         'contact.onsite': 'Ερχόμαστε και στην εταιρεία σας.',
-        'hero.proof': '<span>Έργα σε <b>5 χώρες</b></span><span><b>8</b> συστήματα CAD/CAM/BIM</span><span>Απάντηση <b>εντός 48 ωρών</b></span>',
+        'hero.proof': '<span>Έργα σε <b>5 χώρες</b></span><span><b>9</b> συστήματα CAD/CAM/BIM</span><span>Απάντηση <b>εντός 48 ωρών</b></span>',
         'footer.explore': 'Πλοήγηση',
         'contact.form_company': 'Εταιρεία',
         'contact.form_phone': 'Τηλέφωνο (προαιρετικό)',
@@ -2490,46 +2466,50 @@
         'next.c1': 'Το μήνυμά σας έφτασε.',
         'next.c2': 'Εντός 48 ωρών σας απαντάμε με το πώς θα το φτιάχναμε.',
         'next.c3': 'Αν θέλετε, <a href="call.html" data-cta>κλείνουμε μια κλήση</a>.',
-        'next.p1': 'Το αίτημά σας έφτασε.',
-        'next.p2': 'Το PDF με τις τιμές φτάνει στο email σας σε λίγα λεπτά. Αν δεν το δείτε, ελέγξτε και τα ανεπιθύμητα.',
-        'next.p3': 'Ερωτήσεις; <a href="#contact">Γράψτε μας</a> ή <a href="call.html" data-cta>κλείστε μια κλήση</a>.',
         'contact.or_direct': 'Ή απευθείας',
         'contact.book_label': 'Κλήση 1 ώρας μέσω Teams',
         'contact.book_value': 'Κλείστε ραντεβού →',
         // Pricing request (no prices in the HTML)
         'pricing.label': 'Τιμολόγηση',
-        'pricing.title': 'Κάθε λύση έχει τη δική της <strong>τιμή</strong>.',
-        'pricing.subtitle': 'Η τιμή κάθε λύσης ορίζεται από το τι χρειάζεστε. Για περισσότερες λύσεις υπάρχει και μία σταθερή μηνιαία τιμή. Αφήστε μας το email σας και θα σας στείλουμε τις τιμές σε PDF.',
-        'pricing.gets_label': 'Στο PDF θα βρείτε',
-        'pricing.get_1': 'Τις τιμές και των δύο τρόπων συνεργασίας',
-        'pricing.get_2': 'Τι περιλαμβάνεται: ανάπτυξη, υποστήριξη, αλλαγές, χρήστες',
-        'pricing.get_3': 'Ποιος τρόπος ταιριάζει στην εταιρεία σας',
-        'pricing.from_label': 'Μία λύση',
-        'pricing.from_price': 'από €199<small>/μήνα</small>',
-        'pricing.from_note': 'Ανάλογα με τη λύση, με απεριόριστους χρήστες στην εταιρεία σας.',
+        'pricing.title': 'Δύο τρόποι <strong>να δουλέψουμε μαζί</strong>.',
+        'pricing.subtitle': 'Ξεκινάτε με μία λύση ή αναλαμβάνουμε το λογισμικό και το AI όλης της εταιρείας σας. Και στα δύο, σταθερή μηνιαία τιμή.',
+        'pricing.s_name': 'Μία λύση',
+        'pricing.s_price': '€299<small>/μήνα</small>',
+        'pricing.s_for': 'Λογισμικό για μία διαδικασία σας.',
+        'pricing.s_1': 'Απεριόριστες λειτουργίες',
+        'pricing.s_2': 'Απεριόριστοι χρήστες στην εταιρεία σας',
+        'pricing.s_3': 'Ανάπτυξη, αλλαγές, ενημερώσεις και υποστήριξη',
+        'pricing.s_cta': 'Θέλω μία λύση',
+        'pricing.p_name': 'Συνεργασία',
+        'pricing.p_price': '€1.399<small>/μήνα</small>',
+        'pricing.p_for': 'Το λογισμικό και το AI όλης της εταιρείας σας.',
+        'pricing.p_1': 'Όσες λύσεις χρειάζεστε, μία μία, με τη σειρά που θέλετε',
+        'pricing.p_2': 'Ενσωμάτωση AI στις διαδικασίες σας',
+        'pricing.p_3': 'Όλα όσα περιλαμβάνει η μία λύση, για κάθε λύση',
+        'pricing.p_cta': 'Θέλω συνεργασία',
+        'pricing.vat': 'Οι τιμές δεν περιλαμβάνουν ΦΠΑ.',
         'faq.label': 'Συχνές ερωτήσεις',
         'faq.title': 'Πριν <strong>ξεκινήσουμε</strong>.',
         'faq.q1': 'Πόσο κοστίζει;',
-        'faq.a1': 'Κάθε λύση έχει τη δική της τιμή, ανάλογα με το τι χρειάζεστε, από €199 τον μήνα. Για περισσότερες λύσεις υπάρχει και μία σταθερή μηνιαία τιμή. Τις αναλυτικές τιμές <a href="#timologisi">σας τις στέλνουμε σε PDF</a>.',
+        'faq.a1': 'Μία λύση κοστίζει €299 τον μήνα, με όλες τις λειτουργίες που χρειάζεστε. Η συνεργασία, με όσες λύσεις χρειάζεται η εταιρεία σας, κοστίζει €1.399 τον μήνα. Και στα δύο οι χρήστες είναι απεριόριστοι. <a href="#timologisi">Δείτε τι περιλαμβάνουν</a>.',
         'faq.q2': 'Σε πόσο καιρό θα το έχουμε;',
         'faq.a2': 'Συνήθως μέσα σε έναν μήνα έχετε μια λύση έτοιμη και τη χρησιμοποιείτε κανονικά. Εξαρτάται από το τι χρειάζεστε, και σας το λέμε πριν ξεκινήσουμε.',
         'faq.q3': 'Τι περιλαμβάνει η τιμή;',
-        'faq.a3': 'Όλα, σε μία χρέωση: την ανάπτυξη, τις βιβλιοθήκες που χρησιμοποιεί το λογισμικό, τις ενημερώσεις, τις αλλαγές και την υποστήριξη μετά την παράδοση. Δεν περιλαμβάνει λογισμικό τρίτων: τις άδειες Revit, PowerMill ή άλλων προγραμμάτων τις έχετε ήδη ή τις αγοράζετε από τον κατασκευαστή τους.',
+        'faq.a3': 'Σε μία χρέωση: την ανάπτυξη, τις βιβλιοθήκες που χρησιμοποιεί το λογισμικό, τις ενημερώσεις, τις αλλαγές και την υποστήριξη μετά την παράδοση. Δεν περιλαμβάνει λογισμικό τρίτων: τις άδειες Revit, PowerMill ή άλλων προγραμμάτων τις έχετε ήδη ή τις αγοράζετε από τον κατασκευαστή τους. Δεν περιλαμβάνει ούτε τα έξοδα χρήσης της AI: αν μια λύση χρησιμοποιεί υπηρεσία AI με χρέωση, τα πληρώνετε εσείς, και σας λέμε πόσο περίπου θα είναι πριν ξεκινήσουμε.',
         'faq.q4': 'Σε ποιον ανήκει ο κώδικας;',
         'faq.a4': 'Τον κώδικα τον κρατάμε και τον συντηρούμε εμείς. Γι’ αυτό η συνδρομή καλύπτει όλη τη συντήρηση και δεν χρειάζεστε δικό σας προγραμματιστή. Ό,τι παράγει το λογισμικό, σχέδια, G-code, αναφορές και δεδομένα, είναι δικό σας.',
         'faq.q5': 'Τι γίνεται αν σταματήσει η συνδρομή;',
-        'faq.a5': 'Σταματά και το λογισμικό. Τα αρχεία και τα δεδομένα που έφτιαξε μένουν δικά σας. Δεν υπάρχει ελάχιστη διάρκεια συνδρομής, και αν θέλετε να αποκτήσετε μια λύση οριστικά, συζητάμε εξαγορά.',
+        'faq.a5': 'Σταματά και το λογισμικό. Τα αρχεία και τα δεδομένα που έφτιαξε μένουν δικά σας. Δεν υπάρχει ελάχιστη διάρκεια συνδρομής. Αν θέλετε να κρατήσετε μια λύση οριστικά, μετά από 24 μήνες μπορείτε να αγοράσετε άδεια μόνιμης χρήσης, με κόστος 24 μηνιαίες συνδρομές στην τιμή που ισχύει τότε.',
         'faq.q6': 'Πότε έχουμε υποστήριξη;',
         'faq.a6': 'Δευτέρα με Παρασκευή, με email, τηλέφωνο ή Teams. Ερχόμαστε και στην εταιρεία σας για εγκατάσταση και εκπαίδευση, στην Ελλάδα και στην Ιταλία. Στην Ιταλία η υποστήριξη γίνεται στα αγγλικά.',
         'faq.q7': 'Υπογράφετε NDA;',
         'faq.a7': 'Ναι, αν το χρειάζεστε, πριν μας δείξετε μοντέλα ή αρχεία. Γενικά προσαρμοζόμαστε σε ό,τι χρειάζεται η εταιρεία σας.',
         'faq.q8': 'Δεν έχουμε CAD ή CAM. Μας αφορά;',
         'faq.a8': 'Ναι. Αρκετές λύσεις μας είναι αυτόνομες εφαρμογές, χωρίς CAD ή CAM.',
-        'pricing.form_submit': 'Στείλτε μου τις τιμές',
         'guard.label': 'Χωρίς δέσμευση',
         'guard.g1': 'Τα αρχεία και τα δεδομένα σας μένουν δικά σας',
         'guard.g2': 'Χωρίς ελάχιστη διάρκεια συνδρομής',
-        'guard.g3': 'Αν θέλετε τη λύση οριστικά, συζητάμε εξαγορά',
+        'guard.g3': 'Θέλετε τη λύση οριστικά; Μετά από 24 μήνες μπορείτε να την αγοράσετε',
         // Footer
         'footer.contact': 'Επικοινωνία',
         // Privacy consent
@@ -2558,17 +2538,17 @@
         'a11y.offer_close': 'Κλείσιμο',
         'offer.label': 'Η πρώτη σας λύση',
         'offer.label_back': 'Καλώς ήρθατε ξανά: η πρώτη σας λύση',
-        'offer.price': '€199<small>/μήνα, σταθερά</small>',
-        'offer.text': 'Όποια λύση κι αν χρειάζεστε, η πρώτη κοστίζει €199 τον μήνα, χωρίς να περιμένετε προσφορά. Η τιμή μένει ίδια όσο διαρκεί η συνδρομή.',
-        'offer.cta': 'Το θέλω με €199',
+        'offer.price': '€0<small> αρχικό κόστος</small>',
+        'offer.text': 'Βλέπετε πρώτα ένα demo. Μετά φτιάχνουμε τη λύση σας, και η συνδρομή των €299 τον μήνα ξεκινά την ημέρα που την παραλαμβάνετε.',
+        'offer.cta': 'Θέλω να δω ένα demo',
         'offer.call': 'ή κλείστε μια κλήση',
         'a11y.menu': 'Άνοιγμα/κλείσιμο μενού',
         'a11y.skip': 'Μετάβαση στο κύριο περιεχόμενο',
         'a11y.video_pause': 'Παύση του βίντεο',
         'a11y.video_play': 'Αναπαραγωγή του βίντεο',
         // Page title
-        '_title': 'AidedCAM - Λογισμικό στα μέτρα της εταιρείας σας, με αυτοματισμό εκεί που χάνεται χρόνος',
-        '_description': 'Λογισμικό φτιαγμένο για μία εταιρεία: τη δική σας. Μέσα στο CAD/CAM/BIM που ήδη έχετε ή ως δική σας εφαρμογή. Αυτοματισμός εργασιών, από το Excel σε ζωντανή εικόνα, ειδικές λύσεις CAD/CAM/BIM. Autodesk Authorized Developer. Αθήνα & Θεσσαλονίκη.'
+        '_title': 'AidedCAM - Λογισμικό με AI στα μέτρα της εταιρείας σας, για CAD/CAM/BIM και παραγωγή',
+        '_description': 'Λογισμικό φτιαγμένο για μία εταιρεία, τη δική σας, με ενσωμάτωση AI. Μέσα στο CAD/CAM/BIM που ήδη έχετε ή ως δική σας εφαρμογή. Αυτοματισμός εργασιών, από το Excel σε ζωντανή εικόνα, ειδικές λύσεις CAD/CAM/BIM. Autodesk Authorized Developer. Αθήνα & Θεσσαλονίκη.'
       },
       en: {
         // Nav
@@ -2584,8 +2564,8 @@
         'nav.standalone_2l': 'Standalone<br>applications',
         'nav.contact': 'Contact',
         // Hero
-        'hero.title': 'Software <span class="highlight">made to fit</span>.<br>Built for one company:<br class="hero-br"> yours.',
-        'hero.subtitle': 'We build custom software for time-consuming processes and automation in CAD/CAM/BIM programs.<br>Don’t have CAD/CAM/BIM? We build it.',
+        'hero.title': 'Software <span class="highlight">made to fit</span>.<br>With <span class="highlight">AI</span> that takes your work<br class="hero-br"> to the next level.',
+        'hero.subtitle': 'We build custom software and <a href="ai-automation.en.html">integrate AI</a> into your time-consuming processes and your CAD/CAM/BIM programs.<br>Don’t have CAD/CAM/BIM? We build it.',
         'hero.cta': 'Get in Touch',
         'hero.book': 'Book a Call',
         'roi_teaser.heading': '<span class="roi-line">How much time <span class="roi-hl">would you save</span>?</span>',
@@ -2694,7 +2674,7 @@
         'contact.addresses_label': 'Addresses',
         'contact.addresses': 'Rogkoti 3, 546 24 Thessaloniki<br>Korinthias 7, 115 26 Athens',
         'contact.onsite': 'We also come to your company.',
-        'hero.proof': '<span>Projects in <b>5 countries</b></span><span><b>8</b> CAD/CAM/BIM systems</span><span>Reply <b>within 48 hours</b></span>',
+        'hero.proof': '<span>Projects in <b>5 countries</b></span><span><b>9</b> CAD/CAM/BIM systems</span><span>Reply <b>within 48 hours</b></span>',
         'footer.explore': 'Explore',
         'contact.form_company': 'Company',
         'contact.form_phone': 'Phone (optional)',
@@ -2738,46 +2718,50 @@
         'next.c1': 'Your message has arrived.',
         'next.c2': 'Within 48 hours we reply with how we would build it.',
         'next.c3': 'If you like, <a href="call.html" data-cta>we book a call</a>.',
-        'next.p1': 'Your request has arrived.',
-        'next.p2': 'The PDF with the prices reaches your inbox in a few minutes. If you don’t see it, check your spam folder.',
-        'next.p3': 'Questions? <a href="#contact">Write to us</a> or <a href="call.html" data-cta>book a call</a>.',
         'contact.or_direct': 'Or directly',
         'contact.book_label': '1-hour call on Teams',
         'contact.book_value': 'Book a time →',
         // Pricing request (no prices in the HTML)
         'pricing.label': 'Pricing',
-        'pricing.title': 'Every solution has <strong>its own price</strong>.',
-        'pricing.subtitle': 'The price of each solution is set by what you need. For several solutions there is also one flat monthly price. Leave your email and we\'ll send you the prices as a PDF.',
-        'pricing.gets_label': 'In the PDF',
-        'pricing.get_1': 'The prices of both ways of working',
-        'pricing.get_2': 'What\'s included: development, support, changes, users',
-        'pricing.get_3': 'Which way fits your company',
-        'pricing.from_label': 'One solution',
-        'pricing.from_price': 'from €199<small>/month</small>',
-        'pricing.from_note': 'Depending on the solution, with unlimited users in your company.',
+        'pricing.title': 'Two ways <strong>to work with us</strong>.',
+        'pricing.subtitle': 'Start with one solution, or let us take on the software and AI of your whole company. Both at a fixed monthly price.',
+        'pricing.s_name': 'One solution',
+        'pricing.s_price': '€299<small>/month</small>',
+        'pricing.s_for': 'Software for one of your processes.',
+        'pricing.s_1': 'Unlimited features',
+        'pricing.s_2': 'Unlimited users in your company',
+        'pricing.s_3': 'Development, changes, updates and support',
+        'pricing.s_cta': 'I want one solution',
+        'pricing.p_name': 'Partnership',
+        'pricing.p_price': '€1,399<small>/month</small>',
+        'pricing.p_for': 'The software and AI of your whole company.',
+        'pricing.p_1': 'As many solutions as you need, one at a time, in your order',
+        'pricing.p_2': 'AI integrated into your processes',
+        'pricing.p_3': 'Everything one solution includes, for every solution',
+        'pricing.p_cta': 'I want the partnership',
+        'pricing.vat': 'Prices do not include VAT.',
         'faq.label': 'FAQ',
         'faq.title': 'Before <strong>we start</strong>.',
         'faq.q1': 'What does it cost?',
-        'faq.a1': 'Each solution has its own price, depending on what you need, from €199 a month. For several solutions there is also one flat monthly price. We <a href="#timologisi">send the detailed prices as a PDF</a>.',
+        'faq.a1': 'One solution costs €299 a month, with all the features you need. The partnership, with as many solutions as your company needs, costs €1,399 a month. Users are unlimited in both. <a href="#timologisi">See what they include</a>.',
         'faq.q2': 'How soon will we have it?',
         'faq.a2': 'Usually within a month you have a solution ready and in daily use. It depends on what you need, and we tell you before we start.',
         'faq.q3': 'What does the price include?',
-        'faq.a3': 'Everything, in one fee: development, the libraries the software uses, updates, changes and support after delivery. It does not include third-party software: Revit, PowerMill or other licences you already have or buy from their vendor.',
+        'faq.a3': 'In one fee: development, the libraries the software uses, updates, changes and support after delivery. It does not include third-party software: Revit, PowerMill or other licences you already have or buy from their vendor. AI running costs are not included either: if a solution uses a paid AI service, you pay for its use, and we tell you roughly how much before we start.',
         'faq.q4': 'Who owns the code?',
         'faq.a4': 'We keep the code and maintain it. That is why the subscription covers all maintenance and you don\'t need a developer of your own. Everything the software produces, drawings, G-code, reports and data, is yours.',
         'faq.q5': 'What happens if the subscription stops?',
-        'faq.a5': 'The software stops too. The files and data it produced stay yours. There is no minimum term, and if you want to own a solution outright, we can discuss a buy-out.',
+        'faq.a5': 'The software stops too. The files and data it produced stay yours. There is no minimum term. If you want to keep a solution for good, after 24 months you can buy a permanent licence to use it, for 24 monthly fees at the price in force then.',
         'faq.q6': 'When is support available?',
         'faq.a6': 'Monday to Friday, by email, phone or Teams. We also come to your company for installation and training, in Greece and in Italy. In Italy, support is in English.',
         'faq.q7': 'Do you sign an NDA?',
         'faq.a7': 'Yes, if you need one, before you show us models or files. In general we adapt to what your company needs.',
         'faq.q8': 'We don\'t use CAD or CAM. Is this for us?',
         'faq.a8': 'Yes. Several of our solutions are standalone apps, with no CAD or CAM.',
-        'pricing.form_submit': 'Send me the prices',
         'guard.label': 'No lock-in',
         'guard.g1': 'Your files and data stay yours',
         'guard.g2': 'No minimum term',
-        'guard.g3': 'Want to own a solution outright? We can discuss a buy-out',
+        'guard.g3': 'Want to keep a solution for good? You can buy it after 24 months',
         // Footer
         'footer.contact': 'Contact',
         // Privacy consent
@@ -2806,17 +2790,17 @@
         'a11y.offer_close': 'Close',
         'offer.label': 'Your first solution',
         'offer.label_back': 'Welcome back: your first solution',
-        'offer.price': '€199<small>/month, fixed</small>',
-        'offer.text': 'Whatever solution you need, the first one costs €199 a month, with no quote to wait for. The price stays the same for as long as you subscribe.',
-        'offer.cta': 'I want it for €199',
+        'offer.price': '€0<small> upfront cost</small>',
+        'offer.text': 'You see a demo first. Then we build your solution, and the €299 a month subscription starts the day you get it.',
+        'offer.cta': 'I want to see a demo',
         'offer.call': 'or book a call',
         'a11y.menu': 'Open or close the menu',
         'a11y.skip': 'Skip to main content',
         'a11y.video_pause': 'Pause the video',
         'a11y.video_play': 'Play the video',
         // Page title
-        '_title': 'AidedCAM - Software made to fit your company, automation where the time goes',
-        '_description': 'Software built for one company: yours. Inside the CAD/CAM/BIM you already use, or as an application of your own. Task automation, from Excel to a live picture, special CAD/CAM/BIM solutions. Autodesk Authorized Developer. Athens & Thessaloniki.'
+        '_title': 'AidedCAM - Custom software with AI, made to fit your company',
+        '_description': 'Software built for one company, yours, with AI integrated. Inside the CAD/CAM/BIM you already use, or as an application of your own. Task automation, from Excel to a live picture, special CAD/CAM/BIM solutions. Autodesk Authorized Developer. Athens & Thessaloniki.'
       },
       it: {
         // Nav
@@ -2832,8 +2816,8 @@
         'nav.standalone_2l': 'Applicazioni<br>standalone',
         'nav.contact': 'Contatti',
         // Hero
-        'hero.title': 'Software <span class="highlight">su misura</span>.<br>Fatto per una sola azienda:<br class="hero-br"> la vostra.',
-        'hero.subtitle': 'Sviluppiamo software su misura per i processi che richiedono tempo e automazioni nei programmi CAD/CAM/BIM.<br>Non avete CAD/CAM/BIM? Lo sviluppiamo noi.',
+        'hero.title': 'Software <span class="highlight">su misura</span>.<br>Con l’<span class="highlight">AI</span> che porta il lavoro<br class="hero-br"> a un altro livello.',
+        'hero.subtitle': 'Sviluppiamo software su misura e <a href="ai-automation.en.html">integriamo l’AI</a> nei processi che richiedono tempo e nei vostri programmi CAD/CAM/BIM.<br>Non avete CAD/CAM/BIM? Lo sviluppiamo noi.',
         'hero.cta': 'Contattaci',
         'hero.book': 'Prenota una Chiamata',
         'roi_teaser.heading': '<span class="roi-line">Quanto tempo <span class="roi-hl">risparmiereste</span> voi?</span>',
@@ -2942,7 +2926,7 @@
         'contact.addresses_label': 'Indirizzi',
         'contact.addresses': 'Rogkoti 3, 546 24 Salonicco<br>Korinthias 7, 115 26 Atene',
         'contact.onsite': 'Veniamo anche nella vostra azienda.',
-        'hero.proof': '<span>Progetti in <b>5 paesi</b></span><span><b>8</b> sistemi CAD/CAM/BIM</span><span>Risposta <b>entro 48 ore</b></span>',
+        'hero.proof': '<span>Progetti in <b>5 paesi</b></span><span><b>9</b> sistemi CAD/CAM/BIM</span><span>Risposta <b>entro 48 ore</b></span>',
         'footer.explore': 'Esplora',
         'contact.form_company': 'Azienda',
         'contact.form_phone': 'Telefono (facoltativo)',
@@ -2986,46 +2970,50 @@
         'next.c1': 'Il vostro messaggio è arrivato.',
         'next.c2': 'Entro 48 ore vi rispondiamo con come lo costruiremmo.',
         'next.c3': 'Se volete, <a href="call.html" data-cta>fissiamo una chiamata</a>.',
-        'next.p1': 'La vostra richiesta è arrivata.',
-        'next.p2': 'Il PDF con i prezzi arriva nella vostra email in pochi minuti. Se non lo vedete, controllate anche lo spam.',
-        'next.p3': 'Domande? <a href="#contact">Scriveteci</a> o <a href="call.html" data-cta>prenotate una chiamata</a>.',
         'contact.or_direct': 'Oppure direttamente',
         'contact.book_label': 'Chiamata di 1 ora su Teams',
         'contact.book_value': 'Prenota un orario →',
         // Pricing request (no prices in the HTML)
         'pricing.label': 'Prezzi',
-        'pricing.title': 'Ogni soluzione ha <strong>il suo prezzo</strong>.',
-        'pricing.subtitle': 'Il prezzo di ogni soluzione dipende da ciò di cui avete bisogno. Per più soluzioni c’è anche un prezzo mensile fisso. Lasciateci la vostra email e vi invieremo i prezzi in PDF.',
-        'pricing.gets_label': 'Nel PDF',
-        'pricing.get_1': 'I prezzi di entrambi i modi di lavorare',
-        'pricing.get_2': 'Cosa è incluso: sviluppo, assistenza, modifiche, utenti',
-        'pricing.get_3': 'Quale modo fa per la vostra azienda',
-        'pricing.from_label': 'Una soluzione',
-        'pricing.from_price': 'da €199<small>/mese</small>',
-        'pricing.from_note': 'A seconda della soluzione, con utenti illimitati nella vostra azienda.',
+        'pricing.title': 'Due modi <strong>di lavorare con noi</strong>.',
+        'pricing.subtitle': 'Iniziate con una soluzione, oppure ci occupiamo del software e dell’AI di tutta la vostra azienda. In entrambi i casi, un prezzo mensile fisso.',
+        'pricing.s_name': 'Una soluzione',
+        'pricing.s_price': '€299<small>/mese</small>',
+        'pricing.s_for': 'Software per un vostro processo.',
+        'pricing.s_1': 'Funzioni illimitate',
+        'pricing.s_2': 'Utenti illimitati nella vostra azienda',
+        'pricing.s_3': 'Sviluppo, modifiche, aggiornamenti e assistenza',
+        'pricing.s_cta': 'Voglio una soluzione',
+        'pricing.p_name': 'Partnership',
+        'pricing.p_price': '€1.399<small>/mese</small>',
+        'pricing.p_for': 'Il software e l’AI di tutta la vostra azienda.',
+        'pricing.p_1': 'Tutte le soluzioni che vi servono, una alla volta, nell’ordine che volete',
+        'pricing.p_2': 'AI integrata nei vostri processi',
+        'pricing.p_3': 'Tutto ciò che include una soluzione, per ogni soluzione',
+        'pricing.p_cta': 'Voglio la partnership',
+        'pricing.vat': 'I prezzi non includono l’IVA.',
         'faq.label': 'Domande frequenti',
         'faq.title': 'Prima di <strong>iniziare</strong>.',
         'faq.q1': 'Quanto costa?',
-        'faq.a1': 'Ogni soluzione ha il suo prezzo, a seconda di ciò di cui avete bisogno, da €199 al mese. Per più soluzioni c’è anche un prezzo mensile fisso. I prezzi dettagliati <a href="#timologisi">ve li inviamo in PDF</a>.',
+        'faq.a1': 'Una soluzione costa €299 al mese, con tutte le funzioni che vi servono. La partnership, con tutte le soluzioni di cui la vostra azienda ha bisogno, costa €1.399 al mese. In entrambi i casi gli utenti sono illimitati. <a href="#timologisi">Guardate cosa includono</a>.',
         'faq.q2': 'In quanto tempo è pronto?',
         'faq.a2': 'Di solito entro un mese avete una soluzione pronta e in uso. Dipende da ciò di cui avete bisogno, e ve lo diciamo prima di iniziare.',
         'faq.q3': 'Cosa include il prezzo?',
-        'faq.a3': 'Tutto, in un unico canone: lo sviluppo, le librerie usate dal software, gli aggiornamenti, le modifiche e l’assistenza dopo la consegna. Non include software di terzi: le licenze di Revit, PowerMill o altri programmi le avete già o le acquistate dal produttore.',
+        'faq.a3': 'In un unico canone: lo sviluppo, le librerie usate dal software, gli aggiornamenti, le modifiche e l’assistenza dopo la consegna. Non include software di terzi: le licenze di Revit, PowerMill o altri programmi le avete già o le acquistate dal produttore. Non include nemmeno i costi d’uso dell’AI: se una soluzione usa un servizio AI a pagamento, l’uso lo pagate voi, e vi diciamo quanto sarà all’incirca prima di iniziare.',
         'faq.q4': 'Di chi è il codice?',
         'faq.a4': 'Il codice lo teniamo e lo manteniamo noi. Per questo l’abbonamento copre tutta la manutenzione e non vi serve un vostro programmatore. Tutto ciò che il software produce, disegni, G-code, report e dati, è vostro.',
         'faq.q5': 'Cosa succede se l’abbonamento si interrompe?',
-        'faq.a5': 'Si ferma anche il software. I file e i dati che ha prodotto restano vostri. Non c’è una durata minima, e se volete una soluzione in modo definitivo, possiamo discutere un riscatto.',
+        'faq.a5': 'Si ferma anche il software. I file e i dati che ha prodotto restano vostri. Non c’è una durata minima. Se volete tenere una soluzione in modo definitivo, dopo 24 mesi potete acquistare una licenza d’uso permanente, al costo di 24 canoni mensili al prezzo in vigore in quel momento.',
         'faq.q6': 'Quando c’è assistenza?',
         'faq.a6': 'Dal lunedì al venerdì, via email, telefono o Teams. Veniamo anche nella vostra azienda per installazione e formazione, in Grecia e in Italia. In Italia l’assistenza è in inglese.',
         'faq.q7': 'Firmate un NDA?',
         'faq.a7': 'Sì, se vi serve, prima che ci mostriate modelli o file. In generale ci adattiamo a ciò di cui la vostra azienda ha bisogno.',
         'faq.q8': 'Non usiamo CAD né CAM. Fa per noi?',
         'faq.a8': 'Sì. Diverse nostre soluzioni sono applicazioni autonome, senza CAD né CAM.',
-        'pricing.form_submit': 'Inviatemi i prezzi',
         'guard.label': 'Nessun vincolo',
         'guard.g1': 'I vostri file e i vostri dati restano vostri',
         'guard.g2': 'Nessuna durata minima',
-        'guard.g3': 'Volete una soluzione in modo definitivo? Possiamo discutere un riscatto',
+        'guard.g3': 'Volete una soluzione in modo definitivo? Dopo 24 mesi potete acquistarla',
         // Footer
         'footer.contact': 'Contatti',
         // Privacy consent
@@ -3054,17 +3042,17 @@
         'a11y.offer_close': 'Chiudi',
         'offer.label': 'La vostra prima soluzione',
         'offer.label_back': 'Bentornati: la vostra prima soluzione',
-        'offer.price': '€199<small>/mese, fisso</small>',
-        'offer.text': 'Qualunque soluzione vi serva, la prima costa €199 al mese, senza aspettare un preventivo. Il prezzo resta lo stesso finché dura l’abbonamento.',
-        'offer.cta': 'Lo voglio a €199',
+        'offer.price': '€0<small> di costo iniziale</small>',
+        'offer.text': 'Prima vedete una demo. Poi costruiamo la vostra soluzione, e l’abbonamento di €299 al mese parte il giorno in cui la ricevete.',
+        'offer.cta': 'Voglio vedere una demo',
         'offer.call': 'o prenotate una chiamata',
         'a11y.menu': 'Apri o chiudi il menu',
         'a11y.skip': 'Vai al contenuto principale',
         'a11y.video_pause': 'Metti in pausa il video',
         'a11y.video_play': 'Riproduci il video',
         // Page title
-        '_title': 'AidedCAM - Software su misura per la vostra azienda, automazione dove si perde tempo',
-        '_description': 'Software costruito per un\'azienda: la vostra. Dentro il CAD/CAM/BIM che usate già o come applicazione vostra. Automazione delle attività, da Excel a un quadro dal vivo, soluzioni CAD/CAM/BIM speciali. Autodesk Authorized Developer. Atene e Salonicco.'
+        '_title': 'AidedCAM - Software su misura con AI per la vostra azienda',
+        '_description': 'Software costruito per un\'azienda, la vostra, con l’AI integrata. Dentro il CAD/CAM/BIM che usate già o come applicazione vostra. Automazione delle attività, da Excel a un quadro dal vivo, soluzioni CAD/CAM/BIM speciali. Autodesk Authorized Developer. Atene e Salonicco.'
       }
     };
 
@@ -3325,14 +3313,10 @@
     });
 
     // The ask under the cards: like the offer card's button, land in the message field.
-    const builtCtaContact = document.getElementById('builtCtaContact');
-    if (builtCtaContact) {
-      builtCtaContact.addEventListener('click', () => {
-        setTimeout(() => {
-          focusContactStart();
-        }, 700);
-      });
-    }
+    // The two plans' buttons do the same.
+    document.querySelectorAll('#builtCtaContact, .pr-cta').forEach(a => {
+      a.addEventListener('click', () => { setTimeout(() => focusContactStart(), 700); });
+    });
 
     // ===== BUILT SOLUTIONS: the before/after timers =====
     // The written "2 days -> 12 min" line is now two tracks on one scale plus a
@@ -3580,39 +3564,6 @@
             const subject = encodeURIComponent('AidedCAM - ' + (fd.get('company') || ''));
             const answers = [fd.get('sector'), fd.get('systems'), fd.get('time_lost')].filter(Boolean).join('\n');
             const body = encodeURIComponent((answers ? answers + '\n\n' : '') + (fd.get('message') || '') + '\n\n' + (fd.get('company') || '') + ' / ' + (fd.get('email') || ''));
-            window.location.href = 'mailto:info@aidedcam.com?subject=' + subject + '&body=' + body;
-          });
-      });
-    }
-
-    // ===== PRICING REQUEST =====
-    // Same pattern as the contact form. A Power Automate flow in the AidedCAM
-    // mailbox answers the Formspree notification with the PDF in the page's
-    // language, reading everything from the subject:
-    // "Pricing PDF request | EL|EN|IT | <email>". Keep that format.
-    const pricingForm = document.getElementById('pricingForm');
-    if (pricingForm) {
-      const T = (k) => (translations[document.documentElement.lang] || translations.el)[k] || '';
-      pricingForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!pricingForm.reportValidity()) return;
-        const lang = document.documentElement.lang || 'el';
-        pricingForm.elements.language.value = lang;
-        pricingForm.elements.subject.value = 'Pricing PDF request | ' + lang.toUpperCase() + ' | ' + pricingForm.elements.email.value.trim();
-        const btn = pricingForm.querySelector('.contact-submit');
-        const fd = new FormData(pricingForm);
-        btn.disabled = true; btn.textContent = T('contact.form_sending'); btn.classList.add('is-sending');
-        const done = () => {
-          pricingForm.classList.add('is-sent');
-          document.getElementById('pricingDone').hidden = false;
-          gaEvent('request_pricing_document', { section: 'timologisi', site_language: lang, lead_source: leadSource() });
-        };
-        fetch(pricingForm.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
-          .then((r) => { if (!r.ok) throw new Error('formspree ' + r.status); done(); })
-          .catch(() => {
-            btn.disabled = false; btn.textContent = T('pricing.form_submit'); btn.classList.remove('is-sending');
-            const subject = encodeURIComponent('AidedCAM - pricing PDF (' + lang.toUpperCase() + ') - ' + (fd.get('company') || ''));
-            const body = encodeURIComponent((fd.get('company') || '') + ' / ' + (fd.get('email') || ''));
             window.location.href = 'mailto:info@aidedcam.com?subject=' + subject + '&body=' + body;
           });
       });
@@ -4033,7 +3984,7 @@
         if (state === 'shown' && formsOnScreen) { state = 'tucked'; conceal(); }
         else if (state === 'tucked' && !formsOnScreen) { state = 'shown'; reveal(); }
       }, { threshold: 0 });
-      ['contactForm', 'pricingForm'].forEach(function(id) {
+      ['contactForm'].forEach(function(id) {
         var f = document.getElementById(id);
         if (!f) return;
         fo.observe(f);
@@ -4041,8 +3992,11 @@
       });
       // The ask under the built solutions (#builtCta) carries its own buttons,
       // so the card steps aside while that box is on screen, as for the forms.
-      var builtCta = document.getElementById('builtCta');
-      if (builtCta) fo.observe(builtCta);
+      // The same over the two plans, which already show the prices.
+      ['builtCta', 'pricingPlans'].forEach(function(id) {
+        var box = document.getElementById(id);
+        if (box) fo.observe(box);
+      });
 
       document.getElementById('offerClose').addEventListener('click', function() {
         gaEvent('dismiss_first_solution_offer', { visitor_type: visitType });

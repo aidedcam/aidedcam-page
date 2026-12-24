@@ -74,6 +74,19 @@ def d_result():
     return s
 
 
+def d_ai():
+    """The AI model (ai-automation.html): a processor on its board, with its pins."""
+    s = Scene()
+    s.box(0, 0, 0, 11, 11, 0.6)
+    for k in range(4):
+        a = 3.2 + k * 1.5
+        for p, q in (((a, 0.8), (a, 2.5)), ((a, 8.5), (a, 10.2)), ((0.8, a), (2.5, a)), ((8.5, a), (10.2, a))):
+            s.ink([(*p, 0.6), (*q, 0.6)])
+    s.box(2.5, 2.5, 0.6, 6, 6, 1.3)
+    s.box(4, 4, 1.9, 3, 3, 0.5)
+    return s
+
+
 # ---------- texts ----------
 COMMON = {
  'el': {
@@ -235,6 +248,17 @@ CSS = '''
     .sy-toggle { transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-out); }
     .sy-toggle:active { transform: scale(0.96); transition-duration: 0.08s; }
     .sy-card figcaption { padding: 1.1rem 1.3rem 1.3rem; }
+    /* the AI page: an intro under the section title, the sectors as a hairline grid */
+    .sy-sec > .container > h2.has-lead { margin-bottom: 0.9rem; }
+    .sy-lead { max-width: 44rem; margin: 0 0 2rem; font-size: 1.08rem; line-height: 1.6; color: var(--ink-soft); }
+    .sy-poss.is-design .sy-toggle { left: auto; right: 0.6rem; }   /* the build videos carry their captions bottom left */
+    .sy-poss.is-single { max-width: 800px; }
+    .sy-note { margin: 1.1rem 0 0; font-size: 0.85rem; color: var(--muted); }
+    .sy-sectors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 2.4rem; border-top: 1px solid var(--line); }
+    .sy-sectors > li { padding: 1.4rem 0 1.6rem; border-bottom: 1px solid var(--line); }
+    .sy-sectors h3 { margin: 0 0 0.8rem; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; color: var(--ink); }
+    .sy-sectors .sy-can { grid-template-columns: 1fr; gap: 0.6rem; }
+    .sy-sectors .sy-can li { font-size: 0.97rem; color: var(--ink-soft); }
     .sy-card h3 { margin: 0 0 0.45rem; font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; color: var(--ink); }
     .sy-card p { margin: 0; line-height: 1.55; color: var(--ink-soft); }
     /* FAQ: "+" turns into "x" like the homepage FAQ, and the answer opens to its height (browsers
@@ -306,8 +330,16 @@ def page(w, S):
               {node(4)}
             </div>
             <p class="sy-legend">{EL["sy.legend"]}</p>'''.replace(f'<p class="sy-legend">{EL["sy.legend"]}</p>', f'<p class="sy-legend" data-i18n="sy.legend">{EL["sy.legend"]}</p>')
-    use = ''.join(f'<li><b>{name}</b>{tx(f"sy.{k}_d")}</li>' for name, k in USE)
+    # a name of None: the heading is a translated text (the AI page), not a product name
+    use = ''.join(f'<li>{f"<b>{name}</b>" if name else tx(f"sy.{k}_t", "b")}{tx(f"sy.{k}_d")}</li>' for name, k in USE)
     can = ''.join(f'<li data-i18n="sy.c{i}">{EL[f"sy.c{i}"]}</li>' for i in range(1, CAN_N + 1))
+    can_sec = f'''        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.can_title">{EL["sy.can_title"]}</h2>
+            <ul class="sy-can fade-in">{can}</ul>
+          </div>
+        </section>
+''' if CAN_N else ''
     def clip(video, poster):
         return (f'<div class="sy-media"><video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback '
                 f'width="960" height="600" poster="{poster}" data-src="{video}"></video>'
@@ -369,9 +401,37 @@ def page(w, S):
         <section class="sy-sec">
           <div class="container">
             <h2 data-i18n="sy.poss_title">{EL["sy.poss_title"]}</h2>
-            <div class="sy-poss">{cards}</div>
+            <div class="sy-poss{" is-single" if S.get("design") else ""}">{cards}</div>
           </div>
         </section>'''
+    # the AI page (ai_data.py) opens with its 3D design clips and the sectors, before the diagram
+    first = ''
+    if S.get('design'):
+        cards = ''.join(
+            f'<figure class="sy-card fade-in">{clip(video, poster)}'
+            f'<figcaption>{tx(f"sy.{k}_t", "h3")}{tx(f"sy.{k}_d", "p")}</figcaption></figure>'
+            for k, video, poster in S['design'])
+        sect = ''.join(
+            f'<li>{tx(f"sy.k{i}_t", "h3")}<ul class="sy-can">{tx(f"sy.k{i}_a", "li")}{tx(f"sy.k{i}_b", "li")}</ul></li>'
+            for i in range(1, S['sectors'] + 1))
+        first = f'''
+        <section class="sy-sec">
+          <div class="container">
+            <h2 class="has-lead" data-i18n="sy.design_title">{EL["sy.design_title"]}</h2>
+            {tx("sy.design_d", "p").replace("<p ", '<p class="sy-lead" ', 1)}
+            <div class="sy-poss is-design">{cards}</div>
+            {tx("sy.design_note", "p").replace("<p ", '<p class="sy-note" ', 1)}
+          </div>
+        </section>
+
+        <section class="sy-sec">
+          <div class="container">
+            <h2 data-i18n="sy.sect_title">{EL["sy.sect_title"]}</h2>
+            <ul class="sy-sectors fade-in">{sect}</ul>
+            <a href="index.html#contact" class="cs-all" data-i18n="sy.sect_ask">{EL["sy.sect_ask"]}</a>
+          </div>
+        </section>
+'''
     # after both clip sections, so it finds every clip (it runs as the page is parsed)
     BUILT_MEDIA = BUILT_MEDIA or BUILTS
     clip_script = '''
@@ -413,7 +473,7 @@ def page(w, S):
             });
           })();
         </script>''' if (POSS or BUILT_MEDIA) else ''
-    faq_keys = ['lic', 'data', 'time', 'way']
+    faq_keys = S.get('faq', ['lic', 'data', 'time', 'way'])
     faq = ''.join(f'<details>{tx(f"sy.faq_{k}_q", "summary")}{tx(f"sy.faq_{k}_a", "p")}</details>' for k in faq_keys)
 
     main = f'''  <main id="main" class="roi-content">
@@ -425,7 +485,7 @@ def page(w, S):
           </div>
         </section>
 
-        <section class="sy-sec">
+{first}        <section class="sy-sec">
           <div class="container">
             <h2 data-i18n="sy.how">{EL["sy.how"]}</h2>
             {flow}
@@ -439,13 +499,7 @@ def page(w, S):
           </div>
         </section>
 
-        <section class="sy-sec">
-          <div class="container">
-            <h2 data-i18n="sy.can_title">{EL["sy.can_title"]}</h2>
-            <ul class="sy-can fade-in">{can}</ul>
-          </div>
-        </section>
-{poss}{built}{clip_script}
+{can_sec}{poss}{built}{clip_script}
         <section class="sy-sec sy-faq">
           <div class="container">
             <h2 data-i18n="sy.faq_title">{EL["sy.faq_title"]}</h2>
@@ -500,3 +554,5 @@ if __name__ == '__main__':
     w = open('what-you-gain.html', encoding='utf-8').read()
     for entry in SYSTEMS:      # not S: iso.py's scale is a module-level S
         page(w, entry)
+    from ai_data import AI     # ai-automation.html: the same shell, with its own opening sections
+    page(w, AI)
